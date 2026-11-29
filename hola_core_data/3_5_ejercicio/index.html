@@ -1,0 +1,961 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Ejercicio: Creación de App de Notas con Core Data - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ejercicio-creacion-de-app-de-notas-con-core-data" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ejercicio: Creación de App de Notas con Core Data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.4_preferencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parte-1-configuracion-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1: Configuración del Proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-2-crear-las-entidades-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2: Crear las Entidades (0,25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-3-crear-datos-persistentes-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3: Crear Datos Persistentes (0,25 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 3: Crear Datos Persistentes (0,25 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-interfaz-de-usuario-creacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Interfaz de Usuario (Creación)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-implementacion-del-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Implementación del Código
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-4-listar-las-notas-05-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 4: Listar las Notas (0,5 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 4: Listar las Notas (0,5 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-configuracion-de-la-navegacion-y-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Configuración de la Navegación y UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-configuracion-de-la-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Configuración de la Tabla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-crear-el-controlador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Crear el Controlador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-implementacion-del-codigo-de-la-lista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Implementación del Código de la Lista
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ejercicio-creacion-de-app-de-notas-con-core-data">Ejercicio: Creación de App de Notas con Core Data<a class="headerlink" href="#ejercicio-creacion-de-app-de-notas-con-core-data" title="Permanent link">&para;</a></h1>
+<p>Aquí tienes el mismo ejercicio que está en los apuntes de la sesión pero sin la parte de teoría, si ya tienes claros los conceptos será más rápido seguir esta versión.</p>
+<p>El objetivo es crear una pequeña aplicación para guardar y listar notas de texto persistentes.</p>
+<h2 id="parte-1-configuracion-del-proyecto">Parte 1: Configuración del Proyecto<a class="headerlink" href="#parte-1-configuracion-del-proyecto" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Crea un nuevo proyecto en Xcode.</li>
+<li>Selecciona la plantilla <strong>App</strong>.</li>
+<li>Nombra el proyecto como <strong><code>NotasCoreData</code></strong>.</li>
+<li><strong>Importante:</strong> En el tercer desplegable, <code>Storage</code>, por defecto pone <code>None</code>. Cambia la opción a <strong>Core Data</strong>.</li>
+</ol>
+<h2 id="parte-2-crear-las-entidades-025-puntos">Parte 2: Crear las Entidades (0,25 puntos)<a class="headerlink" href="#parte-2-crear-las-entidades-025-puntos" title="Permanent link">&para;</a></h2>
+<p>Vamos a definir el modelo de datos editar el archivo <code>.xcdatamodeld</code> que se ha generado automáticamente.</p>
+<ol>
+<li>Abre el archivo <code>NotasCoreData.xcdatamodeld</code> (o el nombre que tenga tu proyecto).</li>
+<li>Pulsa el botón <strong>Add Entity</strong> (parte inferior).</li>
+<li>Renombra la entidad creada a <strong><code>Nota</code></strong> (Doble clic sobre el nombre "Entity").</li>
+<li>
+<p>En la sección <strong>Attributes</strong>, añade los siguientes atributos pulsando el <code>+</code>:
+* <strong>Nombre:</strong> <code>fecha</code> | <strong>Tipo:</strong> <code>Date</code>
+* <strong>Nombre:</strong> <code>texto</code> | <strong>Tipo:</strong> <code>String</code></p>
+</li>
+<li>
+<p><strong>Guarda el archivo</strong> (<code>File &gt; Save</code>) para asegurar que Xcode genere las clases.</p>
+</li>
+</ol>
+<h2 id="parte-3-crear-datos-persistentes-025-puntos">Parte 3: Crear Datos Persistentes (0,25 puntos)<a class="headerlink" href="#parte-3-crear-datos-persistentes-025-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="31-interfaz-de-usuario-creacion">3.1. Interfaz de Usuario (Creación)<a class="headerlink" href="#31-interfaz-de-usuario-creacion" title="Permanent link">&para;</a></h3>
+<p>En el <code>Main.storyboard</code>, en la pantalla principal, añade los siguientes componentes y crea sus <strong>Outlets</strong> en <code>ViewController.swift</code>:</p>
+<ol>
+<li><strong>Text View:</strong> Para escribir el texto de la nota.</li>
+<li><strong>Label (Fecha):</strong> Para mostrar la fecha/hora.</li>
+<li><strong>Label (Mensajes):</strong> Para mostrar feedback al usuario (ej. "Nota guardada").</li>
+<li><strong>Botón "Crear":</strong> Crea un <strong>Action</strong> (Touch Up Inside).</li>
+<li><strong>Botón "Guardar":</strong> Crea un <strong>Action</strong> (Touch Up Inside).</li>
+</ol>
+<h3 id="32-implementacion-del-codigo">3.2. Implementación del Código<a class="headerlink" href="#32-implementacion-del-codigo" title="Permanent link">&para;</a></h3>
+<p>En <code>ViewController.swift</code>:</p>
+<p><strong>A. Importar Core Data</strong>
+Añade esto al principio del archivo:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">CoreData</span>
+</code></pre></div>
+<p><strong>B. Acción del botón "Crear"</strong>
+Implementa el método para limpiar los campos:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">@IBAction</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">crearNota</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">sender</span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Asigna cadenas vacías a tus outlets del text view y los labels</span>
+<span class="w">    </span><span class="n">tuTextView</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="n">tuLabelFecha</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="n">tuLabelMensaje</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>C. Acción del botón "Guardar"</strong>
+Implementa la lógica de persistencia:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">@IBAction</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">guardarNota</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">sender</span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. Obtener referencia al AppDelegate y al Contexto</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">miDelegate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIApplication</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="n">AppDelegate</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">miContexto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">miDelegate</span><span class="p">.</span><span class="n">persistentContainer</span><span class="p">.</span><span class="n">viewContext</span>
+
+<span class="w">    </span><span class="c1">// 2. Crear el objeto persistente</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">nuevaNota</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Nota</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="w">    </span><span class="n">nuevaNota</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="w">    </span><span class="n">nuevaNota</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tuTextView</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="c1">// Asigna el contenido de tu outlet</span>
+
+<span class="w">    </span><span class="c1">// 3. Guardar el contexto</span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="w">        </span><span class="c1">// Actualizar UI para feedback al usuario</span>
+<span class="w">        </span><span class="n">tuLabelMensaje</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Nota guardada correctamente&quot;</span>
+<span class="w">        </span><span class="n">tuLabelFecha</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">\(</span><span class="n">nuevaNota</span><span class="p">.</span><span class="n">fecha</span><span class="p">!</span><span class="si">)</span><span class="s">&quot;</span><span class="w"> </span><span class="c1">// Formatea la fecha si lo deseas</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;Error al guardar el contexto: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">tuLabelMensaje</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Error al guardar&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p><em>Nota: Si Xcode no reconoce la clase <code>Nota</code>, compila (<code>Cmd+B</code>) o guarda el <code>.xcdatamodeld</code>.</em></p>
+</blockquote>
+<h2 id="parte-4-listar-las-notas-05-puntos">Parte 4: Listar las Notas (0,5 puntos)<a class="headerlink" href="#parte-4-listar-las-notas-05-puntos" title="Permanent link">&para;</a></h2>
+<p>Vamos a crear una segunda pantalla para ver las notas guardadas.</p>
+<h3 id="41-configuracion-de-la-navegacion-y-ui">4.1. Configuración de la Navegación y UI<a class="headerlink" href="#41-configuracion-de-la-navegacion-y-ui" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Tab Bar Controller:</strong> Selecciona el View Controller actual en el Storyboard, ve al menú <code>Editor &gt; Embed In &gt; Tab Bar Controller</code>.</li>
+<li>Configura el título del item del tab inferior de la pantalla de creación como "Nueva".</li>
+<li><strong>Nueva Pantalla:</strong> Arrastra un <strong>Table View Controller</strong> al storyboard.</li>
+<li><strong>Conexión:</strong> Haz <code>Ctrl+Arrastrar</code> desde el <em>Tab Bar Controller</em> hacia el nuevo <em>Table View Controller</em>. Selecciona <code>view controllers</code> en "Relationship Segue".</li>
+<li>Nombra el item del tab de la nueva pantalla como "Lista".</li>
+</ol>
+<h3 id="42-configuracion-de-la-tabla">4.2. Configuración de la Tabla<a class="headerlink" href="#42-configuracion-de-la-tabla" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Selecciona la celda prototipo de la tabla.</li>
+<li>En el inspector de atributos, cambia el <strong>Style</strong> a <code>Basic</code>.</li>
+<li>Establece el <strong>Identifier</strong> de la celda como <code>MiCelda</code>.</li>
+</ol>
+<h3 id="43-crear-el-controlador">4.3. Crear el Controlador<a class="headerlink" href="#43-crear-el-controlador" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Crea un nuevo archivo: <code>File &gt; New &gt; File...</code> -&gt; <strong>Cocoa Touch Class</strong>.</li>
+<li>Nombre: <code>ListaNotasController</code>.</li>
+<li>Subclase de: <code>UITableViewController</code>.</li>
+<li><strong>Asignación:</strong> En el Storyboard, selecciona la nueva pantalla de tabla, ve al <strong>Identity Inspector</strong> y en <code>Class</code> selecciona <code>ListaNotasController</code>.</li>
+</ol>
+<h3 id="44-implementacion-del-codigo-de-la-lista">4.4. Implementación del Código de la Lista<a class="headerlink" href="#44-implementacion-del-codigo-de-la-lista" title="Permanent link">&para;</a></h3>
+<p>En <code>ListaNotasController.swift</code>:</p>
+<p><strong>A. Propiedades y Setup</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">UIKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">CoreData</span><span class="w"> </span><span class="c1">// Importante</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ListaNotasController</span><span class="p">:</span><span class="w"> </span><span class="bp">UITableViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">listaNotas</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Nota</span><span class="p">]</span><span class="o">!</span><span class="w"> </span><span class="c1">// Array para almacenar los datos</span>
+
+<span class="w">    </span><span class="c1">// ... resto de la clase</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>B. Recuperar datos (Fetch)</strong>
+Sobrescribe <code>viewWillAppear</code> para cargar los datos cada vez que aparezca la pantalla:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">viewWillAppear</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">animated</span><span class="p">:</span><span class="w"> </span><span class="nb">Bool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kc">super</span><span class="p">.</span><span class="n">viewWillAppear</span><span class="p">(</span><span class="n">animated</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 1. Obtener contexto (mismo código que en el paso anterior)</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">miDelegate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIApplication</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="n">AppDelegate</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">miContexto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">miDelegate</span><span class="p">.</span><span class="n">persistentContainer</span><span class="p">.</span><span class="n">viewContext</span>
+
+<span class="w">    </span><span class="c1">// 2. Crear Request</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">request</span><span class="p">:</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Nota</span><span class="p">&gt;</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Nota</span><span class="p">.</span><span class="n">fetchRequest</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// 3. Ejecutar Query</span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">listaNotas</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<span class="w">        </span><span class="c1">// 4. Refrescar la tabla</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">tableView</span><span class="p">.</span><span class="n">reloadData</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;Error al recuperar notas: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>C. Métodos del Data Source</strong>
+Implementa/modifica los métodos de la tabla:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">numberOfSections</span><span class="p">(</span><span class="k">in</span><span class="w"> </span><span class="n">tableView</span><span class="p">:</span><span class="w"> </span><span class="bp">UITableView</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">tableView</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">tableView</span><span class="p">:</span><span class="w"> </span><span class="bp">UITableView</span><span class="p">,</span><span class="w"> </span><span class="n">numberOfRowsInSection</span><span class="w"> </span><span class="n">section</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Devolver el número de elementos en el array, o 0 si es nil</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">listaNotas</span><span class="p">?.</span><span class="bp">count</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">tableView</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">tableView</span><span class="p">:</span><span class="w"> </span><span class="bp">UITableView</span><span class="p">,</span><span class="w"> </span><span class="n">cellForRowAt</span><span class="w"> </span><span class="n">indexPath</span><span class="p">:</span><span class="w"> </span><span class="n">IndexPath</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="bp">UITableViewCell</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Usar el identificador que pusiste en el Storyboard</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">cell</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tableView</span><span class="p">.</span><span class="n">dequeueReusableCell</span><span class="p">(</span><span class="n">withIdentifier</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;MiCelda&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="n">indexPath</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// Configurar la celda</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">nota</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">listaNotas</span><span class="p">[</span><span class="n">indexPath</span><span class="p">.</span><span class="n">row</span><span class="p">]</span>
+<span class="w">    </span><span class="n">cell</span><span class="p">.</span><span class="n">textLabel</span><span class="p">?.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nota</span><span class="p">.</span><span class="n">texto</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">cell</span>
+<span class="p">}</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

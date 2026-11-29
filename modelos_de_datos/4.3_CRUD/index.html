@@ -1,0 +1,892 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>4.3 CRUD - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#creacion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.3 CRUD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.4_preferencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#creacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualización
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actualización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#errores-al-guardar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores al guardar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#relaciones-a-uno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relaciones "a uno"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relaciones-a-muchos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relaciones "a muchos"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#borrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Borrado
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>4.3 CRUD</h1>
+
+<p>Las operaciones más básicas con Core Data son las de crear, obtener, actualizar y borrar objetos persistentes, es decir operaciones del tipo <code>Create/Read/Update/Delete</code> o CRUD. Ya vimos algo de esto en la sesión anterior; aquí lo veremos de modo más sistemático y aplicado a objetos relacionados entre sí.</p>
+<blockquote>
+<p>En todos los ejemplos suponemos que <code>miContexto</code> es el contexto de persistencia (el <code>viewContext</code>), que en una vista obtenemos del entorno con <code>@Environment(\.managedObjectContext)</code>, como en la sesión anterior.</p>
+</blockquote>
+<h2 id="creacion">Creación<a class="headerlink" href="#creacion" title="Permanent link">&para;</a></h2>
+<p>Como ya vimos, los objetos persistentes no se crean con un inicializador cualquiera, sino asociados a un contexto, que será el que gestione su ciclo de vida:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">u</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Usuario</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="n">u</span><span class="p">.</span><span class="n">login</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;pepe&quot;</span>
+<span class="n">u</span><span class="p">.</span><span class="n">fechaAlta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+</code></pre></div>
+<blockquote>
+<p>Si hacemos <code>Usuario()</code> sin pasar el contexto, el código compila, pero al ejecutarse Core Data mostrará un error en la consola (<em>Failed to call designated initializer on NSManagedObject class</em>) y el objeto no funcionará correctamente.</p>
+</blockquote>
+<p>Los objetos creados existen solo en el contexto ("en memoria") hasta que lo guardemos con <code>save</code>.</p>
+<h2 id="actualizacion">Actualización<a class="headerlink" href="#actualizacion" title="Permanent link">&para;</a></h2>
+<p>Una vez tenemos un objeto gestionado (creado con <code>init(context:)</code> o recuperado con una <em>fetch request</em>) podemos cambiar sus propiedades. Igual que en la creación, los cambios solo se harán persistentes cuando guardemos el contexto:</p>
+<div class="highlight"><pre><span></span><code><span class="n">u</span><span class="p">.</span><span class="n">creditos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">100</span>
+<span class="c1">//AHORA es cuando se guardan los cambios en el almacenamiento persistente</span>
+<span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+</code></pre></div>
+<p><code>save</code> guarda <strong>todos</strong> los cambios pendientes del contexto: objetos nuevos, modificados y borrados. Con la propiedad <code>miContexto.hasChanges</code> podemos saber si hay cambios pendientes, y con <code>miContexto.rollback()</code> podemos descartar todos los cambios hechos desde el último <code>save</code>.</p>
+<h3 id="errores-al-guardar">Errores al guardar<a class="headerlink" href="#errores-al-guardar" title="Permanent link">&para;</a></h3>
+<p><code>save</code> puede fallar, por ejemplo si un objeto no cumple alguna regla de validación o alguna restricción de valores únicos. En el modelo de mensajería el <code>login</code> es único y la <em>merge policy</em> es la de por defecto, así que si intentamos guardar un usuario con un <code>login</code> que ya existe se producirá un error:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">u2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Usuario</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="n">u2</span><span class="p">.</span><span class="n">login</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;pepe&quot;</span><span class="w">   </span><span class="c1">//¡ya existe un usuario &quot;pepe&quot;!</span>
+<span class="n">u2</span><span class="p">.</span><span class="n">fechaAlta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">error</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">code</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="n">NSManagedObjectConstraintMergeError</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;Ya existe un usuario con ese login&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">//descartamos los cambios que han provocado el error</span>
+<span class="w">    </span><span class="n">miContexto</span><span class="p">.</span><span class="n">rollback</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Hay un detalle muy importante en el código anterior: <strong>cuando <code>save</code> falla, los objetos erróneos siguen en el contexto</strong>. Si no hacemos nada, el siguiente <code>save</code> volverá a fallar, aunque lo que estemos intentando guardar entonces sea correcto, porque el contexto intentará guardar de nuevo todos los cambios pendientes, incluidos los erróneos. Por eso, tras un error, o bien corregimos el objeto o bien lo descartamos. Con <code>rollback()</code> descartamos todos los cambios pendientes; si solo queremos descartar el objeto erróneo, podemos borrarlo del contexto con <code>miContexto.delete(u2)</code>.</p>
+<h2 id="relaciones">Relaciones<a class="headerlink" href="#relaciones" title="Permanent link">&para;</a></h2>
+<h3 id="relaciones-a-uno">Relaciones "a uno"<a class="headerlink" href="#relaciones-a-uno" title="Permanent link">&para;</a></h3>
+<p>Una relación "a uno" se maneja como una propiedad más. Para indicar quién ha enviado un mensaje:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="n">m</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;hola a todos&quot;</span>
+<span class="n">m</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="n">m</span><span class="p">.</span><span class="n">usuario</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">u</span>
+</code></pre></div>
+<p>Recordemos que las relaciones tienen inversa, y <strong>Core Data se encarga automáticamente de actualizarla</strong>. Es decir, después de ejecutar el código anterior, el mensaje <code>m</code> aparecerá también entre los <code>mensajes</code> del usuario <code>u</code>, sin necesidad de hacer nada más.</p>
+<h3 id="relaciones-a-muchos">Relaciones "a muchos"<a class="headerlink" href="#relaciones-a-muchos" title="Permanent link">&para;</a></h3>
+<p>Para leer una relación "a muchos" tenemos que convertir el <code>NSSet</code> en un <code>Set</code> de Swift, como vimos en la sección anterior:</p>
+<div class="highlight"><pre><span></span><code><span class="bp">print</span><span class="p">(</span><span class="s">&quot;Mensajes de </span><span class="si">\(</span><span class="n">u</span><span class="p">.</span><span class="n">login</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensajes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">mensajes</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="n">Set</span><span class="p">&lt;</span><span class="n">Mensaje</span><span class="p">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">mensajes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En una relación ordenada, el <code>NSOrderedSet</code> se puede convertir a un array:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">//los mensajes de la conversación &quot;c&quot;, en orden</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensajes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">mensajes</span><span class="p">?.</span><span class="n">array</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">mensajes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Para modificar una relación "a muchos" usamos los métodos <code>addToXXX</code> y <code>removeFromXXX</code> que genera Xcode:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Conversacion</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="n">c</span><span class="p">.</span><span class="n">titulo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Quedada del viernes&quot;</span>
+<span class="n">c</span><span class="p">.</span><span class="n">comienzo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="c1">//el usuario u empieza a participar en la conversación</span>
+<span class="n">u</span><span class="p">.</span><span class="n">addToConversaciones</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="c1">//añadimos el mensaje m a la conversación</span>
+<span class="n">c</span><span class="p">.</span><span class="n">addToMensajes</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+</code></pre></div>
+<p>De nuevo, Core Data actualiza automáticamente las inversas: <code>u</code> aparecerá entre los <code>participantes</code> de <code>c</code>, y <code>m.conversacion</code> será <code>c</code>. Por tanto, <code>c.addToMensajes(m)</code> y <code>m.conversacion = c</code> son equivalentes; podemos usar la que nos resulte más cómoda.</p>
+<blockquote>
+<p>Si vamos a recorrer a menudo una relación, para no tener que hacer el <em>cast</em> cada vez podemos añadir una propiedad calculada en una extensión, como vimos en la sección anterior:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">extension</span><span class="w"> </span><span class="nc">Usuario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">listaMensajes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">mensajes</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="n">Set</span><span class="p">&lt;</span><span class="n">Mensaje</span><span class="p">&gt;</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kr">set</span><span class="p">.</span><span class="bp">sorted</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="nv">$0</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">.</span><span class="n">distantPast</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="nv">$1</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">.</span><span class="n">distantPast</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</blockquote>
+<h2 id="lectura">Lectura<a class="headerlink" href="#lectura" title="Permanent link">&para;</a></h2>
+<p>Para recuperar objetos del almacenamiento persistente se usan <em>fetch requests</em>. En la siguiente sesión veremos cómo poner condiciones y ordenar los resultados; por ahora, para obtener todas las instancias de una entidad:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">request</span><span class="p">:</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Usuario</span><span class="p">&gt;</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Usuario</span><span class="p">.</span><span class="n">fetchRequest</span><span class="p">()</span>
+<span class="c1">//o bien: let request = NSFetchRequest&lt;Usuario&gt;(entityName: &quot;Usuario&quot;)</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">usuarios</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<span class="k">for</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">usuarios</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">print</span><span class="p">(</span><span class="n">usuario</span><span class="p">.</span><span class="n">login</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p>Recuerda que hay que indicar el tipo de la variable <code>request</code> (<code>NSFetchRequest&lt;Usuario&gt;</code>) cuando usamos <code>Usuario.fetchRequest()</code>, para evitar ambigüedades con el método del mismo nombre de <code>NSManagedObject</code>.</p>
+<p>Ejecutar la <em>fetch request</em> con <code>fetch</code> es lo que haremos cuando necesitemos los datos en el código. Para mostrar los resultados de una consulta en una vista usaremos <code>@FetchRequest</code>, como vimos en la sesión anterior.</p>
+</blockquote>
+<p>Una vez tenemos un objeto, a los objetos relacionados con él accedemos directamente a través de las relaciones, sin necesidad de más <em>fetch requests</em>: los mensajes de cada usuario estarán en <code>usuario.mensajes</code>.</p>
+<h2 id="borrado">Borrado<a class="headerlink" href="#borrado" title="Permanent link">&para;</a></h2>
+<p>Para eliminar un objeto llamamos a <code>delete</code> sobre el contexto, y como siempre, el borrado no se hace efectivo en el almacenamiento hasta que guardemos:</p>
+<div class="highlight"><pre><span></span><code><span class="n">miContexto</span><span class="p">.</span><span class="n">delete</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+</code></pre></div>
+<p>Al borrar un objeto se aplican las <em>delete rules</em> de sus relaciones. En el modelo de mensajería:</p>
+<ul>
+<li>Al borrar la conversación <code>c</code>, como la regla de <code>Conversacion.mensajes</code> es <code>Cascade</code>, se borran también todos sus mensajes. Como la de <code>participantes</code> es <code>Nullify</code>, los usuarios no se borran, simplemente <code>c</code> desaparece de sus <code>conversaciones</code>.</li>
+<li>Si intentamos borrar un usuario que tiene mensajes, como la regla de <code>Usuario.mensajes</code> es <code>Deny</code>, al hacer <code>save</code> se producirá un error de validación (<code>NSValidationRelationshipDeniedDeleteError</code>). Igual que en el caso del <code>login</code> repetido, tendremos que tratar el error y deshacer el borrado con <code>rollback()</code>.</li>
+</ul>
+<blockquote>
+<p>Las <em>delete rules</em> se aplican al guardar. Si necesitamos que se apliquen antes (por ejemplo para que la interfaz refleje ya los objetos borrados en cascada), podemos llamar a <code>miContexto.processPendingChanges()</code>.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

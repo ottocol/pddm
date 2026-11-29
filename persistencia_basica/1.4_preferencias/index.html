@@ -1,0 +1,1227 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../1.3_property_lists/">
+      
+      
+        <link rel="next" href="../../hola_core_data/3.1_intro/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Preferencias - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#preferencias-de-usuario" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Preferencias
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preferencias-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferencias de usuario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preferencias de usuario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-se-puede-guardar-en-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se puede guardar en las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-a-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceder a las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrar-valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrar valores por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificar-los-valores-de-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar los valores de las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferencias-en-swiftui-appstorage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferencias en SwiftUI: @AppStorage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#material-complementario-ubicar-las-preferencias-en-los-ajustes-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Material complementario: ubicar las preferencias en los ajustes del sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-075-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio (0.75 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio (0.75 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La interfaz
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-datos-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los datos (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recuperar-los-datos-al-arrancar-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recuperar los datos al arrancar (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tamano-de-letra-con-appstorage-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tamaño de letra con @AppStorage (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preferencias-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferencias de usuario
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preferencias de usuario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-se-puede-guardar-en-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se puede guardar en las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-a-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceder a las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrar-valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrar valores por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificar-los-valores-de-las-preferencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar los valores de las preferencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferencias-en-swiftui-appstorage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferencias en SwiftUI: @AppStorage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#material-complementario-ubicar-las-preferencias-en-los-ajustes-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Material complementario: ubicar las preferencias en los ajustes del sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-075-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio (0.75 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio (0.75 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La interfaz
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-datos-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los datos (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recuperar-los-datos-al-arrancar-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recuperar los datos al arrancar (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tamano-de-letra-con-appstorage-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tamaño de letra con @AppStorage (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Preferencias</h1>
+
+<div class="admonition info">
+<p class="admonition-title">Ejercicio</p>
+<p>Al final de esta sección hay un ejercicio puntuado con <strong>0.75 puntos</strong> del total de <strong>1.5 puntos</strong> de todos los ejercicios de hoy.</p>
+</div>
+<h2 id="preferencias-de-usuario">Preferencias de usuario<a class="headerlink" href="#preferencias-de-usuario" title="Permanent link">&para;</a></h2>
+<p>En la mayoría de las aplicaciones podemos configurar una serie de parámetros que las adaptan a las preferencias o necesidades del usuario. Son elementos tales como colores, tipos de fuentes, unidades de medida, el nombre de usuario de un servicio de terceros, etc.</p>
+<blockquote>
+<p>Las contraseñas, <em>tokens</em> de acceso y en general cualquier dato sensible <strong>no</strong> deben guardarse en las preferencias, ya que se almacenan en un <code>.plist</code> sin cifrar dentro del <em>sandbox</em>. Para eso iOS dispone del <em>Keychain</em> (llavero), que queda fuera del alcance de esta sesión.</p>
+</blockquote>
+<p>iOS nos ofrece un mecanismo estándar para almacenar estas preferencias de modo permanente. El API es bastante sencillo y nos permite establecer unos valores por defecto, modificarlos según lo que indique el usuario y leer los valores previamente fijados. </p>
+<p>Hay que destacar que iOS solo nos da el API para leer/almacenar las preferencias, pero no la interfaz de usuario para mostrarlas/modificarlas, que es nuestra responsabilidad (aunque, como veremos, en SwiftUI conectar una preferencia a un control es muy sencillo). Hay una excepción: si queremos que nuestras preferencias aparezcan dentro de la app <code>Ajustes</code> del sistema, el propio iOS se encargará de la interfaz.</p>
+<h3 id="que-se-puede-guardar-en-las-preferencias">Qué se puede guardar en las preferencias<a class="headerlink" href="#que-se-puede-guardar-en-las-preferencias" title="Permanent link">&para;</a></h3>
+<p>Desde el punto de vista del tipo de datos, las preferencias de usuario no son más que una <em>property list</em> en la que el objeto “raíz” es un diccionario. Por tanto, solo podemos guardar los tipos de datos que admiten las <em>property lists</em> (<code>String</code>, números, <code>Bool</code>, <code>Date</code>, <code>Data</code>, y arrays y diccionarios de estos). El sistema se encarga de serializar/deserializar los valores a/desde un archivo <code>.plist</code> de modo automático.</p>
+<p>Si usamos este API nos ahorraremos tener que gestionar manualmente el <code>.plist</code> como hacíamos en la sección anterior. No tenemos que crearlo nosotros, comprobar si existe, guardarlo cuando toque o recuperar los datos cuando hagan falta, iOS lo hará por nosotros.</p>
+<blockquote>
+<p>El sistema carga en memoria todas las preferencias al arrancar la app, por lo que este mecanismo es adecuado solo para datos pequeños. No es el sitio para guardar grandes cantidades de información (imágenes, listados largos...).</p>
+</blockquote>
+<p>El fichero <code>.plist</code> con las preferencias se almacena automáticamente en el directorio <code>Library/Preferences</code> de la aplicación. Su nombre es el <em>bundle identifier</em> de la app, que por defecto es el "organization identifier" del proyecto seguido del nombre del producto (por ejemplo <code>es.ua.mastermoviles.PersistenciaBasica.plist</code>).</p>
+<p>Por defecto el <code>.plist</code> se genera en formato binario. Aunque no esté en modo texto podemos igualmente abrirlo y editarlo con el editor de .plist de Xcode. También podemos convertirlo a XML con una herramienta en línea de comandos llamada <code>plutil</code>, incluida en macOS:</p>
+<div class="highlight"><pre><span></span><code>plutil<span class="w"> </span>-convert<span class="w"> </span>xml1<span class="w"> </span>-o<span class="w"> </span>resultado_xml.plist<span class="w"> </span>fichero_original.plist
+</code></pre></div>
+<p>O simplemente ver su contenido en la terminal con <code>plutil -p fichero.plist</code>.</p>
+<h3 id="acceder-a-las-preferencias">Acceder a las preferencias<a name="acceso_prefs"></a><a class="headerlink" href="#acceder-a-las-preferencias" title="Permanent link">&para;</a></h3>
+<p>Las preferencias del usuario actual son accesibles a través del <em>singleton</em> de la clase <code>UserDefaults</code>. Para acceder a la instancia compartida, usamos la propiedad estática <code>standard</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">preferencias</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">UserDefaults</span><span class="p">.</span><span class="n">standard</span>
+</code></pre></div>
+<blockquote>
+<p>También veréis código que hace <code>UserDefaults()</code>. Esto crea una instancia nueva (no el <em>singleton</em>) que en la práctica accede a los mismos datos, así que funciona, pero la forma recomendada es <code>UserDefaults.standard</code>.</p>
+<p>Como las aplicaciones iOS están en un <em>sandbox</em> cada una solo tiene acceso a sus propias preferencias. El propio sistema no puede cambiar las preferencias de nuestra aplicación, salvo las que coloquemos dentro de los ajustes generales, como veremos más adelante.</p>
+</blockquote>
+<p>Dentro del almacén de preferencias cada una de ellas tiene una clave, que será una cadena, y un valor. Así, podemos acceder a una preferencia con una familia de métodos <code>xxx(forKey:)</code>, donde la "xxx" varía según el tipo de datos: <code>string</code>, <code>integer</code>, <code>bool</code>, <code>float</code>, <code>double</code>, <code>array</code>, <code>dictionary</code>, <code>data</code>, <code>object</code>,…</p>
+<p>Por ejemplo, supongamos un juego en el que tuviéramos almacenado el <em>nick</em> del usuario y el <em>nivel</em> alcanzado. Podríamos obtener los valores con:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">nick</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">preferencias</span><span class="p">.</span><span class="n">string</span><span class="p">(</span><span class="n">forKey</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nick&quot;</span><span class="p">)</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">nivel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">preferencias</span><span class="p">.</span><span class="n">integer</span><span class="p">(</span><span class="n">forKey</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nivel&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Al leer los valores de las preferencias se plantea un problema: cómo saber si ya tenemos un valor almacenado en las preferencias o no. En ciertos tipos de datos esto es sencillo: en un <code>String</code> como la preferencia <em>nick</em>, de no haber ya algo almacenado con esa clave se obtendrá <code>nil</code>. Pero con otros tipos no es tan fácil, ya que en el caso del <em>nivel</em> si la preferencia no existía se obtendrá 0 (y con <code>bool(forKey:)</code>, <code>false</code>). Entonces ¿cómo diferenciar si la preferencia se ha fijado a 0 o bien es que no se ha fijado? Una posibilidad es usar <code>object(forKey:)</code>, que sí devuelve <code>nil</code> si la clave no existe. Pero la solución más habitual es registrar <em>valores por defecto</em> para todas las preferencias, de modo que no pueda haber una preferencia con un valor no fijado, bien sea porque se ha hecho por defecto o bien sea porque lo ha hecho una acción del usuario.</p>
+<h3 id="registrar-valores-por-defecto">Registrar valores por defecto<a class="headerlink" href="#registrar-valores-por-defecto" title="Permanent link">&para;</a></h3>
+<p>Podemos registrar un conjunto de preferencias por defecto pasándole un diccionario al método <code>register(defaults:)</code> de <code>UserDefaults</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">prefs</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">UserDefaults</span><span class="p">.</span><span class="n">standard</span>
+<span class="n">prefs</span><span class="p">.</span><span class="n">register</span><span class="p">(</span><span class="n">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s">&quot;nick&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anonimo&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;nivel&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">])</span>
+</code></pre></div>
+<p>Hay que destacar que <em>los valores registrados por defecto no son permanentes</em>, no se guardan en el <code>.plist</code>. Es decir, que hay que registrarlos cada vez que arranque la aplicación. En una app SwiftUI el sitio habitual es el inicializador de la estructura principal de la app, la marcada con <code>@main</code>, que se ejecuta al arrancar:</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">main</span>
+<span class="kd">struct</span><span class="w"> </span><span class="nc">MiJuegoApp</span><span class="p">:</span><span class="w"> </span><span class="n">App</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">init</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UserDefaults</span><span class="p">.</span><span class="n">standard</span><span class="p">.</span><span class="n">register</span><span class="p">(</span><span class="n">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s">&quot;nick&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anonimo&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;nivel&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">])</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">Scene</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">WindowGroup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ContentView</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Si registramos un valor por defecto y este ya ha sido fijado por código (en la siguiente sección veremos cómo) el valor por defecto no “machacará” al ya fijado. Cuando iOS busca el valor para una preferencia sigue un esquema de “dominios”, en el que si no encuentra la clave en un dominio la busca en el siguiente. De este modo, primero busca en el dominio de los valores fijados por la aplicación y si lo encuentra aquí lo devuelve. Es solo si no lo encuentra aquí cuando pasa a consultar los valores por defecto.</p>
+<p>Es un poco tedioso tener que volcar en el código un diccionario con todos los valores por defecto. Un método muy habitual de registrar los valores por defecto de modo más “limpio” es almacenarlos en un archivo <code>.plist</code> del <em>bundle</em> cuya raíz sea un diccionario. Como <code>register(defaults:)</code> necesita un diccionario <code>[String: Any]</code> y no un <code>struct</code>, en lugar del <code>PropertyListDecoder</code> usaremos la clase <code>PropertyListSerialization</code>, que convierte la <em>plist</em> en diccionarios y arrays genéricos:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Bundle</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="n">url</span><span class="p">(</span><span class="n">forResource</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;PreferenciasPorDefecto&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">withExtension</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;plist&quot;</span><span class="p">),</span>
+<span class="w">   </span><span class="kd">let</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">Data</span><span class="p">(</span><span class="n">contentsOf</span><span class="p">:</span><span class="w"> </span><span class="n">url</span><span class="p">),</span>
+<span class="w">   </span><span class="kd">let</span><span class="w"> </span><span class="nv">dic</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">PropertyListSerialization</span><span class="p">.</span><span class="n">propertyList</span><span class="p">(</span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">UserDefaults</span><span class="p">.</span><span class="n">standard</span><span class="p">.</span><span class="n">register</span><span class="p">(</span><span class="n">defaults</span><span class="p">:</span><span class="w"> </span><span class="n">dic</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="modificar-los-valores-de-las-preferencias">Modificar los valores de las preferencias <a name="modificar_prefs"></a><a class="headerlink" href="#modificar-los-valores-de-las-preferencias" title="Permanent link">&para;</a></h3>
+<p>Simplemente tenemos que fijar la clave al valor que queramos usando la familia de métodos <code>set(_:forKey:)</code></p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">prefs</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">UserDefaults</span><span class="p">.</span><span class="n">standard</span>
+<span class="n">prefs</span><span class="p">.</span><span class="kr">set</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">forKey</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nivel&quot;</span><span class="p">)</span>
+<span class="n">prefs</span><span class="p">.</span><span class="kr">set</span><span class="p">(</span><span class="s">&quot;Pepito&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">forKey</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nick&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Para eliminar una preferencia (y que vuelva a tomar su valor por defecto, si lo hay) usamos <code>removeObject(forKey:)</code>.</p>
+<p>Los cambios se aplican inmediatamente en memoria (si leemos la preferencia justo después obtendremos el nuevo valor), pero el sistema los escribe en el <code>.plist</code> de forma asíncrona, poco después. No tenemos que hacer nada para que se guarden.</p>
+<blockquote>
+<p>En código antiguo veréis llamadas al método <code>synchronize()</code> para "forzar" la escritura en disco. Apple indica en la documentación que este método es innecesario y que no debe usarse. </p>
+</blockquote>
+<p>Lo que sí hay que tener en cuenta al <strong>probar</strong> la aplicación es que si la detenemos con el botón <em>stop</em> de Xcode justo después de cambiar una preferencia, puede que el cambio no haya llegado a escribirse, porque Xcode "mata" el proceso. Para asegurarnos, antes de detenerla salimos al <em>home</em> (<code>Shift+Cmd+H</code> en el simulador, o el menú <code>Device &gt; Home</code>) para que la app pase a <em>background</em>.</p>
+<blockquote>
+<p>Fijar una preferencia es una operación barata, así que podemos hacerlo en el momento en que el usuario cambie el valor. <strong>No</strong> es buena idea retrasarlo hasta justo antes de salir de la aplicación, ya que el sistema puede terminar nuestra app sin avisar y perderíamos los cambios.</p>
+</blockquote>
+<h3 id="preferencias-en-swiftui-appstorage">Preferencias en SwiftUI: <code>@AppStorage</code><a name="appstorage"></a><a class="headerlink" href="#preferencias-en-swiftui-appstorage" title="Permanent link">&para;</a></h3>
+<p>Todo lo anterior funciona igual en cualquier app iOS. Pero en SwiftUI tenemos además una forma mucho más cómoda de trabajar con preferencias: el <em>property wrapper</em> <code>@AppStorage</code>. Se usa como <code>@State</code>, pero en lugar de guardar el valor en la memoria de la vista lo guarda en las preferencias de usuario, con la clave que le indiquemos:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">AjustesView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">AppStorage</span><span class="p">(</span><span class="s">&quot;nick&quot;</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">nick</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;anonimo&quot;</span>
+<span class="w">    </span><span class="p">@</span><span class="n">AppStorage</span><span class="p">(</span><span class="s">&quot;sonido&quot;</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">sonido</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">VStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TextField</span><span class="p">(</span><span class="s">&quot;Nick&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">nick</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Toggle</span><span class="p">(</span><span class="s">&quot;Sonido&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">isOn</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">sonido</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="n">padding</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Al leer la propiedad <code>nick</code> se lee la preferencia <code>"nick"</code>, y al modificarla (en este caso, al escribir en el <code>TextField</code>) se guarda. No hay que escribir código para cargar ni para guardar. Además, igual que con <code>@State</code>, cuando la preferencia cambia la vista se redibuja.</p>
+<p>Algunas cosas a tener en cuenta:</p>
+<ul>
+<li>El valor que asignamos en la declaración (<code>"anonimo"</code>, <code>true</code>) es el que se usa si la preferencia no tiene ningún valor guardado. Si usamos la misma clave en varias vistas, conviene que el valor por defecto sea el mismo en todas, o mejor, registrarlo con <code>register(defaults:)</code> como hemos visto antes.</li>
+<li>Es la misma preferencia que si la usáramos con el API de <code>UserDefaults</code>: <code>@AppStorage("nick")</code> y <code>UserDefaults.standard.string(forKey: "nick")</code> acceden al mismo valor, en el mismo <code>.plist</code>.</li>
+<li>Solo admite algunos tipos: <code>Bool</code>, <code>Int</code>, <code>Double</code>, <code>String</code>, <code>URL</code>, <code>Data</code>, y enumeraciones cuyo valor asociado (<code>rawValue</code>) sea <code>Int</code> o <code>String</code>. <strong>No admite directamente <code>Date</code> ni arrays.</strong> Para estos tipos usaremos el API de <code>UserDefaults</code> o los convertiremos a uno de los admitidos.</li>
+<li>Es ideal para <strong>ajustes ligados a un control</strong> (un interruptor, un tamaño de letra, un tema de color...), que se guardan en cuanto el usuario los cambia. Si queremos guardar un dato en un momento concreto (por ejemplo, al pulsar un botón "Guardar"), suele quedar más claro usar directamente el API de <code>UserDefaults</code>.</li>
+</ul>
+<h3 id="material-complementario-ubicar-las-preferencias-en-los-ajustes-del-sistema">Material complementario: ubicar las preferencias en los ajustes del sistema<a class="headerlink" href="#material-complementario-ubicar-las-preferencias-en-los-ajustes-del-sistema" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Nota</p>
+<p>Este apartado no te servirá para los ejercicios pero puedes echarle un vistazo para saber algo más del tema</p>
+</div>
+<p>El sistema nos da la posibilidad de controlar ciertas preferencias de nuestra aplicación dentro de la app <code>Ajustes</code>, en un apartado reservado a ella. Esto es lo que se conoce en iOS como un <em>settings bundle</em>. Podemos colocar aquí todas las preferencias o solo algunas.</p>
+<blockquote>
+<p>Apple recomienda colocar en los ajustes del sistema solo las preferencias que se cambien en raras ocasiones, por ejemplo el servidor al que se conecta la app o activar un modo de depuración.</p>
+</blockquote>
+<p>A diferencia de las preferencias dentro de la aplicación, donde iOS nos da un API para editarlas/verlas pero no una interfaz, aquí es al contrario. En un fichero <code>.plist</code> con un formato especial podemos crear de modo sencillo una interfaz para las preferencias. </p>
+<p>Para crear un <em>settings bundle</em> en Xcode ir a <code>File &gt; New &gt; File...</code> y en el cuadro de diálogo que aparecerá, dentro del tipo <code>Resource</code> elegir <code>Settings Bundle</code>. Se creará un archivo de tipo <em>property list</em> llamado <code>Root.plist</code> y algunos archivos auxiliares para la internacionalización (necesarios ya que vamos a tratar con elementos de interfaz).</p>
+<p>Si editamos el <code>Root.plist</code> con el editor de Xcode podemos ver que tiene un formato un tanto especial: la lista de preferencias se representa con un array de items. Las propiedades de estos items son las que determinan el tipo de <em>widget</em> a usar para editar/ver la preferencia, sus parámetros y la clave con la que se va a almacenar la preferencia asociada. </p>
+<p>En el ejemplo que se muestra a continuación, que se corresponde con el <code>Root.plist</code> que crea por defecto Xcode, puede verse que el item 1 es de tipo "campo de texto", que su <code>title</code> (la etiqueta que se ve en las preferencias) es <code>Name</code>, que el <em>widget</em> tiene una serie de propiedades (cuando se edita aparece un teclado alfabético, no es seguro - o sea, se muestra el contenido, …) y está asociada a la preferencia cuya clave es <code>name_preference</code> (propiedad <code>Identifier</code>). </p>
+<p><img alt="" src="../img/root.plist.png" title="Contenido del archivo Root.plist" /></p>
+<p><img alt="" src="../img/settings.png" title="Cómo se muestran en el sistema las preferencias configuradas en el Root.plist" /></p>
+<blockquote>
+<p>Los valores por defecto (<code>DefaultValue</code>) que pongamos en el <code>Root.plist</code> solo los usa la app <code>Ajustes</code> para mostrarlos. Nuestra app no los "ve" hasta que el usuario los cambia, así que igualmente tendremos que registrarlos con <code>register(defaults:)</code>.</p>
+<p>En iOS 17 (el del simulador de Xcode 15) los ajustes de la app aparecen al final de la lista principal de <code>Ajustes</code>. A partir de iOS 18 se han movido a <code>Ajustes &gt; Apps</code>.</p>
+</blockquote>
+<p>No tenemos espacio en estos apuntes para explicar más detalladamente el proceso de configuración del <em>bundle</em>. El lector interesado puede consultar el apartado “<a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/UserDefaults/Preferences/Preferences.html">Implementing an iOS Settings Bundle</a>” de la “<a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/UserDefaults/Introduction/Introduction.html">Preferences and Settings Programming Guide</a>” de Apple. Es documentación antigua (archivada), pero sigue siendo válida en lo esencial.</p>
+<h2 id="ejercicio-075-puntos">Ejercicio (0.75 puntos)<a class="headerlink" href="#ejercicio-075-puntos" title="Permanent link">&para;</a></h2>
+<p>Vamos a realizar una pequeña aplicación en la que los datos se guarden usando las preferencias de usuario. Consistirá en una única pantalla con un área de texto para editar un mensaje, la fecha y hora en que se guardó, y un botón para guardarlo. Los datos deben conservarse aunque salgamos de la aplicación.</p>
+<p>Crea un proyecto llamado <code>PersistenciaBasica</code> (plantilla <code>iOS &gt; App</code>, <code>Interface: SwiftUI</code>).</p>
+<h3 id="la-interfaz">La interfaz<a class="headerlink" href="#la-interfaz" title="Permanent link">&para;</a></h3>
+<p>Sustituye el contenido de <code>ContentView.swift</code> por este esqueleto:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">SwiftUI</span>
+
+<span class="kd">struct</span><span class="w"> </span><span class="nc">ContentView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">fechaEdicion</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span><span class="p">?</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">VStack</span><span class="p">(</span><span class="n">alignment</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">leading</span><span class="p">,</span><span class="w"> </span><span class="n">spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">//área de texto de varias líneas</span>
+<span class="w">            </span><span class="n">TextEditor</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="n">border</span><span class="p">(.</span><span class="n">secondary</span><span class="p">)</span>
+
+<span class="w">            </span><span class="c1">//fecha y hora de la última vez que se guardó</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fechaEdicion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Guardado: </span><span class="si">\(</span><span class="n">fecha</span><span class="p">.</span><span class="n">formatted</span><span class="si">(</span><span class="n">date</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">abbreviated</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">standard</span><span class="si">))</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="n">foregroundStyle</span><span class="p">(.</span><span class="n">secondary</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Sin guardar&quot;</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="n">foregroundStyle</span><span class="p">(.</span><span class="n">secondary</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Guardar&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">//AQUÍ irá el código para guardar</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="n">buttonStyle</span><span class="p">(.</span><span class="n">borderedProminent</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="n">padding</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">#</span><span class="n">Preview</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ContentView</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p><code>TextEditor</code> es la versión de varias líneas de <code>TextField</code>. Igual que este, se conecta a una variable de estado mediante un <em>binding</em> (<code>$texto</code>).</p>
+<p><code>formatted(date:time:)</code> convierte la fecha en texto según el idioma y la región del dispositivo. Fíjate en que la fecha la guardamos como <code>Date</code> y solo la convertimos a texto para mostrarla.</p>
+</blockquote>
+<p>Comprueba en la preview o en el simulador que puedes escribir en el área de texto.</p>
+<h3 id="guardar-los-datos-025-puntos">Guardar los datos (0.25 puntos)<a class="headerlink" href="#guardar-los-datos-025-puntos" title="Permanent link">&para;</a></h3>
+<p>En la acción del botón "Guardar":</p>
+<ul>
+<li>Pon <code>fechaEdicion</code> a la fecha y hora actuales (<code>Date()</code>). Como es una variable de estado, el texto con la fecha se actualizará solo.</li>
+<li>Guarda el texto y la fecha como dos preferencias de usuario llamadas "texto" y "fecha" respectivamente, usando el API de <code>UserDefaults</code> (apartado "<a href="#modificar_prefs">Modificar los valores de las preferencias</a>"). Guarda la fecha como <code>Date</code>, no convertida a texto.</li>
+</ul>
+<p>Para comprobar si las preferencias se guardan:</p>
+<ul>
+<li>Escribe algo y pulsa "Guardar".</li>
+<li>Sal de la <em>app</em> como lo haría un usuario en el móvil real (menú <code>Device &gt; Home</code> del simulador). </li>
+<li>Ve a la aplicación SimSim en el menú superior, selecciona la app <code>PersistenciaBasica</code> y luego selecciona <code>Finder</code>: se abrirá una carpeta con el sistema de archivos de la <em>app</em>. </li>
+<li>Las preferencias se guardan en <code>Library/Preferences</code>. Debería haber un fichero <code>.plist</code>. Si lo abres dándole doble clic debería abrirse en Xcode y podrás ver el contenido.</li>
+</ul>
+<h3 id="recuperar-los-datos-al-arrancar-025-puntos">Recuperar los datos al arrancar (0.25 puntos)<a class="headerlink" href="#recuperar-los-datos-al-arrancar-025-puntos" title="Permanent link">&para;</a></h3>
+<p>Cuando aparezca la pantalla, recupera las dos preferencias y asígnalas a <code>texto</code> y <code>fechaEdicion</code>. Para ejecutar código cuando aparece una vista, se usa el modificador <code>.onAppear</code>, el equivalente en SwiftUI al <code>viewDidLoad</code>/<code>viewWillAppear</code> de UIKit. Añádelo al <code>VStack</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">VStack</span><span class="p">(</span><span class="n">alignment</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">leading</span><span class="p">,</span><span class="w"> </span><span class="n">spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//...</span>
+<span class="p">}</span>
+<span class="p">.</span><span class="n">padding</span><span class="p">()</span>
+<span class="p">.</span><span class="n">onAppear</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//AQUÍ el código para recuperar las preferencias</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Consulta el apartado <a href="#acceso_prefs">"Acceder a las preferencias"</a>. Para recuperar la fecha, como no hay un método específico para fechas, tendrás que usar <code>object(forKey:)</code> y convertir el resultado a <code>Date</code> con un <em>cast</em> condicional (<code>as? Date</code>). Ten en cuenta que <strong>la primera vez que se ejecuta la app todavía no hay nada guardado</strong> y <code>object(forKey:)</code> devolverá <code>nil</code>. Como <code>fechaEdicion</code> es opcional, puedes asignarle directamente el resultado del <em>cast</em>: si no hay nada guardado, quedará a <code>nil</code> y se mostrará "Sin guardar".</p>
+<p>Detén la app en Xcode y vuelve a ejecutarla: deberían aparecer el texto y la fecha guardados.</p>
+<h3 id="tamano-de-letra-con-appstorage-025-puntos">Tamaño de letra con <code>@AppStorage</code> (0.25 puntos)<a class="headerlink" href="#tamano-de-letra-con-appstorage-025-puntos" title="Permanent link">&para;</a></h3>
+<p>Vamos a permitir que el usuario elija el tamaño de letra del área de texto. El tamaño elegido es una preferencia típica, que debe conservarse entre ejecuciones, pero esta vez usaremos <code>@AppStorage</code> (apartado "<a href="#appstorage">Preferencias en SwiftUI</a>").</p>
+<ul>
+<li>Declara en <code>ContentView</code> una propiedad <code>tamanoLetra</code> de tipo <code>Double</code>, con <code>@AppStorage</code>, y con un valor por defecto de 17.</li>
+<li>Añade debajo del botón un <code>Stepper</code>, un control con dos botones para aumentar y disminuir un valor, que modifique el tamaño entre 12 y 30 puntos:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">Stepper</span><span class="p">(</span><span class="s">&quot;Tamaño de letra: </span><span class="si">\(</span><span class="nb">Int</span><span class="si">(</span><span class="n">tamanoLetra</span><span class="si">))</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">tamanoLetra</span><span class="p">,</span><span class="w"> </span><span class="k">in</span><span class="p">:</span><span class="w"> </span><span class="mf">12.</span><span class="p">..</span><span class="mi">30</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>Aplica el tamaño al área de texto con el modificador <code>.font(.system(size: tamanoLetra))</code>.</li>
+</ul>
+<p>Fíjate en que esta vez no has tenido que escribir código para guardar ni para recuperar la preferencia. Comprueba que el tamaño se conserva al detener la app y volver a ejecutarla, y que en el <code>.plist</code> de las preferencias aparece la nueva clave.</p>
+<p>Para terminar, prueba a declarar <code>fechaEdicion</code> con <code>@AppStorage</code> en lugar de <code>@State</code>. ¿Qué ocurre? En la entrega, explica en dos o tres líneas por qué, y cómo podrías guardar la fecha si quisieras usar <code>@AppStorage</code> (no hace falta que lo implementes). Después deja el código como estaba.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

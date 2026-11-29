@@ -1,0 +1,937 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>7 swiftdata - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#que-es-swiftdata" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7 swiftdata
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.4_preferencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-swiftdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es SwiftData?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-modelo-de-mensajeria-en-swiftdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modelo de mensajería en SwiftData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-contenedor-y-el-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El contenedor y el contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consultas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migraciones-y-concurrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migraciones y concurrencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#equivalencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-data-o-swiftdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Core Data o SwiftData?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>7 swiftdata</h1>
+
+<div class="admonition info">
+<p class="admonition-title">Material de ampliación</p>
+<p>Esta sección es una lectura de ampliación, sin ejercicios. Su objetivo es que conozcas SwiftData y sepas relacionarlo con todo lo que has aprendido de Core Data.</p>
+</div>
+<h2 id="que-es-swiftdata">¿Qué es SwiftData?<a class="headerlink" href="#que-es-swiftdata" title="Permanent link">&para;</a></h2>
+<p>Desde iOS 17 (Xcode 15), Apple ofrece <strong>SwiftData</strong>, un <em>framework</em> de persistencia pensado para Swift y SwiftUI. Internamente se apoya en Core Data (de hecho, por defecto también guarda los datos en una base de datos SQLite), pero su API es muy distinto:</p>
+<ul>
+<li><strong>El modelo se define en código Swift</strong>, con clases normales marcadas con <code>@Model</code>, en lugar de en el editor visual del <code>.xcdatamodeld</code>.</li>
+<li>No hay que inicializar el <em>stack</em>: basta con un modificador en la estructura principal de la app.</li>
+<li>Las consultas usan <em>key paths</em> y expresiones Swift comprobadas por el compilador, en lugar de cadenas.</li>
+<li>Los cambios se guardan automáticamente.</li>
+</ul>
+<p>Lo importante es que <strong>los conceptos son los mismos que en Core Data</strong>: un modelo con entidades, atributos y relaciones, un contexto en el que se crean, modifican y borran los objetos, consultas con condiciones y ordenación, migraciones, y las mismas reglas de concurrencia. Si has entendido Core Data, aprender SwiftData es sobre todo aprender una sintaxis nueva.</p>
+<h2 id="el-modelo-de-mensajeria-en-swiftdata">El modelo de mensajería en SwiftData<a class="headerlink" href="#el-modelo-de-mensajeria-en-swiftdata" title="Permanent link">&para;</a></h2>
+<p>Así se definirían dos de las entidades del ejemplo de mensajería:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">SwiftData</span>
+
+<span class="p">@</span><span class="n">Model</span>
+<span class="kr">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Usuario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Attribute</span><span class="p">(.</span><span class="n">unique</span><span class="p">)</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">login</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">creditos</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">fechaAlta</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Relationship</span><span class="p">(</span><span class="n">deleteRule</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">deny</span><span class="p">,</span><span class="w"> </span><span class="n">inverse</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="n">Mensaje</span><span class="p">.</span><span class="n">usuario</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">mensajes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="w">    </span><span class="kd">init</span><span class="p">(</span><span class="n">login</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">creditos</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">fechaAlta</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">now</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">login</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">login</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">creditos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">creditos</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">fechaAlta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fechaAlta</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">@</span><span class="n">Model</span>
+<span class="kr">final</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Mensaje</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">fecha</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">usuario</span><span class="p">:</span><span class="w"> </span><span class="n">Usuario</span><span class="p">?</span>
+
+<span class="w">    </span><span class="kd">init</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">now</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">texto</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fecha</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Fíjate en las diferencias con Core Data:</p>
+<ul>
+<li>Los atributos son propiedades Swift normales. Si no son opcionales en Swift, tampoco lo son en el modelo, y ya no hay que lidiar con los opcionales "artificiales" de las clases generadas por Core Data.</li>
+<li>Las relaciones "a muchos" son arrays de Swift, no <code>NSSet</code>, y se modifican como cualquier array: <code>usuario.mensajes.append(mensaje)</code>.</li>
+<li>Los objetos se crean con su inicializador, como cualquier otra clase. Al insertarlos en el contexto pasan a estar gestionados.</li>
+<li>Las <em>delete rules</em>, las restricciones de valores únicos y las relaciones inversas se indican con <code>@Relationship</code> y <code>@Attribute</code>.</li>
+</ul>
+<h2 id="el-contenedor-y-el-contexto">El contenedor y el contexto<a class="headerlink" href="#el-contenedor-y-el-contexto" title="Permanent link">&para;</a></h2>
+<p>En lugar del <code>PersistenceController</code>, basta con indicar en la estructura principal de la app qué clases forman el modelo:</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">main</span>
+<span class="kd">struct</span><span class="w"> </span><span class="nc">MensajeriaApp</span><span class="p">:</span><span class="w"> </span><span class="n">App</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">Scene</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">WindowGroup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ContentView</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="n">modelContainer</span><span class="p">(</span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Usuario</span><span class="p">.</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">.</span><span class="kc">self</span><span class="p">])</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Y en las vistas, el contexto se obtiene del entorno, como en Core Data:</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">Environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">modelContext</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">contexto</span>
+</code></pre></div>
+<p>Para crear un objeto, lo creamos con su inicializador y lo insertamos en el contexto. Para borrarlo, igual que en Core Data, se lo pedimos al contexto:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Hola&quot;</span><span class="p">)</span>
+<span class="n">mensaje</span><span class="p">.</span><span class="n">usuario</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">usuario</span>
+<span class="n">contexto</span><span class="p">.</span><span class="bp">insert</span><span class="p">(</span><span class="n">mensaje</span><span class="p">)</span>
+
+<span class="n">contexto</span><span class="p">.</span><span class="n">delete</span><span class="p">(</span><span class="n">otroMensaje</span><span class="p">)</span>
+</code></pre></div>
+<p>Por defecto, <strong>SwiftData guarda automáticamente</strong> los cambios del contexto principal cada cierto tiempo y cuando la app pasa a segundo plano. Podemos guardar en un momento concreto con <code>try contexto.save()</code>, como en Core Data.</p>
+<p>Para las <em>previews</em>, el equivalente a la base de datos en memoria del <code>PersistenceController</code> es:</p>
+<div class="highlight"><pre><span></span><code><span class="p">#</span><span class="n">Preview</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MensajesView</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">modelContainer</span><span class="p">(</span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Usuario</span><span class="p">.</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">.</span><span class="kc">self</span><span class="p">],</span><span class="w"> </span><span class="n">inMemory</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="consultas">Consultas<a class="headerlink" href="#consultas" title="Permanent link">&para;</a></h2>
+<p>El equivalente a <code>@FetchRequest</code> es <code>@Query</code>, y en lugar de <code>NSPredicate</code> se usa la macro <code>#Predicate</code>, en la que la condición se escribe como una expresión Swift:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">MensajesView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Query</span><span class="p">(</span><span class="bp">filter</span><span class="p">:</span><span class="w"> </span><span class="p">#</span><span class="n">Predicate</span><span class="p">&lt;</span><span class="n">Mensaje</span><span class="p">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="k">in</span>
+<span class="w">               </span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="p">.</span><span class="n">localizedStandardContains</span><span class="p">(</span><span class="s">&quot;iOS&quot;</span><span class="p">)</span>
+<span class="w">           </span><span class="p">},</span>
+<span class="w">           </span><span class="bp">sort</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="n">Mensaje</span><span class="p">.</span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="bp">reverse</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">mensajes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="p">(</span><span class="n">mensajes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Igual que con <code>@FetchRequest</code>, la vista se actualiza automáticamente cuando cambian los datos. Y como la condición es código Swift, <strong>el compilador comprueba los nombres de los atributos</strong>: si renombramos <code>texto</code>, la consulta dejará de compilar en lugar de cerrar la app en tiempo de ejecución. <code>localizedStandardContains</code> equivale al <code>CONTAINS[cd]</code> de los predicados de Core Data.</p>
+<p>Las consultas que dependen de un parámetro se crean en el inicializador de la vista, exactamente igual que vimos con <code>@FetchRequest</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">init</span><span class="p">(</span><span class="n">usuario</span><span class="p">:</span><span class="w"> </span><span class="n">Usuario</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">login</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">usuario</span><span class="p">.</span><span class="n">login</span>
+<span class="w">    </span><span class="n">_mensajes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Query</span><span class="p">(</span><span class="bp">filter</span><span class="p">:</span><span class="w"> </span><span class="p">#</span><span class="n">Predicate</span><span class="p">&lt;</span><span class="n">Mensaje</span><span class="p">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">usuario</span><span class="p">?.</span><span class="n">login</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="n">login</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                      </span><span class="bp">sort</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="n">Mensaje</span><span class="p">.</span><span class="n">fecha</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="migraciones-y-concurrencia">Migraciones y concurrencia<a class="headerlink" href="#migraciones-y-concurrencia" title="Permanent link">&para;</a></h2>
+<p><strong>Migraciones.</strong> Las migraciones ligeras son automáticas, como en Core Data. Para el resto, en lugar de versiones del <code>.xcdatamodeld</code>, <em>mapping models</em> y <em>migration policies</em>, cada versión del modelo se describe en código con un <code>VersionedSchema</code>, y las migraciones entre versiones con un <code>SchemaMigrationPlan</code>, en el que podemos escribir código que transforme los datos antes y después de migrar.</p>
+<p><strong>Concurrencia.</strong> Las reglas son las mismas que en Core Data: el contexto de las vistas (<code>mainContext</code>) pertenece al hilo principal, los objetos no se pueden pasar de un contexto a otro (se pasa su identificador, de tipo <code>PersistentIdentifier</code>, el equivalente al <code>objectID</code>), y el trabajo pesado se hace en otro contexto. Para esto último, SwiftData ofrece la macro <code>@ModelActor</code>, que crea un actor con su propio contexto, integrado con la concurrencia de Swift que vimos en la sesión anterior.</p>
+<h2 id="equivalencias">Equivalencias<a class="headerlink" href="#equivalencias" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Core Data</th>
+<th>SwiftData</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archivo <code>.xcdatamodeld</code> y editor visual</td>
+<td>Clases con <code>@Model</code></td>
+</tr>
+<tr>
+<td>Entidad</td>
+<td>Clase <code>@Model</code></td>
+</tr>
+<tr>
+<td><code>NSManagedObject</code></td>
+<td>Objeto de una clase <code>@Model</code></td>
+</tr>
+<tr>
+<td><code>NSPersistentContainer</code></td>
+<td><code>ModelContainer</code></td>
+</tr>
+<tr>
+<td><code>NSManagedObjectContext</code></td>
+<td><code>ModelContext</code></td>
+</tr>
+<tr>
+<td><code>@FetchRequest</code></td>
+<td><code>@Query</code></td>
+</tr>
+<tr>
+<td><code>NSPredicate</code> (cadena)</td>
+<td><code>#Predicate</code> (código Swift)</td>
+</tr>
+<tr>
+<td><code>NSSortDescriptor</code></td>
+<td><code>SortDescriptor</code> o <em>key path</em> en <code>@Query</code></td>
+</tr>
+<tr>
+<td>Restricción de valores únicos</td>
+<td><code>@Attribute(.unique)</code></td>
+</tr>
+<tr>
+<td>Relación "a muchos" (<code>NSSet</code>)</td>
+<td>Array</td>
+</tr>
+<tr>
+<td><code>objectID</code></td>
+<td><code>persistentModelID</code></td>
+</tr>
+<tr>
+<td>Contexto en segundo plano</td>
+<td>Actor con <code>@ModelActor</code></td>
+</tr>
+<tr>
+<td>Versiones del modelo y <em>mapping model</em></td>
+<td><code>VersionedSchema</code> y <code>SchemaMigrationPlan</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="core-data-o-swiftdata">¿Core Data o SwiftData?<a class="headerlink" href="#core-data-o-swiftdata" title="Permanent link">&para;</a></h2>
+<p>SwiftData es claramente el futuro, y su código es mucho más sencillo y seguro. Pero conviene tener en cuenta algunas cosas antes de elegirlo:</p>
+<ul>
+<li><strong>Solo funciona a partir de iOS 17.</strong> Una app que tenga que funcionar en versiones anteriores tiene que usar Core Data.</li>
+<li><strong>Es un <em>framework</em> joven.</strong> La primera versión, la de iOS 17, tiene limitaciones y algunos errores conocidos, y varias funcionalidades importantes (como los índices) no llegaron hasta iOS 18. Por ejemplo, no tiene un equivalente a <code>@SectionedFetchRequest</code>: para mostrar una lista con secciones hay que agrupar los resultados nosotros.</li>
+<li><strong>Algunos comportamientos son distintos.</strong> Por ejemplo, con <code>@Attribute(.unique)</code>, si insertamos un objeto con un valor que ya existe, SwiftData no da un error, sino que <strong>actualiza</strong> el objeto existente con los valores del nuevo (lo que en Core Data sería la <em>merge policy</em> <code>mergeByPropertyObjectTrump</code>). El ejercicio de nombres de libreta únicos funcionaría de forma muy distinta.</li>
+<li><strong>La inmensa mayoría de apps existentes usan Core Data</strong>, y lo seguirán usando durante años. Si trabajáis en una de ellas, es lo que tendréis que mantener.</li>
+</ul>
+<p>En cualquier caso, lo que habéis aprendido en estas sesiones sirve para ambos: el modelo de datos, el contexto, las consultas, las migraciones y las reglas de concurrencia son los mismos conceptos con distinta sintaxis.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

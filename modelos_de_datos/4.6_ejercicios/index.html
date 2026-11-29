@@ -1,0 +1,880 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>4.6 ejercicios - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#anadir-la-entidad-libreta-015-puntos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.6 ejercicios
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.4_preferencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#anadir-la-entidad-libreta-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadir la entidad Libreta (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crear-libretas-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crear libretas (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seleccionar-la-libreta-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seleccionar la libreta (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asociar-una-libreta-a-la-nota-actual-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asociar una libreta a la nota actual (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nombres-de-libreta-unicos-02-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nombres de libreta únicos (0.2 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validar-el-nombre-de-la-libreta-02-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar el nombre de la libreta (0.2 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mostrar-la-libreta-al-listar-las-notas-opcional-sin-puntuacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mostrar la libreta al listar las notas (opcional, sin puntuación)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>4.6 ejercicios</h1>
+
+<p>En esta sesión vamos a continuar trabajando sobre la aplicación de notas de la primera sesión de Core Data. <strong>Necesitarás que la sesión anterior esté terminada</strong> para poder continuar con esta.</p>
+<p>Vamos a ampliar el modelo de datos añadiendo una nueva entidad, "Libreta", que tendrá una relación de uno a muchos con "Nota". Cada libreta contendrá muchas notas, pero cada nota solo puede estar en una libreta.</p>
+<p>Los cuatro primeros apartados son guiados. En los dos últimos tendrás que aplicar por tu cuenta lo que se ha explicado en la teoría con el ejemplo de la aplicación de mensajería.</p>
+<h2 id="anadir-la-entidad-libreta-015-puntos">Añadir la entidad <code>Libreta</code> (0.15 puntos)<a class="headerlink" href="#anadir-la-entidad-libreta-015-puntos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Añadir la entidad <code>Libreta</code>, con un atributo llamado <code>nombre</code> de tipo <code>String</code></li>
+<li>Crear una relación "a muchos" de <code>Libreta</code> a <code>Nota</code> y "a uno" de <code>Nota</code> a <code>Libreta</code>, y establecer cada una como inversa de la otra</li>
+<li><strong>Deja las dos relaciones como opcionales</strong> (es la opción por defecto)</li>
+<li><strong>Elige la <em>delete rule</em> de cada una de las dos relaciones</strong>. Piensa qué debería pasar con las notas de una libreta si la libreta se borra, y qué debería pasar con la libreta si se borra una de sus notas. En la entrega, indica qué reglas has elegido y justifícalo brevemente (dos o tres líneas). No hay una única respuesta correcta, pero sí respuestas mejor y peor justificadas.</li>
+</ul>
+<blockquote>
+<p>Recuerda que según las convenciones de Core Data, la relación de Libreta a Nota se debería llamar "notas" y la de nota a libreta, "libreta". Así, por ejemplo luego podríamos acceder a las notas de una libreta <code>miLibreta</code> con <code>miLibreta.notas</code>, lo que resulta intuitivo en el código.</p>
+</blockquote>
+<div class="admonition warning">
+<p class="admonition-title">Cambios en el modelo</p>
+<p>Cambiar el modelo cuando ya hay datos guardados plantea problemas que veremos en la sesión dedicada a migraciones. Para este cambio Core Data se las arreglará solo si dejas la relación como opcional. Si la app termina con un error al arrancar tras cambiar el modelo, bórrala del simulador (mantener pulsado el icono &gt; <code>Eliminar app</code>) para empezar con la base de datos vacía.</p>
+</div>
+<h2 id="crear-libretas-015-puntos">Crear libretas (0.15 puntos)<a class="headerlink" href="#crear-libretas-015-puntos" title="Permanent link">&para;</a></h2>
+<p>Para simplificar, añadiremos a la pantalla de nueva nota un botón "Nueva libreta" que, al pulsarlo, mostrará un cuadro de diálogo (<em>alert</em>) con un campo de texto para escribir el nombre.</p>
+<div class="admonition note">
+<p class="admonition-title">Nuevo en SwiftUI: <code>.alert</code></p>
+<p>En SwiftUI, un cuadro de diálogo no se "muestra" llamando a un método, sino que se <strong>declara</strong> asociado a una variable <code>Bool</code> de estado: el diálogo aparece cuando la variable se pone a <code>true</code>, y SwiftUI la vuelve a poner a <code>false</code> automáticamente cuando el usuario pulsa cualquiera de sus botones. Es la misma idea de siempre: no modificamos la pantalla, modificamos una variable.</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">alert</span><span class="p">(</span><span class="s">&quot;Título&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">isPresented</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">mostrando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//los campos de texto y los botones del diálogo</span>
+<span class="p">}</span><span class="w"> </span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Mensaje que aparece debajo del título&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Dentro del diálogo podemos poner campos de texto (<code>TextField</code>) y botones. Un botón con <code>role: .cancel</code> es el de cancelar.</p>
+</div>
+<p>En <code>NuevaNotaView</code>, añade estas dos variables de estado:</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">mostrandoNuevaLibreta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">nombreLibreta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+</code></pre></div>
+<p>y este botón dentro del <code>VStack</code>, por ejemplo justo encima del área de texto:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Nueva libreta&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">nombreLibreta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="n">mostrandoNuevaLibreta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+<span class="p">.</span><span class="n">alert</span><span class="p">(</span><span class="s">&quot;Nueva libreta&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">isPresented</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">mostrandoNuevaLibreta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TextField</span><span class="p">(</span><span class="s">&quot;Nombre&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">nombreLibreta</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Crear&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">crearLibreta</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Cancelar&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">role</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">cancel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Escribe el nombre para la nueva libreta&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Escribe la función <code>crearLibreta()</code>, que debe <strong>crear la libreta</strong> con el nombre escrito y <strong>guardarla</strong> usando Core Data. Muestra en el <code>mensaje</code> de la pantalla si se ha creado correctamente o el error que se haya producido.</li>
+</ul>
+<h2 id="seleccionar-la-libreta-015-puntos">Seleccionar la libreta (0.15 puntos)<a class="headerlink" href="#seleccionar-la-libreta-015-puntos" title="Permanent link">&para;</a></h2>
+<p>Para que el usuario pueda elegir en qué libreta guardar la nota vamos a usar un selector (<code>Picker</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Nuevo en SwiftUI: <code>Picker</code></p>
+<p>Un <code>Picker</code> muestra una serie de opciones y deja seleccionar una. Se conecta mediante un <em>binding</em> a una variable de estado, la <em>selección</em>, que contiene la opción elegida. Cada opción se identifica con el modificador <code>.tag</code>, que indica qué valor tomará la selección si el usuario la elige:</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;rojo&quot;</span>
+
+<span class="n">Picker</span><span class="p">(</span><span class="s">&quot;Color&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">selection</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Rojo&quot;</span><span class="p">).</span><span class="n">tag</span><span class="p">(</span><span class="s">&quot;rojo&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Verde&quot;</span><span class="p">).</span><span class="n">tag</span><span class="p">(</span><span class="s">&quot;verde&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>El valor de <code>.tag</code> debe ser exactamente del mismo tipo que la selección</strong>. Si no lo es, el compilador no se queja, pero al elegir una opción la selección no cambia. Es un error muy habitual.</p>
+<p>Cuando las opciones salen de una colección de datos usamos <code>ForEach</code>, que genera una vista por cada elemento, igual que hace <code>List</code> con las filas.</p>
+</div>
+<ul>
+<li>Declara en <code>NuevaNotaView</code> una propiedad <code>libretas</code> con <code>@FetchRequest</code> que obtenga todas las libretas ordenadas alfabéticamente por nombre.</li>
+<li>Añade una variable de estado para la libreta seleccionada. Es opcional, porque una nota puede no tener libreta:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">libretaSeleccionada</span><span class="p">:</span><span class="w"> </span><span class="n">Libreta</span><span class="p">?</span>
+</code></pre></div>
+<ul>
+<li>Añade el <code>Picker</code> junto al botón "Nueva libreta". Por ejemplo, en un <code>HStack</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">HStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Picker</span><span class="p">(</span><span class="s">&quot;Libreta&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">selection</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">libretaSeleccionada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Sin libreta&quot;</span><span class="p">).</span><span class="n">tag</span><span class="p">(</span><span class="kc">nil</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Libreta</span><span class="p">?)</span>
+<span class="w">        </span><span class="n">ForEach</span><span class="p">(</span><span class="n">libretas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">libreta</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">libreta</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">).</span><span class="n">tag</span><span class="p">(</span><span class="n">libreta</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Libreta</span><span class="p">?)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Spacer</span><span class="p">()</span>
+<span class="w">    </span><span class="c1">//...aquí el botón &quot;Nueva libreta&quot; con su .alert</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Fíjate en el <code>as Libreta?</code> de los <code>.tag</code>: como la selección es de tipo <code>Libreta?</code>, los valores de las opciones tienen que serlo también.</p>
+<p>Comprueba que al crear una libreta nueva aparece inmediatamente en el selector. No has tenido que hacer nada para ello: como <code>libretas</code> es una <code>@FetchRequest</code>, la vista se actualiza sola cuando se crea una libreta en el contexto.</p>
+<h2 id="asociar-una-libreta-a-la-nota-actual-015-puntos">Asociar una libreta a la nota actual (0.15 puntos)<a class="headerlink" href="#asociar-una-libreta-a-la-nota-actual-015-puntos" title="Permanent link">&para;</a></h2>
+<p>Falta que cuando se guarde la nota, se le asocie la libreta que aparece seleccionada en el <em>picker</em>. Igual que asignas el "texto" y la "fecha" de la nota, <strong>asígnale también la libreta seleccionada usando la relación "a uno" entre <code>Nota</code> y <code>Libreta</code></strong>. Si está seleccionada la opción "Sin libreta", la nota quedará sin libreta.</p>
+<h2 id="nombres-de-libreta-unicos-02-puntos">Nombres de libreta únicos (0.2 puntos)<a class="headerlink" href="#nombres-de-libreta-unicos-02-puntos" title="Permanent link">&para;</a></h2>
+<p>No debe poder haber dos libretas con el mismo nombre. Si el usuario intenta crear una libreta con un nombre que ya existe, la app debe mostrarle un aviso en el <code>mensaje</code> de la pantalla y no crearla.</p>
+<ul>
+<li>Añade al modelo la restricción necesaria.</li>
+<li>Elige la <em>merge policy</em> adecuada para conseguir el comportamiento pedido.</li>
+<li>Trata el posible error al guardar la libreta.</li>
+</ul>
+<p>Para comprobar que funciona correctamente, prueba esta secuencia: crea una libreta "Trabajo", intenta crear otra "Trabajo" (debe aparecer el aviso y <strong>no debe aparecer una segunda "Trabajo" en el selector</strong>), y a continuación crea una libreta "Casa" y guarda una nota. <strong>Las dos últimas operaciones tienen que funcionar con normalidad.</strong> Si no es así, repasa en la sección de CRUD qué ocurre con los objetos que han provocado un error al guardar.</p>
+<h2 id="validar-el-nombre-de-la-libreta-02-puntos">Validar el nombre de la libreta (0.2 puntos)<a class="headerlink" href="#validar-el-nombre-de-la-libreta-02-puntos" title="Permanent link">&para;</a></h2>
+<p>El nombre de una libreta no puede estar vacío ni estar formado solo por espacios. Si no es válido, igual que en el apartado anterior, la app mostrará un aviso (con un mensaje que explique el problema) y no creará la libreta.</p>
+<ul>
+<li>La validación debe hacerse <strong>en el modelo de Core Data</strong>, no comprobando el texto en la vista antes de crear la libreta. Así se cumplirá desde cualquier parte de la aplicación que cree o modifique libretas.</li>
+<li>Una parte de la condición se puede expresar con las reglas del <code>Data Model Inspector</code>, pero otra no: piensa cuál necesita una validación propia.</li>
+</ul>
+<blockquote>
+<p>Pista: para saber si una cadena está formada solo por espacios puedes quitárselos con <code>trimmingCharacters(in: .whitespaces)</code> y ver si el resultado está vacío.</p>
+</blockquote>
+<p>Prueba a crear libretas con nombre vacío, con solo espacios, con un nombre repetido, y finalmente con un nombre válido, que debe crearse sin problemas.</p>
+<h2 id="mostrar-la-libreta-al-listar-las-notas-opcional-sin-puntuacion">Mostrar la libreta al listar las notas (opcional, sin puntuación)<a class="headerlink" href="#mostrar-la-libreta-al-listar-las-notas-opcional-sin-puntuacion" title="Permanent link">&para;</a></h2>
+<p>En <code>ListaNotasView</code>, muestra debajo del texto de cada nota el nombre de su libreta, en letra más pequeña y en color secundario (o "Sin libreta" si no tiene).</p>
+<p>Para practicar, extrae la fila a una subvista <code>FilaNota</code>, que reciba la nota como propiedad.</p>
+<div class="admonition note">
+<p class="admonition-title">Nuevo en SwiftUI: <code>@ObservedObject</code></p>
+<p>Cuando una subvista recibe un objeto de Core Data, conviene declararlo con <code>@ObservedObject</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">FilaNota</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">ObservedObject</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="n">Nota</span>
+<span class="w">    </span><span class="c1">//...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Así, si el objeto cambia (por ejemplo, si se modifica el texto de la nota), la subvista se redibuja. Sin <code>@ObservedObject</code> la subvista mostraría el texto antiguo hasta que algo más provocara que se redibujara. Los objetos de Core Data son <code>ObservableObject</code>, un tipo de objeto que avisa a las vistas que lo observan cuando cambia alguna de sus propiedades.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

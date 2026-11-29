@@ -1,0 +1,1052 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Miniproyecto: app restaurante (2.5 puntos en total) - PDDM-iOS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="Teal" data-md-color-accent="Teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#miniproyecto-app-restaurante-25-puntos-en-total" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PDDM-iOS" class="md-header__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PDDM-iOS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Miniproyecto: app restaurante (2.5 puntos en total)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PDDM-iOS" class="md-nav__button md-logo" aria-label="PDDM-iOS" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    PDDM-iOS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistencia básica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Persistencia básica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.0_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.1_sistema_de_archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.2_serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.3_property_lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Property lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../persistencia_basica/1.4_preferencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ¡Hola Core Data!. Una aplicación de ejemplo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.1_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.2_stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear el stack de Core Data en iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.3_entidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte I. almacenar datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/3.4_recuperar_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicio parte II. recuperar los datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hola_core_data/apendice_ver_almacenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apéndice. Cómo examinar el almacenamiento persistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#el-modelo-de-datos-05-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modelo de datos (0.5 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inicializar-los-datos-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicializar los datos (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-carta-05-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La carta (0.5 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="La carta (0.5 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#listado-de-platos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listado de platos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#busqueda-de-platos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Búsqueda de platos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-pedido-actual-075-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El pedido actual (0.75 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="El pedido actual (0.75 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-pedido-actual-en-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El pedido actual en la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anadir-un-plato-al-pedido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añadir un plato al pedido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mostrar-el-pedido-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mostrar el pedido actual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cambiar-la-cantidad-de-un-plato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiar la cantidad de un plato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#realizar-y-cancelar-el-pedido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Realizar y cancelar el pedido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-historial-05-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El historial (0.5 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="miniproyecto-app-restaurante-25-puntos-en-total">Miniproyecto: <em>app</em> restaurante (2.5 puntos en total)<a class="headerlink" href="#miniproyecto-app-restaurante-25-puntos-en-total" title="Permanent link">&para;</a></h1>
+<p>El objetivo es desarrollar una pequeña aplicación para gestionar pedidos <em>online</em> a un restaurante. Almacenaremos en Core Data los datos de la carta y de los pedidos realizados por el usuario, y usaremos buena parte de lo que hemos visto en el bloque: modelo de datos, consultas con secciones y búsqueda, relaciones, concurrencia...</p>
+<p>Descárgate la plantilla de la aplicación desde Moodle. En ella está ya implementada la interfaz de usuario: tú tienes que implementar las funcionalidades relacionadas con Core Data. La plantilla compila y se puede ejecutar desde el principio: verás las tres pestañas de la app (la carta, el pedido actual y el historial de pedidos) con datos de ejemplo, que irás sustituyendo por los datos reales.</p>
+<p>Estos son los archivos de la plantilla:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RestauranteApp.swift</code></td>
+<td>Estructura principal. Al arrancar llama a la importación de los platos</td>
+</tr>
+<tr>
+<td><code>Persistence.swift</code></td>
+<td>El <code>PersistenceController</code>, como en la plantilla de Xcode</td>
+</tr>
+<tr>
+<td><code>ContentView.swift</code></td>
+<td>El <code>TabView</code> con las tres pestañas</td>
+</tr>
+<tr>
+<td><code>Util/ImportadorPlatos.swift</code></td>
+<td>Lee los platos del JSON y los importa en Core Data</td>
+</tr>
+<tr>
+<td><code>Carta/CartaView.swift</code> y <code>Carta/FilaPlato.swift</code></td>
+<td>La carta y cada una de sus filas</td>
+</tr>
+<tr>
+<td><code>Pedido/PedidoActualView.swift</code></td>
+<td>La pestaña del pedido actual</td>
+</tr>
+<tr>
+<td><code>Pedido/FormularioPedido.swift</code> y <code>Pedido/FilaLinea.swift</code></td>
+<td>El formulario con las líneas del pedido, el total y los datos de entrega, y cada una de sus líneas</td>
+</tr>
+<tr>
+<td><code>Historial/HistorialView.swift</code></td>
+<td>El historial de pedidos</td>
+</tr>
+<tr>
+<td><code>platos.json</code></td>
+<td>Los datos de los platos de la carta</td>
+</tr>
+</tbody>
+</table>
+<p>En el código encontrarás comentarios <code>//TODO:</code> donde tienes que añadir código.</p>
+<blockquote>
+<p>Las filas de la carta (<code>FilaPlato</code>) y del pedido (<code>FilaLinea</code>) ya están hechas. No reciben objetos de Core Data sino datos simples (nombre, precio, cantidad...) y una clausura con la acción a ejecutar al pulsar el botón "Añadir" o al cambiar la cantidad. Así compilan aunque todavía no hayas creado el modelo de datos.</p>
+</blockquote>
+<h2 id="el-modelo-de-datos-05-puntos">El modelo de datos (0.5 puntos)<a class="headerlink" href="#el-modelo-de-datos-05-puntos" title="Permanent link">&para;</a></h2>
+<p><strong>En el proyecto abre el fichero <code>Restaurante.xcdatamodeld</code> y crea el siguiente modelo de datos</strong></p>
+<p>Nuestro modelo de datos debe tener tres entidades, <code>Plato</code>, <code>Pedido</code> y <code>LineaPedido</code>. Esta última es la que relaciona los platos con los pedidos, guardando cuántas unidades de un plato se han incluido en un pedido. </p>
+<blockquote>
+<p>En la figura, las flechas dobles representan relaciones "a muchos" y las flechas simples "a uno"</p>
+</blockquote>
+<p><img alt="" src="../modelo_datos.png" /></p>
+<div class="admonition info">
+<p class="admonition-title">Consejos</p>
+<ul>
+<li>Crea primero todas las entidades y después las relaciones, si no no podrás especificar la entidad destino de cada relación</li>
+<li>Las relaciones por defecto se crean "a uno", recuerda modificar esto en el panel derecho de Xcode si es necesario</li>
+</ul>
+</div>
+<p>Cada entidad debe tener las siguientes propiedades y relaciones</p>
+<ul>
+<li><code>Plato</code>:<ul>
+<li>Propiedades:<ul>
+<li><code>nombre</code> de tipo <code>String</code></li>
+<li><code>descripcion</code> de tipo <code>String</code></li>
+<li><code>precio</code> de tipo <code>Double</code></li>
+<li><code>tipo</code> de tipo <code>String</code></li>
+</ul>
+</li>
+<li>Relaciones:<ul>
+<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>plato</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>Pedido</code>:<ul>
+<li>Propiedades:<ul>
+<li><code>direccion</code> de tipo <code>String</code></li>
+<li><code>fecha</code> de tipo <code>Date</code></li>
+<li><code>telefono</code> de tipo <code>String</code></li>
+</ul>
+</li>
+<li>Relaciones:<ul>
+<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>pedido</code>. En la regla de borrado (<em>delete rule</em>) pon <code>Cascade</code> para que al eliminar un pedido se eliminen automáticamente sus líneas.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>LineaPedido</code>:<ul>
+<li>Propiedades<ul>
+<li><code>cantidad</code> de tipo <code>Integer 16</code></li>
+</ul>
+</li>
+<li>Relaciones<ul>
+<li><code>pedido</code>, relación "a uno" con destino <code>Pedido</code>. La inversa es la relación <code>lineasPedido</code></li>
+<li><code>plato</code>, relación "a uno" con destino <code>Plato</code>. La inversa es la relación <code>lineasPedido</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Deja todos los atributos como opcionales</strong>. En particular, la fecha de un pedido tiene que poder ser <code>nil</code>, ya que la usaremos para distinguir el pedido que el usuario está haciendo en este momento (todavía sin fecha) de los ya realizados (ver el apartado del pedido actual).</p>
+<p><strong>Elige tú la <em>delete rule</em> de la relación <code>lineasPedido</code> de <code>Plato</code></strong>: ¿qué debería ocurrir con las líneas de pedido de un plato si el restaurante lo quita de la carta? En la entrega, indica qué regla has elegido y justifícalo brevemente.</p>
+<div class="admonition info">
+<p class="admonition-title">Simplificaciones</p>
+<p>Deberíamos usar tipos <code>Decimal</code> en los precios para evitar errores de redondeo, pero usaremos <code>Double</code> por simplicidad, ya que <code>Decimal</code> no se acepta directamente en Core Data y tendríamos que usar un <em>transformable</em>. Además, el tipo del plato debería ser un enumerado, pero estos tampoco se pueden almacenar directamente en Core Data.</p>
+</div>
+<h2 id="inicializar-los-datos-025-puntos">Inicializar los datos (0.25 puntos)<a class="headerlink" href="#inicializar-los-datos-025-puntos" title="Permanent link">&para;</a></h2>
+<p>Un problema habitual en Core Data es cómo rellenar inicialmente la base de datos. Un enfoque muy habitual es incluir en el proyecto un archivo con los datos en algún formato estándar (JSON, CSV, YAML,...) y copiarlos a Core Data la primera vez que se ejecuta la app. Es lo que haremos aquí.</p>
+<p>Los datos de los platos del restaurante están en el archivo <code>platos.json</code>. En <code>Util/ImportadorPlatos.swift</code>, la función <code>importarSiHaceFalta</code>, que se llama al arrancar la app, lee el JSON y lo almacena en un array de <code>structs</code> de tipo <code>DatosPlato</code>. Para que la importación se haga solo la primera vez, usa una preferencia de usuario llamada <code>platosImportados</code>: si está a <code>true</code>, no se importa nada.</p>
+<p><strong>Añade el código que copie los datos de los <code>structs</code> a entidades <code>Plato</code> en Core Data</strong>, donde está el comentario <code>//TODO</code>. Las propiedades de <code>DatosPlato</code> tienen los mismos nombres y tipos que en la entidad <code>Plato</code>.</p>
+<ul>
+<li>La importación debe hacerse <strong>en un contexto en segundo plano</strong>, como vimos en la sesión de concurrencia. Con los pocos platos de este ejemplo no se notaría, pero una carta real podría tener muchos más datos, y no queremos bloquear la interfaz al arrancar la app.</li>
+<li>Cuando hayas implementado la importación, <strong>descomenta la línea que pone la preferencia <code>platosImportados</code> a <code>true</code></strong>. Está comentada para que no se marquen los platos como importados antes de que la importación funcione.</li>
+</ul>
+<p>Tras esto, con la ayuda de la aplicación SimSim puedes echarle un vistazo a la base de datos de SQLite creada por Core Data para ver si están los registros. En SimSim selecciona la app <code>Restaurante</code> y luego la opción <code>Terminal</code> para abrir una terminal en la carpeta de la <em>app</em> en el simulador. Para ver la base de datos SQLite puedes hacer en esta terminal:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;Library/Application Support&quot;</span>
+sqlite3<span class="w"> </span>Restaurante.sqlite
+<span class="c1">##Debería aparecer el prompt de sqlite -&gt; &quot;sqlite&gt;&quot;</span>
+<span class="c1">##Con esta orden puedes ver la estructura de la BD</span>
+.schema
+<span class="c1">##Las tablas tendrán el mismo nombre que las entidades de Core Data con una &quot;Z&quot; delante</span>
+<span class="c1">##Por tanto puedes ver los platos con</span>
+<span class="k">select</span><span class="w"> </span>*<span class="w"> </span>from<span class="w"> </span>ZPLATO<span class="p">;</span>
+<span class="c1">##Puedes salir de sqlite con .quit</span>
+</code></pre></div>
+<p>Para forzar la recarga de los datos tendrás que borrar las preferencias y la base de datos. Lo más sencillo es borrar la app del simulador (mantener pulsado el icono &gt; <code>Eliminar app</code>), o usar la opción <code>Reset Application Data</code> de SimSim.</p>
+<h2 id="la-carta-05-puntos">La carta (0.5 puntos)<a class="headerlink" href="#la-carta-05-puntos" title="Permanent link">&para;</a></h2>
+<p>Esta parte de la <em>app</em> es la que muestra los platos y nos permite añadirlos al pedido. Está en <code>CartaView</code>.</p>
+<h3 id="listado-de-platos">Listado de platos<a class="headerlink" href="#listado-de-platos" title="Permanent link">&para;</a></h3>
+<p><strong>Muestra los platos de la carta agrupados en secciones según su tipo</strong>, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para cada plato usa una <code>FilaPlato</code>, y borra la sección de ejemplo.</p>
+<p>Por ahora, en la acción de "Añadir" de cada fila basta con un <code>print</code> del nombre del plato.</p>
+<div class="admonition info">
+<p class="admonition-title">Ayuda</p>
+<p>Repasa la sección "Consultas en las vistas" de la sesión de consultas, en particular el apartado sobre secciones.</p>
+</div>
+<h3 id="busqueda-de-platos">Búsqueda de platos<a class="headerlink" href="#busqueda-de-platos" title="Permanent link">&para;</a></h3>
+<p><strong>Implementa la búsqueda de platos</strong>: la barra de búsqueda ya está en la vista, conectada a la variable <code>textoBusqueda</code>. Deben mostrarse los platos cuyo nombre <strong>o</strong> descripción contenga el texto buscado, sin distinguir mayúsculas/minúsculas ni acentos. Si el texto está vacío, deben mostrarse todos los platos.</p>
+<p>Comprueba que las secciones se actualizan correctamente al buscar: si buscas "queso", solo deben aparecer las secciones que tengan algún plato que lo contenga.</p>
+<p>Opcionalmente, puedes retardar la búsqueda para que no se lance en cada pulsación de tecla, como hiciste en la aplicación de notas.</p>
+<h2 id="el-pedido-actual-075-puntos">El pedido actual (0.75 puntos)<a class="headerlink" href="#el-pedido-actual-075-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="el-pedido-actual-en-la-base-de-datos">El pedido actual en la base de datos<a class="headerlink" href="#el-pedido-actual-en-la-base-de-datos" title="Permanent link">&para;</a></h3>
+<p>En la versión de UIKit de esta práctica, el pedido que el usuario está haciendo en cada momento (el "pedido actual") se guardaba en memoria. Esto tiene un problema: si el usuario cierra la app mientras está haciendo el pedido, lo pierde.</p>
+<p>Aquí lo haremos de otra forma: <strong>el pedido actual es el <code>Pedido</code> que no tiene fecha</strong>. Mientras el usuario va añadiendo platos, el pedido está guardado en Core Data sin fecha; al realizarlo, le pondremos la fecha y pasará a ser un pedido realizado. Así, el pedido actual se conserva aunque se cierre la app, y para encontrarlo basta con una consulta: el pedido cuya fecha es <code>nil</code>.</p>
+<h3 id="anadir-un-plato-al-pedido">Añadir un plato al pedido<a class="headerlink" href="#anadir-un-plato-al-pedido" title="Permanent link">&para;</a></h3>
+<p>Escribe en <code>CartaView</code> una función que reciba un <code>Plato</code> y lo añada al pedido actual, y llámala desde la acción del botón "Añadir" de cada fila:</p>
+<ul>
+<li>Busca el pedido actual. Si no hay ninguno (porque es el primer plato que se añade, o porque el anterior pedido ya se realizó), <strong>créalo</strong>.</li>
+<li>Si el plato <strong>ya está</strong> en el pedido actual, incrementa en 1 la cantidad de su línea de pedido.</li>
+<li>Si no, <strong>crea una nueva <code>LineaPedido</code></strong> con cantidad 1, y asóciala con el plato y con el pedido.</li>
+<li><strong>Guarda el contexto</strong>.</li>
+</ul>
+<h3 id="mostrar-el-pedido-actual">Mostrar el pedido actual<a class="headerlink" href="#mostrar-el-pedido-actual" title="Permanent link">&para;</a></h3>
+<p>La pestaña del pedido actual tiene dos vistas:</p>
+<ul>
+<li><code>PedidoActualView</code> es la pestaña en sí. Debe consultar el pedido actual (el <code>Pedido</code> sin fecha) y, si existe, mostrar un <code>FormularioPedido</code> con él. Si no existe, debe mostrar la vista <code>pedidoVacio</code>, que ya está hecha.</li>
+<li><code>FormularioPedido</code> recibe el pedido y muestra sus líneas, el total y los datos de entrega. Debe consultar las líneas de ese pedido, ordenadas alfabéticamente por el nombre del plato, y mostrar una <code>FilaLinea</code> por cada una (borra la de ejemplo). <strong>Calcula también el total</strong> del pedido en la propiedad <code>total</code>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Nuevo en SwiftUI: <code>@Binding</code></p>
+<p>Una variable <code>@State</code> pertenece a la vista que la declara. Cuando una subvista necesita leer <strong>y modificar</strong> una variable de estado de otra vista, la declara con <code>@Binding</code>: no guarda un valor propio, sino una "conexión" con la variable de la otra vista. Es lo mismo que hacen <code>TextField</code> o <code>Stepper</code> cuando les pasamos <code>$texto</code>, pero en una vista nuestra.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">Padre</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">5</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">VStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Volumen: </span><span class="si">\(</span><span class="n">volumen</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="c1">//le pasamos el binding con $</span>
+<span class="w">            </span><span class="n">ControlVolumen</span><span class="p">(</span><span class="n">volumen</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">volumen</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">struct</span><span class="w"> </span><span class="nc">ControlVolumen</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Binding</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumen</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Subir&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">volumen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w">   </span><span class="c1">//modifica la variable de Padre, que se redibuja</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Si la subvista tiene su propio inicializador, el parámetro es de tipo <code>Binding&lt;Int&gt;</code> y se asigna a la propiedad con un guion bajo delante, igual que hacíamos con <code>_mensajes = FetchRequest(...)</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">init</span><span class="p">(</span><span class="n">volumen</span><span class="p">:</span><span class="w"> </span><span class="n">Binding</span><span class="p">&lt;</span><span class="nb">Int</span><span class="p">&gt;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">_volumen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">volumen</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En el miniproyecto, <code>FormularioPedido</code> recibe así el <code>mensaje</code> de <code>PedidoActualView</code>: el mensaje tiene que vivir en la vista padre porque, al realizar o cancelar el pedido, el formulario desaparece y es la vista padre la que lo muestra.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Ayuda</p>
+<p>Para <code>FormularioPedido</code> tendrás que crear la consulta en el inicializador, como se explica en el apartado "Consultas que dependen de un parámetro" de la sesión de consultas. Además del pedido, el inicializador tendrá que recibir el <em>binding</em> del mensaje, y asignarlo a <code>_mensaje</code>. Al cambiar el inicializador, la <code>#Preview</code> de <code>FormularioPedido</code> dejará de compilar: bórrala (o, si quieres, crea un pedido de ejemplo en <code>PersistenceController.preview</code> y adáptala para usarlo).</p>
+<p>Al crear el <code>FormularioPedido</code> en <code>PedidoActualView</code>, añádele el modificador <code>.id(pedido.objectID)</code>. Así, cuando se realice un pedido y se cree otro nuevo, SwiftUI lo tratará como una vista distinta y empezará con los datos de entrega vacíos.</p>
+</div>
+<p>Comprueba que si añades platos en la carta y cambias a la pestaña "Tu pedido", aparecen, sin que hayas tenido que escribir código para actualizar la lista.</p>
+<div class="admonition warning">
+<p class="admonition-title">¿Por qué dos vistas?</p>
+<p>Podría parecer más sencillo hacer una sola vista que consultara directamente las líneas del pedido actual, con el predicado <code>pedido.fecha == nil</code>. Pero no funcionaría bien: una <code>@FetchRequest</code> solo se entera de los cambios en los objetos de <strong>su entidad</strong>. Al realizar el pedido cambia la fecha del <code>Pedido</code>, pero las <code>LineaPedido</code> no cambian, así que la consulta de líneas no se volvería a evaluar y las líneas seguirían en pantalla. En cambio, una consulta de pedidos sí se entera de que el pedido ha cambiado de fecha.</p>
+</div>
+<h3 id="cambiar-la-cantidad-de-un-plato">Cambiar la cantidad de un plato<a class="headerlink" href="#cambiar-la-cantidad-de-un-plato" title="Permanent link">&para;</a></h3>
+<p>Cuando el usuario cambia la cantidad con el <code>Stepper</code> de una fila, se ejecuta la clausura que se le pasa a <code>FilaLinea</code> con la nueva cantidad. <strong>Actualiza la cantidad de la línea de pedido correspondiente y guarda el contexto</strong>. El total debe actualizarse automáticamente.</p>
+<blockquote>
+<p>Para simplificar, la cantidad solo se puede mover entre 1 y 100: no se puede bajar a 0 para eliminar el plato.</p>
+</blockquote>
+<h3 id="realizar-y-cancelar-el-pedido">Realizar y cancelar el pedido<a class="headerlink" href="#realizar-y-cancelar-el-pedido" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Al pulsar "Realizar pedido", asigna al pedido la dirección, el teléfono y la fecha actual, y guarda el contexto. Como el pedido ya tiene fecha, deja de ser el pedido actual, y en la pestaña debe aparecer la vista de pedido vacío con el mensaje "¡Tu pedido está en camino!". El siguiente plato que se añada creará un pedido nuevo.</li>
+<li>Al pulsar "Cancelar pedido", borra el pedido actual de Core Data y guarda el contexto. Si la regla de borrado en cascada está puesta correctamente, al borrar un pedido deberían borrarse automáticamente todas sus líneas.</li>
+</ul>
+<p>Comprueba que si añades platos al pedido, detienes la app y la vuelves a ejecutar, el pedido actual sigue ahí.</p>
+<h2 id="el-historial-05-puntos">El historial (0.5 puntos)<a class="headerlink" href="#el-historial-05-puntos" title="Permanent link">&para;</a></h2>
+<p>En la pestaña "Historial" se deben mostrar los pedidos realizados por el usuario, del más reciente al más antiguo. Está en <code>HistorialView</code>, y puedes diseñar la interfaz como desees.</p>
+<ul>
+<li><strong>(0.25 puntos)</strong> Muestra una fila por cada pedido realizado, con su fecha, el importe total y el número de platos pedidos (sumando las cantidades de todas las líneas). Para calcular el total y el número de platos, escribe dos propiedades calculadas <code>total</code> y <code>numPlatos</code> en una extensión de la clase <code>Pedido</code>.</li>
+<li><strong>(0.25 puntos)</strong> Al pulsar sobre un pedido, se debe navegar a una pantalla de detalle que muestre sus líneas (plato, cantidad e importe de cada una), la dirección y el teléfono.</li>
+</ul>
+<p>Comprueba que, al realizar un pedido, aparece inmediatamente en el historial, y que los pedidos cancelados no aparecen.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
