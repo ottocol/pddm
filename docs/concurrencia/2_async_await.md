@@ -84,5 +84,47 @@ async let conversaciones = descargarConversaciones()
 let (listaUsuarios, listaConversaciones) = try await (usuarios, conversaciones)
 ```
 
+### Un número variable de operaciones: grupos de tareas
+
+`async let` sirve cuando sabemos al escribir el código cuántas operaciones vamos a lanzar. Pero muchas veces no lo sabemos: por ejemplo, si un servidor nos devuelve los usuarios repartidos en varias páginas, cada una en una URL distinta, y queremos descargarlas todas a la vez. Para estos casos están los **grupos de tareas**:
+
+```swift
+func descargarPaginas(_ urls: [URL]) async throws -> [Usuario] {
+    try await withThrowingTaskGroup(of: [Usuario].self) { grupo in
+        //lanzamos una tarea por cada URL. Todas se ejecutan a la vez
+        for url in urls {
+            grupo.addTask {
+                let (datos, _) = try await URLSession.shared.data(from: url)
+                return try JSONDecoder().decode([Usuario].self, from: datos)
+            }
+        }
+        //recogemos los resultados según van terminando
+        var todos: [Usuario] = []
+        for try await pagina in grupo {
+            todos.append(contentsOf: pagina)
+        }
+        return todos
+    }
+}
+```
+
+Veamos cómo funciona:
+
+- `withThrowingTaskGroup(of:)` crea un grupo de tareas cuyos resultados son del tipo indicado (aquí, cada tarea devuelve un array de usuarios). La versión `Throwing` es para tareas que pueden lanzar errores; si no lanzan, se usa `withTaskGroup`.
+- Con `addTask` añadimos tareas al grupo. Cada una empieza a ejecutarse inmediatamente, en paralelo con las demás, y fuera del hilo principal.
+- Con `for try await ... in grupo` recorremos los resultados **en el orden en que van terminando las tareas**, no en el que las lanzamos. Si el orden importa, cada tarea puede devolver también su posición.
+- El grupo no termina hasta que han terminado todas sus tareas. Si alguna lanza un error, el error sale del `for try await`, y el grupo **cancela automáticamente las tareas que quedan**. Lo mismo ocurre si se cancela la tarea que contiene el grupo: se cancelan todas sus tareas.
+
+Como el bucle `for try await` recibe los resultados de uno en uno, es un buen sitio para mostrar el progreso. Si la función está en el `MainActor` (por ejemplo, en una vista marcada con `@MainActor`, como veremos en la sección sobre el hilo principal), las tareas del grupo se ejecutan fuera del hilo principal, pero el bucle que recoge los resultados se ejecuta en él, y puede actualizar la interfaz:
+
+```swift
+var completadas = 0
+for try await pagina in grupo {
+    todos.append(contentsOf: pagina)
+    completadas += 1
+    progreso = "Descargadas \(completadas) de \(urls.count) páginas"
+}
+```
+
 !!! warning "`async` no significa "en otro hilo""
     Es muy habitual pensar que marcar una función como `async` hace que se ejecute en segundo plano. No es así: `async` solo significa que la función **puede esperar sin bloquear**. Si dentro de una función asíncrona hacemos un cálculo largo sin ningún `await`, ese cálculo ocupará el hilo en el que se esté ejecutando la función igual que si no fuera asíncrona. En qué hilo se ejecuta cada cosa lo veremos en la sección sobre el hilo principal.

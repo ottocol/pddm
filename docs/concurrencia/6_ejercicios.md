@@ -30,7 +30,10 @@ struct ImportarView: View {
     @State private var importando = false
     @State private var mensaje = ""
 
+    //las 10.000 notas en un solo archivo
     let urlNotas = URL(string: "https://URL-DE-LOS-APUNTES/datos/notas.json")!
+    //las mismas notas, repartidas en 5 archivos de 2.000
+    let urlsPartes = (1...5).map { URL(string: "https://URL-DE-LOS-APUNTES/datos/notas_\($0).json")! }
 
     var body: some View {
         VStack(spacing: 20) {
@@ -42,15 +45,19 @@ struct ImportarView: View {
             }
 
             Button("Descargar") {
-                //apartado 1
+                //apartado "Descargar las notas"
             }
 
             Button("Importar en el hilo principal") {
-                //apartado 2
+                //apartado "Importar en el hilo principal"
             }
 
             Button("Importar en segundo plano") {
-                //apartado 3
+                //apartado "Importar en segundo plano"
+            }
+
+            Button("Borrar todas las notas", role: .destructive) {
+                //apartado "Borrar todas las notas"
             }
 
             //se ve mientras se importa: si deja de girar, el hilo principal está bloqueado
@@ -65,9 +72,7 @@ struct ImportarView: View {
 }
 ```
 
-> Durante el ejercicio vas a importar varias veces 10.000 notas. Si quieres volver a empezar con la base de datos vacía, borra la app del simulador (mantener pulsado el icono > `Eliminar app`). Tendrás que volver a crear las libretas.
-
-## Descargar las notas (0.2 puntos)
+## Descargar las notas (0.15 puntos)
 
 Escribe en `ImportarView` una función que descargue el JSON de una URL y lo decodifique a un array de `NotaJSON`:
 
@@ -84,7 +89,15 @@ En la acción del botón "Descargar", llama a la función con la URL `urlNotas` 
 
 Comprueba que se descargan 10.000 notas. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.
 
-## Importar en el hilo principal (0.15 puntos)
+## Borrar todas las notas (0.1 puntos)
+
+Durante el ejercicio vas a importar varias veces 10.000 notas, así que lo primero es poder borrarlas fácilmente. Haz que el botón "Borrar todas las notas" borre todas las notas con un **borrado masivo** en un contexto en segundo plano, como se explica en la sección de Core Data, y muestre en `mensaje` cuántas notas se han borrado.
+
+Comprueba que, tras borrar, la lista de notas queda vacía **sin necesidad de cambiar de pestaña ni reiniciar la app**, y que las libretas siguen existiendo. Si la lista sigue mostrando las notas, repasa en la sección de Core Data qué hay que hacer después de una operación masiva.
+
+> Con este botón ya no hace falta borrar la app del simulador para volver a empezar.
+
+## Importar en el hilo principal (0.1 puntos)
 
 Escribe una función `importarEnPrincipal(_ notas: [NotaJSON])` que cree en el contexto de la vista (el `viewContext`) una `Nota` por cada nota del array, en la libreta seleccionada en el `Picker`, y al final guarde el contexto.
 
@@ -101,7 +114,7 @@ Importa las notas mientras observas el indicador de actividad, e intenta cambiar
 
 **Para la entrega:** indica cuánto ha tardado la importación, describe qué le pasa a la interfaz mientras tanto y explica por qué ocurre.
 
-## Importar en segundo plano (0.3 puntos)
+## Importar en segundo plano (0.25 puntos)
 
 Escribe una función `importarEnSegundoPlano(_ notas: [NotaJSON]) async throws` que haga la importación en un contexto en segundo plano, por lotes de 500 notas. Después de cada lote, actualiza `mensaje` para indicar el progreso ("Importadas 1500 de 10000", por ejemplo).
 
@@ -115,7 +128,7 @@ Comprueba que:
 - Si cambias a la pestaña de la lista durante la importación, las notas van apareciendo según se importan.
 - La app no se cierra por ningún error de concurrencia de Core Data (recuerda que tienes activada la depuración).
 
-**Para la entrega:** compara el tiempo con el del apartado anterior. Explica también por qué las notas aparecen en la lista sin que hayas escrito ningún código para actualizarla.
+**Para la entrega:** compara el tiempo con el del apartado anterior. Explica también por qué las notas aparecen en la lista sin que hayas escrito ningún código para actualizarla, y por qué en cambio en el borrado masivo sí tuviste que avisar al `viewContext`.
 
 ## Importar en la libreta seleccionada (0.15 puntos)
 
@@ -125,7 +138,7 @@ Primero hazlo de la forma "intuitiva": dentro del `perform`, asigna directamente
 
 **Para la entrega:** copia el mensaje de error que obtuviste y explica en dos o tres líneas por qué se produce y cómo lo has resuelto.
 
-## Cancelar la importación (0.2 puntos)
+## Cancelar la importación (0.1 puntos)
 
 Añade un botón "Cancelar" que se vea solo mientras se está importando, y que cancele la importación en segundo plano.
 
@@ -136,3 +149,25 @@ Añade un botón "Cancelar" que se vea solo mientras se está importando, y que 
 Comprueba que si pulsas "Cancelar" a mitad de la importación, se detiene y que el indicador de actividad desaparece.
 
 **Para la entrega:** las notas importadas antes de cancelar se quedan en la base de datos. ¿Te parece un comportamiento correcto? Si quisieras que la importación fuera "todo o nada" (o se importan todas las notas o ninguna), ¿cómo lo harías? No hace falta que lo implementes.
+
+## Descargar en paralelo (0.15 puntos)
+
+Las mismas 10.000 notas están también repartidas en 5 archivos de 2.000 notas cada uno (`urlsPartes`). Vamos a descargarlos todos a la vez.
+
+Escribe una función `descargarEnParalelo() async throws -> [NotaJSON]` que descargue los 5 archivos a la vez con un **grupo de tareas**, reutilizando `descargarNotas(de:)`, y que devuelva todas las notas juntas. Mientras se descargan, `mensaje` debe mostrar el progreso: "Descargados 3 de 5 archivos", por ejemplo.
+
+Modifica el botón "Importar en segundo plano" para que descargue las notas con esta función en lugar de descargar el archivo único.
+
+Comprueba que:
+
+- Se importan igualmente 10.000 notas.
+- El progreso de la descarga se ve en pantalla.
+- Si pulsas "Cancelar" mientras se están descargando los archivos, también se cancela la descarga.
+
+**Para la entrega:** mide el tiempo de descarga con un único archivo y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender.
+
+## Opcional: importación masiva (sin puntuación)
+
+Si te sobra tiempo, añade un botón "Importación masiva" que importe las notas con un `NSBatchInsertRequest`, avisando al `viewContext` de los objetos insertados, y mide el tiempo.
+
+**Para la entrega:** compara el tiempo con el de la importación por lotes. ¿Por qué con esta técnica no podrías guardar las notas en la libreta seleccionada? ¿En qué casos usarías cada una?

@@ -135,22 +135,60 @@ Para activarlo, en `Product > Scheme > Edit Scheme...`, sección `Run`, pestaña
 
 Es muy recomendable tenerlo activado siempre que se trabaje con varios contextos. Con él activado, verás en la consola el mensaje `CoreData: annotation: Core Data multi-threading assertions enabled.` al arrancar la app.
 
-## Ampliación: inserciones masivas
+## Operaciones masivas
 
-!!! info "Nota"
-    Este apartado es de ampliación. No lo necesitarás para los ejercicios.
+Todo lo que hemos hecho hasta ahora pasa por un contexto: para insertar mil mensajes, Core Data crea mil objetos en memoria, los guarda, y después los podemos liberar. Para operaciones realmente grandes existe otra posibilidad: las **operaciones masivas** (*batch requests*), que trabajan directamente sobre la base de datos, sin crear objetos en ningún contexto. Son muchísimo más rápidas, pero tienen limitaciones importantes:
 
-Para importaciones realmente grandes (cientos de miles de objetos) existe `NSBatchInsertRequest`, que inserta los datos directamente en la base de datos, sin crear objetos en ningún contexto. Es muchísimo más rápido, pero tiene limitaciones: no ejecuta las validaciones, no permite establecer relaciones y, como no pasa por ningún contexto, el `viewContext` no se entera automáticamente de los cambios: hay que incorporárselos a mano.
+- Como no pasan por ningún contexto, no ejecutan las validaciones del modelo ni ningún código de nuestras clases.
+- **El `viewContext` no se entera de los cambios**, ni siquiera con `automaticallyMergesChangesFromParent`, que solo funciona con los cambios que se guardan desde un contexto. Hay que avisarle a mano, y si no lo hacemos, la interfaz seguirá mostrando los datos antiguos.
+
+Se ejecutan con el método `execute` de un contexto, normalmente uno en segundo plano, dentro de su `perform`.
+
+### Borrado masivo
+
+`NSBatchDeleteRequest` borra todos los objetos que devuelva una *fetch request*. Por ejemplo, para borrar todos los mensajes de una conversación:
 
 ```swift
-//todo esto, dentro de un perform del contexto en segundo plano
-let filas = datos.map { ["texto": $0.texto, "fecha": $0.fecha] as [String: Any] }
-let request = NSBatchInsertRequest(entity: Mensaje.entity(), objects: filas)
-request.resultType = .objectIDs
-let resultado = try contextoFondo.execute(request) as? NSBatchInsertResult
-if let ids = resultado?.result as? [NSManagedObjectID] {
-    //avisamos al viewContext de los objetos insertados
-    NSManagedObjectContext.mergeChanges(fromRemoteContextSave: [NSInsertedObjectsKey: ids],
-                                        into: [PersistenceController.shared.container.viewContext])
+let idConversacion = conversacion.objectID
+let contextoFondo = PersistenceController.shared.container.newBackgroundContext()
+
+try await contextoFondo.perform {
+    //qué objetos queremos borrar. En el predicado podemos usar el objectID
+    let request = NSFetchRequest<NSFetchRequestResult>(entityName: "Mensaje")
+    request.predicate = NSPredicate(format: "conversacion == %@", argumentArray: [idConversacion])
+
+    let borrado = NSBatchDeleteRequest(fetchRequest: request)
+    //queremos que nos devuelva los IDs de los objetos borrados
+    borrado.resultType = .resultTypeObjectIDs
+    let resultado = try contextoFondo.execute(borrado) as? NSBatchDeleteResult
+
+    //avisamos al viewContext de los objetos que se han borrado
+    if let ids = resultado?.result as? [NSManagedObjectID] {
+        NSManagedObjectContext.mergeChanges(fromRemoteContextSave: [NSDeletedObjectsKey: ids],
+                                            into: [PersistenceController.shared.container.viewContext])
+    }
 }
 ```
+
+> Fíjate en que la *fetch request* es de tipo `NSFetchRequest<NSFetchRequestResult>` y no `NSFetchRequest<Mensaje>`: es el tipo que pide `NSBatchDeleteRequest`.
+
+### Inserción masiva
+
+`NSBatchInsertRequest` inserta los datos que le pasamos como un array de diccionarios, uno por objeto, con los nombres de los atributos como claves. Además de las limitaciones generales, **no permite establecer relaciones**: no podríamos indicar a qué conversación pertenece cada mensaje.
+
+```swift
+try await contextoFondo.perform {
+    let filas = datos.map { ["texto": $0.texto, "fecha": $0.fecha] as [String: Any] }
+    let insercion = NSBatchInsertRequest(entity: Mensaje.entity(), objects: filas)
+    insercion.resultType = .objectIDs
+    let resultado = try contextoFondo.execute(insercion) as? NSBatchInsertResult
+
+    //avisamos al viewContext de los objetos insertados
+    if let ids = resultado?.result as? [NSManagedObjectID] {
+        NSManagedObjectContext.mergeChanges(fromRemoteContextSave: [NSInsertedObjectsKey: ids],
+                                            into: [PersistenceController.shared.container.viewContext])
+    }
+}
+```
+
+En resumen: las operaciones masivas son la herramienta adecuada para borrar o importar grandes cantidades de datos sencillos, pero para todo lo demás (relaciones, validaciones, lógica propia), lo normal es trabajar con objetos en un contexto en segundo plano, como hemos visto en el resto de la sección.

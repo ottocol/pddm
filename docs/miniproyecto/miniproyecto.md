@@ -140,6 +140,43 @@ La pestaña del pedido actual tiene dos vistas:
 - `PedidoActualView` es la pestaña en sí. Debe consultar el pedido actual (el `Pedido` sin fecha) y, si existe, mostrar un `FormularioPedido` con él. Si no existe, debe mostrar la vista `pedidoVacio`, que ya está hecha.
 - `FormularioPedido` recibe el pedido y muestra sus líneas, el total y los datos de entrega. Debe consultar las líneas de ese pedido, ordenadas alfabéticamente por el nombre del plato, y mostrar una `FilaLinea` por cada una (borra la de ejemplo). **Calcula también el total** del pedido en la propiedad `total`.
 
+!!! note "Nuevo en SwiftUI: `@Binding`"
+    Una variable `@State` pertenece a la vista que la declara. Cuando una subvista necesita leer **y modificar** una variable de estado de otra vista, la declara con `@Binding`: no guarda un valor propio, sino una "conexión" con la variable de la otra vista. Es lo mismo que hacen `TextField` o `Stepper` cuando les pasamos `$texto`, pero en una vista nuestra.
+
+    ```swift
+    struct Padre: View {
+        @State private var volumen = 5
+
+        var body: some View {
+            VStack {
+                Text("Volumen: \(volumen)")
+                //le pasamos el binding con $
+                ControlVolumen(volumen: $volumen)
+            }
+        }
+    }
+
+    struct ControlVolumen: View {
+        @Binding var volumen: Int
+
+        var body: some View {
+            Button("Subir") {
+                volumen += 1   //modifica la variable de Padre, que se redibuja
+            }
+        }
+    }
+    ```
+
+    Si la subvista tiene su propio inicializador, el parámetro es de tipo `Binding<Int>` y se asigna a la propiedad con un guion bajo delante, igual que hacíamos con `_mensajes = FetchRequest(...)`:
+
+    ```swift
+    init(volumen: Binding<Int>) {
+        _volumen = volumen
+    }
+    ```
+
+    En el miniproyecto, `FormularioPedido` recibe así el `mensaje` de `PedidoActualView`: el mensaje tiene que vivir en la vista padre porque, al realizar o cancelar el pedido, el formulario desaparece y es la vista padre la que lo muestra.
+
 !!! info "Ayuda"
     Para `FormularioPedido` tendrás que crear la consulta en el inicializador, como se explica en el apartado "Consultas que dependen de un parámetro" de la sesión de consultas. Además del pedido, el inicializador tendrá que recibir el *binding* del mensaje, y asignarlo a `_mensaje`. Al cambiar el inicializador, la `#Preview` de `FormularioPedido` dejará de compilar: bórrala (o, si quieres, crea un pedido de ejemplo en `PersistenceController.preview` y adáptala para usarlo).
 
