@@ -1188,7 +1188,7 @@
 <p>En la sección anterior usamos la plantilla de Xcode para ver cómo funciona Core Data. Ahora vamos a hacer nuestra propia aplicación de notas partiendo de un proyecto <strong>sin</strong> Core Data, y añadiremos a mano solo las piezas que necesitamos. Verás que son las mismas que había en la plantilla, pero sin nada que sobre.</p>
 <h2 id="preparar-el-proyecto-y-crear-las-entidades-025-puntos">Preparar el proyecto y crear las entidades (0.25 puntos)<a class="headerlink" href="#preparar-el-proyecto-y-crear-las-entidades-025-puntos" title="Permanent link">&para;</a></h2>
 <h3 id="crear-el-proyecto">Crear el proyecto<a class="headerlink" href="#crear-el-proyecto" title="Permanent link">&para;</a></h3>
-<p>Crea un nuevo proyecto (<code>File &gt; New &gt; Project... &gt; iOS &gt; App</code>) llamado <code>NotasCoreData</code>, con interfaz <code>SwiftUI</code>. En la opción <code>Storage</code> deja seleccionado <code>None</code>: no queremos que Xcode genere el código de Core Data, lo vamos a escribir nosotros.</p>
+<p>Crea un nuevo proyecto (<code>File &gt; New &gt; Project... &gt; iOS &gt; App</code>) llamado <code>NotasCoreData</code>, con interfaz <code>SwiftUI</code>. <strong>En la opción <code>Storage</code> deja seleccionado <code>None</code></strong>: no queremos que Xcode genere el código de Core Data, lo vamos a escribir nosotros.</p>
 <h3 id="crear-el-modelo-de-datos">Crear el modelo de datos<a class="headerlink" href="#crear-el-modelo-de-datos" title="Permanent link">&para;</a></h3>
 <p>El modelo de datos es el archivo donde se definen las entidades. Créalo con <code>File &gt; New &gt; File...</code> y, en la sección <code>Core Data</code>, elige <code>Data Model</code>. Llámalo <code>NotasCoreData</code>. Se creará el archivo <code>NotasCoreData.xcdatamodeld</code>, que de momento está vacío.</p>
 <h3 id="el-contenedor-de-persistencia">El contenedor de persistencia<a class="headerlink" href="#el-contenedor-de-persistencia" title="Permanent link">&para;</a></h3>
@@ -1219,11 +1219,11 @@
 <li>Con <code>inMemory: true</code> la base de datos se guarda en <code>/dev/null</code>, es decir, en ningún sitio: los datos solo viven en memoria mientras se ejecuta la app. Lo usaremos en las <em>previews</em>, para no mezclar datos de prueba con los reales.</li>
 </ul>
 <h3 id="poner-el-contexto-en-el-entorno">Poner el contexto en el entorno<a class="headerlink" href="#poner-el-contexto-en-el-entorno" title="Permanent link">&para;</a></h3>
-<p>Para que todas las vistas puedan acceder al contexto, lo ponemos en el <em>entorno</em> de SwiftUI. Modifica <code>NotasApp.swift</code> para que quede así:</p>
+<p>Para que todas las vistas puedan acceder al contexto, lo ponemos en el <em>entorno</em> de SwiftUI. Modifica <code>NotasCoreDataApp.swift</code> para que quede así:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">SwiftUI</span>
 
 <span class="p">@</span><span class="n">main</span>
-<span class="kd">struct</span><span class="w"> </span><span class="nc">NotasApp</span><span class="p">:</span><span class="w"> </span><span class="n">App</span><span class="w"> </span><span class="p">{</span>
+<span class="kd">struct</span><span class="w"> </span><span class="nc">NotasCoreDataApp</span><span class="p">:</span><span class="w"> </span><span class="n">App</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">persistencia</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">Scene</span><span class="w"> </span><span class="p">{</span>

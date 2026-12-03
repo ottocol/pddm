@@ -1016,7 +1016,27 @@
 <li>Ejecuta la app, crea una nota en la pestaña "Nueva" y cambia a la pestaña "Lista": la nota debería aparecer sin necesidad de hacer nada más. Las notas que creaste en la sección anterior también deberían estar.</li>
 <li>Vuelve a la pestaña "Nueva", crea otra nota y vuelve a la lista: debe aparecer la primera, ya que es la más reciente.</li>
 <li>Detén la app y vuelve a ejecutarla: las notas siguen ahí.</li>
-<li>Escribe la <em>preview</em> de <code>ListaNotasView</code>, con el contexto de <code>PersistenceController.preview</code> en el entorno, como se explica en la sección anterior. En la <em>preview</em> deberían aparecer las 5 notas de ejemplo. Fíjate en que estas notas no aparecen al ejecutar la app, ya que la <em>preview</em> usa una base de datos distinta, en memoria.</li>
+<li>
+<p>Escribe la <em>preview</em> de <code>ListaNotasView</code>. Como en las otras vistas, necesita un contexto en memoria en el entorno, pero esta vez vamos a crear en él unas cuantas notas de ejemplo para que la lista no salga vacía:</p>
+<div class="highlight"><pre><span></span><code><span class="p">#</span><span class="n">Preview</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">contexto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">(</span><span class="n">inMemory</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">).</span><span class="n">container</span><span class="p">.</span><span class="n">viewContext</span>
+<span class="w">    </span><span class="c1">//creamos 5 notas, cada una una hora más antigua que la anterior</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mf">1.</span><span class="p">..</span><span class="mi">5</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">nota</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Nota</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contexto</span><span class="p">)</span>
+<span class="w">        </span><span class="n">nota</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Nota de ejemplo </span><span class="si">\(</span><span class="n">i</span><span class="si">)</span><span class="s">&quot;</span>
+<span class="w">        </span><span class="n">nota</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">(</span><span class="n">timeIntervalSinceNow</span><span class="p">:</span><span class="w"> </span><span class="nb">Double</span><span class="p">(</span><span class="o">-</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ListaNotasView</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">managedObjectContext</span><span class="p">,</span><span class="w"> </span><span class="n">contexto</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En la <em>preview</em> deberían aparecer las 5 notas de ejemplo, de la 1 a la 5. Estas notas no aparecen al ejecutar la app, ya que la <em>preview</em> usa una base de datos distinta, en memoria, que se crea de nuevo cada vez que se refresca la <em>preview</em>.</p>
+<p>Fíjate en dos detalles del código:</p>
+<ul>
+<li>Como el cierre de la <em>preview</em> ya no contiene solo la vista, hay que poner <code>return</code> delante de ella.</li>
+<li>No hemos llamado a <code>save()</code>. No hace falta: <code>@FetchRequest</code> también devuelve los objetos que están en el contexto aunque todavía no se hayan guardado.</li>
+</ul>
+</li>
 </ol>
 <blockquote>
 <p>Si la <em>preview</em> falla con un mensaje sobre que no encuentra la entidad (<em>NSFetchRequest could not locate an NSEntityDescription for entity name 'Nota'</em>), es que no has puesto el contexto en su entorno.</p>
