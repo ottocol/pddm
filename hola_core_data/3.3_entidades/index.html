@@ -1197,11 +1197,18 @@
 
 <span class="kd">struct</span><span class="w"> </span><span class="nc">PersistenceController</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">shared</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">//el modelo se carga una sola vez y lo comparten todos los contenedores</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">modelo</span><span class="p">:</span><span class="w"> </span><span class="bp">NSManagedObjectModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Bundle</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="n">url</span><span class="p">(</span><span class="n">forResource</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;NotasCoreData&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">withExtension</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;momd&quot;</span><span class="p">)</span><span class="o">!</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="bp">NSManagedObjectModel</span><span class="p">(</span><span class="n">contentsOf</span><span class="p">:</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="o">!</span>
+<span class="w">    </span><span class="p">}()</span>
+
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">container</span><span class="p">:</span><span class="w"> </span><span class="bp">NSPersistentContainer</span>
 
 <span class="w">    </span><span class="kd">init</span><span class="p">(</span><span class="n">inMemory</span><span class="p">:</span><span class="w"> </span><span class="nb">Bool</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="c1">//el nombre tiene que coincidir con el del .xcdatamodeld</span>
-<span class="w">        </span><span class="n">container</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSPersistentContainer</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;NotasCoreData&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">container</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSPersistentContainer</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;NotasCoreData&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">managedObjectModel</span><span class="p">:</span><span class="w"> </span><span class="kc">Self</span><span class="p">.</span><span class="n">modelo</span><span class="p">)</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">inMemory</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">container</span><span class="p">.</span><span class="n">persistentStoreDescriptions</span><span class="p">.</span><span class="bp">first</span><span class="p">!.</span><span class="n">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="n">fileURLWithPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/dev/null&quot;</span><span class="p">)</span>
 <span class="w">        </span><span class="p">}</span>
@@ -1214,7 +1221,8 @@
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>El nombre que pasamos a <code>NSPersistentContainer</code> debe coincidir con el del modelo de datos (sin la extensión). Si no coincide, la aplicación fallará al arrancar.</li>
+<li>El nombre <code>NotasCoreData</code> aparece dos veces (al buscar el archivo .momd y al crear el NSPersistentContainer) y en ambos casos debe coincidir con el del modelo de datos, sin la extensión. Si no coincide, la aplicación fallará al arrancar.</li>
+<li>El modelo de datos lo cargamos una sola vez, en la propiedad estática modelo, y se lo pasamos a todos los contenedores que creemos. El archivo <code>.momd</code> es la versión compilada del <code>.xcdatamodeld</code> que Xcode incluye en la aplicación. Esto es necesario porque en las <em>previews</em> conviven dos contenedores: el de la app (<code>shared</code>) y el que creamos en memoria para la <em>preview</em>. Si cada uno cargara su propia copia del modelo, Core Data encontraría dos entidades Nota distintas y no sabría cuál usar, y la <em>preview</em> podría fallar al hacer una consulta.</li>
 <li><code>loadPersistentStores</code> abre la base de datos (o la crea, la primera vez). Si falla no podemos hacer gran cosa, así que paramos la aplicación con <code>fatalError</code>.</li>
 <li>Con <code>inMemory: true</code> la base de datos se guarda en <code>/dev/null</code>, es decir, en ningún sitio: los datos solo viven en memoria mientras se ejecuta la app. Lo usaremos en las <em>previews</em>, para no mezclar datos de prueba con los reales.</li>
 </ul>
