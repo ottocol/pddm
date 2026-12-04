@@ -1149,24 +1149,24 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>En una relación ordenada, el <code>NSOrderedSet</code> se puede convertir a un array:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">//los mensajes de la conversación &quot;c&quot;, en orden</span>
-<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensajes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">mensajes</span><span class="p">?.</span><span class="n">array</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="c1">//los mensajes del grupo &quot;g&quot;, en orden</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensajes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">mensajes</span><span class="p">?.</span><span class="n">array</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="n">Mensaje</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">mensajes</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Para modificar una relación "a muchos" usamos los métodos <code>addToXXX</code> y <code>removeFromXXX</code> que genera Xcode:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Conversacion</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
-<span class="n">c</span><span class="p">.</span><span class="n">titulo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Quedada del viernes&quot;</span>
-<span class="n">c</span><span class="p">.</span><span class="n">comienzo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
-<span class="c1">//el usuario u empieza a participar en la conversación</span>
-<span class="n">u</span><span class="p">.</span><span class="n">addToConversaciones</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
-<span class="c1">//añadimos el mensaje m a la conversación</span>
-<span class="n">c</span><span class="p">.</span><span class="n">addToMensajes</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Grupo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">miContexto</span><span class="p">)</span>
+<span class="n">g</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Quedada del viernes&quot;</span>
+<span class="n">g</span><span class="p">.</span><span class="n">fechaCreacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="c1">//el usuario u se une al grupo</span>
+<span class="n">u</span><span class="p">.</span><span class="n">addToGrupos</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="c1">//añadimos el mensaje m al grupo</span>
+<span class="n">g</span><span class="p">.</span><span class="n">addToMensajes</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 <span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
 </code></pre></div>
-<p>De nuevo, Core Data actualiza automáticamente las inversas: <code>u</code> aparecerá entre los <code>participantes</code> de <code>c</code>, y <code>m.conversacion</code> será <code>c</code>. Por tanto, <code>c.addToMensajes(m)</code> y <code>m.conversacion = c</code> son equivalentes; podemos usar la que nos resulte más cómoda.</p>
+<p>De nuevo, Core Data actualiza automáticamente las inversas: <code>u</code> aparecerá entre los <code>miembros</code> de <code>g</code>, y <code>m.grupo</code> será <code>g</code>. Por tanto, <code>g.addToMensajes(m)</code> y <code>m.grupo = g</code> son equivalentes; podemos usar la que nos resulte más cómoda.</p>
 <blockquote>
 <p>Si vamos a recorrer a menudo una relación, para no tener que hacer el <em>cast</em> cada vez podemos añadir una propiedad calculada en una extensión, como vimos en la sección anterior:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">extension</span><span class="w"> </span><span class="nc">Usuario</span><span class="w"> </span><span class="p">{</span>
@@ -1193,12 +1193,12 @@
 <p>Una vez tenemos un objeto, a los objetos relacionados con él accedemos directamente a través de las relaciones, sin necesidad de más <em>fetch requests</em>: los mensajes de cada usuario estarán en <code>usuario.mensajes</code>.</p>
 <h2 id="borrado">Borrado<a class="headerlink" href="#borrado" title="Permanent link">&para;</a></h2>
 <p>Para eliminar un objeto llamamos a <code>delete</code> sobre el contexto, y como siempre, el borrado no se hace efectivo en el almacenamiento hasta que guardemos:</p>
-<div class="highlight"><pre><span></span><code><span class="n">miContexto</span><span class="p">.</span><span class="n">delete</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">miContexto</span><span class="p">.</span><span class="n">delete</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
 <span class="k">try</span><span class="w"> </span><span class="n">miContexto</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
 </code></pre></div>
 <p>Al borrar un objeto se aplican las <em>delete rules</em> de sus relaciones. En el modelo de mensajería:</p>
 <ul>
-<li>Al borrar la conversación <code>c</code>, como la regla de <code>Conversacion.mensajes</code> es <code>Cascade</code>, se borran también todos sus mensajes. Como la de <code>participantes</code> es <code>Nullify</code>, los usuarios no se borran, simplemente <code>c</code> desaparece de sus <code>conversaciones</code>.</li>
+<li>Al borrar el grupo <code>g</code>, como la regla de <code>Grupo.mensajes</code> es <code>Cascade</code>, se borran también todos sus mensajes. Como la de <code>miembros</code> es <code>Nullify</code>, los usuarios no se borran, simplemente <code>g</code> desaparece de sus <code>grupos</code>.</li>
 <li>Si intentamos borrar un usuario que tiene mensajes, como la regla de <code>Usuario.mensajes</code> es <code>Deny</code>, al hacer <code>save</code> se producirá un error de validación (<code>NSValidationRelationshipDeniedDeleteError</code>). Igual que en el caso del <code>login</code> repetido, tendremos que tratar el error y deshacer el borrado con <code>rollback()</code>.</li>
 </ul>
 <blockquote>

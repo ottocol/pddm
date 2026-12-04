@@ -1012,8 +1012,8 @@
 <p>Para explicar los conceptos de la sesión vamos a ir construyendo paso a paso el modelo de datos de una aplicación de mensajería sencilla, con tres entidades:</p>
 <ul>
 <li><code>Usuario</code>: cada usuario tiene un <code>login</code> único, un número de <code>creditos</code> y una fecha de alta (<code>fechaAlta</code>).</li>
-<li><code>Mensaje</code>: tiene un <code>texto</code> y una <code>fecha</code>. Cada mensaje lo envía un usuario y pertenece a una conversación.</li>
-<li><code>Conversacion</code>: tiene un <code>titulo</code> y una fecha de <code>comienzo</code>. Una conversación tiene muchos mensajes (en un orden determinado) y muchos participantes, y un usuario puede participar en muchas conversaciones.</li>
+<li><code>Mensaje</code>: tiene un <code>texto</code> y una <code>fecha</code>. Cada mensaje lo envía un usuario y pertenece a un grupo.</li>
+<li><code>Grupo</code>: como un grupo de WhatsApp, tiene un <code>nombre</code> y una fecha de creación (<code>fechaCreacion</code>). Un grupo tiene muchos mensajes (en un orden determinado) y muchos miembros, y un usuario puede ser miembro de muchos grupos.</li>
 </ul>
 <p><img alt="" src="../img/modelo_mensajeria.svg" title="Modelo de datos de la aplicación de mensajería" /></p>
 <h2 id="entidades">Entidades<a class="headerlink" href="#entidades" title="Permanent link">&para;</a></h2>
@@ -1062,7 +1062,7 @@
 <blockquote>
 <p>Hay que distinguir entre un atributo opcional en una entidad y una variable opcional en Swift. Que un atributo de una entidad sea no opcional significa que <strong>en el momento de guardar el objeto en el almacenamiento persistente éste debe tener un valor no nulo</strong> pero en memoria puede haber un intervalo de tiempo mientras vamos "rellenando" las propiedades en que sea <code>nil</code>. Por eso las clases que genera Xcode declaran los atributos de tipo objeto (<code>String</code>, <code>Date</code>...) como opcionales de Swift aunque en el modelo no lo sean.</p>
 </blockquote>
-<p>De forma similar crearíamos los atributos de <code>Mensaje</code> (<code>texto</code> de tipo <code>String</code> y <code>fecha</code> de tipo <code>Date</code>, ambos no opcionales) y de <code>Conversacion</code> (<code>titulo</code> de tipo <code>String</code> y <code>comienzo</code> de tipo <code>Date</code>).</p>
+<p>De forma similar crearíamos los atributos de <code>Mensaje</code> (<code>texto</code> de tipo <code>String</code> y <code>fecha</code> de tipo <code>Date</code>, ambos no opcionales) y de <code>Grupo</code> (<code>nombre</code> de tipo <code>String</code> y <code>fechaCreacion</code> de tipo <code>Date</code>).</p>
 <h2 id="relaciones">Relaciones<a class="headerlink" href="#relaciones" title="Permanent link">&para;</a></h2>
 <p>Las relaciones vinculan una entidad con otra. Para crearlas, seleccionamos la entidad origen y pulsamos el <code>+</code> de la sección <code>Relationships</code>. En la tabla hay tres características directamente editables:</p>
 <ul>
@@ -1075,7 +1075,7 @@
 <ul>
 <li><code>Type</code>: <code>To One</code> o <code>To Many</code>. Una relación uno a muchos es una relación <code>To Many</code> cuya inversa es <code>To One</code>. Las relaciones muchos a muchos se consiguen poniendo las dos con el tipo <code>To Many</code>.</li>
 <li><code>Optional</code>: igual que en los atributos.</li>
-<li><code>Ordered</code> (solo en relaciones <code>To Many</code>): si el orden de los objetos relacionados importa. No es lo mismo el orden de los mensajes de una conversación que el de las conversaciones de un usuario.</li>
+<li><code>Ordered</code> (solo en relaciones <code>To Many</code>): si el orden de los objetos relacionados importa. No es lo mismo el orden de los mensajes de un grupo que el de los grupos de un usuario.</li>
 <li><code>Count Minimum</code> y <code>Count Maximum</code> (solo en relaciones <code>To Many</code>): cardinalidad mínima y máxima. Vacío significa sin límite.</li>
 <li><code>Delete Rule</code>: qué ocurre con los objetos relacionados cuando se borra el objeto origen de la relación:<ul>
 <li><code>Nullify</code> (la opción por defecto): los objetos relacionados se quedan, y su relación inversa se pone a <code>nil</code></li>
@@ -1115,46 +1115,50 @@
 <td>Nullify</td>
 </tr>
 <tr>
-<td><code>Conversacion</code></td>
+<td><code>Grupo</code></td>
 <td><code>mensajes</code></td>
 <td><code>Mensaje</code></td>
 <td>To Many, Ordered</td>
-<td><code>conversacion</code></td>
+<td><code>grupo</code></td>
 <td>Cascade</td>
 </tr>
 <tr>
 <td><code>Mensaje</code></td>
-<td><code>conversacion</code></td>
-<td><code>Conversacion</code></td>
+<td><code>grupo</code></td>
+<td><code>Grupo</code></td>
 <td>To One</td>
 <td><code>mensajes</code></td>
 <td>Nullify</td>
 </tr>
 <tr>
 <td><code>Usuario</code></td>
-<td><code>conversaciones</code></td>
-<td><code>Conversacion</code></td>
+<td><code>grupos</code></td>
+<td><code>Grupo</code></td>
 <td>To Many</td>
-<td><code>participantes</code></td>
+<td><code>miembros</code></td>
 <td>Nullify</td>
 </tr>
 <tr>
-<td><code>Conversacion</code></td>
-<td><code>participantes</code></td>
+<td><code>Grupo</code></td>
+<td><code>miembros</code></td>
 <td><code>Usuario</code></td>
 <td>To Many</td>
-<td><code>conversaciones</code></td>
+<td><code>grupos</code></td>
 <td>Nullify</td>
 </tr>
 </tbody>
 </table>
 <p>Fíjate en las <em>delete rules</em>, que reflejan decisiones sobre cómo debe comportarse la aplicación:</p>
 <ul>
-<li>Si se borra una conversación, sus mensajes no tienen sentido por sí solos, así que se borran con ella (<code>Cascade</code>).</li>
-<li>No queremos que se pueda borrar un usuario que tiene mensajes, porque las conversaciones quedarían con mensajes "huérfanos" de autor (<code>Deny</code>). Habría que borrar o reasignar antes sus mensajes.</li>
-<li>Si un usuario se borra (porque no tiene mensajes), simplemente deja de aparecer como participante en sus conversaciones (<code>Nullify</code>).</li>
+<li>Si se borra un grupo, sus mensajes no tienen sentido por sí solos, así que se borran con él (<code>Cascade</code>).</li>
+<li>No queremos que se pueda borrar un usuario que tiene mensajes, porque los grupos quedarían con mensajes "huérfanos" de autor (<code>Deny</code>). Habría que borrar o reasignar antes sus mensajes.</li>
+<li>Si un usuario se borra (porque no tiene mensajes), simplemente deja de aparecer como miembro en sus grupos (<code>Nullify</code>).</li>
 </ul>
-<p>Otras decisiones serían igualmente válidas: lo importante es pensar qué tiene sentido en cada caso.</p>
+<p>Otras decisiones podrían ser igualmente válidas, lo importante es pensar qué tiene sentido en cada caso.</p>
+<div class="admonition info">
+<p class="admonition-title">Relaciones ordenadas</p>
+<p>Xcode puede mostrar un <em>warning</em> diciendo que SwiftData no soporta relaciones ordenadas. Es solo informativo (Xcode comprueba si el modelo se podría pasar a SwiftData). En Core Data la relación ordenada debería funcionar sin problemas.</p>
+</div>
 <h2 id="restricciones-de-valores-unicos">Restricciones de valores únicos<a class="headerlink" href="#restricciones-de-valores-unicos" title="Permanent link">&para;</a></h2>
 <p>Las restricciones o <em>constraints</em> nos permiten especificar uno o más atributos que no pueden repetir valores, es decir la típica restricción <em>unique</em> de las bases de datos relacionales. En el ejemplo, no puede haber dos usuarios con el mismo <code>login</code>.</p>
 <p>Para añadir una restricción, seleccionamos la entidad y en el recuadro <code>Constraints</code> del <code>Data Model Inspector</code>:</p>

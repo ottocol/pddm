@@ -1007,13 +1007,13 @@
 <span class="kr">@NSManaged</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">creditos</span><span class="p">:</span><span class="w"> </span><span class="nb">Int16</span>
 <span class="kr">@NSManaged</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">fechaAlta</span><span class="p">:</span><span class="w"> </span><span class="n">Date</span><span class="p">?</span>
 <span class="kr">@NSManaged</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">mensajes</span><span class="p">:</span><span class="w"> </span><span class="bp">NSSet</span><span class="p">?</span>
-<span class="kr">@NSManaged</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">conversaciones</span><span class="p">:</span><span class="w"> </span><span class="bp">NSSet</span><span class="p">?</span>
+<span class="kr">@NSManaged</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">grupos</span><span class="p">:</span><span class="w"> </span><span class="bp">NSSet</span><span class="p">?</span>
 </code></pre></div>
 <p>Fíjate en varias cosas:</p>
 <ul>
 <li>Los atributos de tipo objeto (<code>String</code>, <code>Date</code>...) son opcionales de Swift aunque en el modelo no lo sean, por lo que ya comentamos en la sección anterior. Los numéricos (<code>Int16</code>, <code>Double</code>, <code>Bool</code>...) no lo son.</li>
-<li><strong>Las relaciones también son propiedades</strong>. <code>mensajes</code> representa los mensajes enviados por el usuario, de modo que en lugar de hacer JOINs como en SQL simplemente accederemos a <code>u.mensajes</code>. Esto explica el convenio de nombrar las relaciones en singular o plural, ya que en el código queda muy natural: <code>u.mensajes</code>, <code>m.usuario</code>, <code>m.conversacion</code>.</li>
-<li>Las relaciones "a muchos" no ordenadas son de tipo <code>NSSet</code>, y las ordenadas de tipo <code>NSOrderedSet</code> (por ejemplo, <code>mensajes</code> en la clase <code>Conversacion</code>).</li>
+<li><strong>Las relaciones también son propiedades</strong>. <code>mensajes</code> representa los mensajes enviados por el usuario, de modo que en lugar de hacer JOINs como en SQL simplemente accederemos a <code>u.mensajes</code>. Esto explica el convenio de nombrar las relaciones en singular o plural, ya que en el código queda muy natural: <code>u.mensajes</code>, <code>m.usuario</code>, <code>m.grupo</code>.</li>
+<li>Las relaciones "a muchos" no ordenadas son de tipo <code>NSSet</code>, y las ordenadas de tipo <code>NSOrderedSet</code> (por ejemplo, <code>mensajes</code> en la clase <code>Grupo</code>).</li>
 </ul>
 <p><code>NSSet</code> es el "equivalente" de <code>Foundation</code> al tipo <code>Set</code> de Swift. Core Data se desarrolló originalmente para Objective-C, y de ahí que use estas clases. Esto tiene dos consecuencias prácticas:</p>
 <ul>
