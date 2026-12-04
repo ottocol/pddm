@@ -66,7 +66,7 @@ Para comprobar que funciona correctamente:
 
 ## Retardar las búsquedas (0.15 puntos)
 
-Ahora mismo, cada vez que se teclea un carácter en el buscador se lanza una nueva consulta. Con pocas notas no se nota, pero con muchos datos, o si la búsqueda fuera costosa (por ejemplo, una petición a un servidor), estaríamos haciendo mucho trabajo inútil: si el usuario escribe "reunión" rápidamente, se buscarían "r", "re", "reu"... y no le daría tiempo ni a ver esos resultados intermedios.
+Ahora mismo, cada vez que se teclea un carácter en el buscador se lanza una nueva consulta. Con pocas notas no importa, pero con muchos datos, o si la búsqueda fuera costosa (por ejemplo, una petición a un servidor), estaríamos haciendo mucho trabajo inútil: si el usuario escribe "reunión" rápidamente, se buscarían "r", "re", "reu"... y no le daría tiempo ni a ver esos resultados intermedios.
 
 Hay dos técnicas habituales para limitar la frecuencia con la que se ejecuta una operación:
 
