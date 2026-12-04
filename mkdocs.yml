@@ -24,7 +24,8 @@ nav:
   - Búsquedas/consultas en Core Data: 
      - Predicados: 'consultas/1_predicados.md'
      - Ordenación: 'consultas/2_ordenacion.md'
-     - Ejercicios: 'consultas/3_ejercicios.md'
+     - Tablas: 'consultas/3_consultas_en_vistas.md'
+     - Ejercicios: 'consultas/4_ejercicios.md'
   # - Tablas en Core Data: 
   #   - El "fetched results controller": 'cap7/1_el_frc.md'
   #   - Inicializar el "fetched results controller": 'cap7/2_configuracion_basica.md'
