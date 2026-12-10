@@ -91,9 +91,6 @@ final class PersistenciaDemos {
         }
         //los cambios guardados por otros contextos llegan al viewContext
         container.viewContext.automaticallyMergesChangesFromParent = true
-        //si al guardar un objeto ha cambiado en la BD (p. ej., la versión del grupo tras un
-        //borrado masivo de sus mensajes), ganan los valores en memoria en vez de dar error
-        container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
     }
 }
 
@@ -340,8 +337,16 @@ struct PanelDemos: View {
                 let resultado = try bg.execute(borrado) as? NSBatchDeleteResult
                 let ids = resultado?.result as? [NSManagedObjectID] ?? []
                 if avisando {
+                    //el borrado también cambia en la BD los grupos de los mensajes borrados
+                    //(su versión), así que avisamos de ellos como actualizados. Si no, al
+                    //modificar después un grupo en el viewContext, save() daría
+                    //"Could not merge changes"
+                    let peticion = NSFetchRequest<NSManagedObjectID>(entityName: "Grupo")
+                    peticion.resultType = .managedObjectIDResultType
+                    let idsGrupos = try bg.fetch(peticion)
                     NSManagedObjectContext.mergeChanges(
-                        fromRemoteContextSave: [NSDeletedObjectsKey: ids + pendientes],
+                        fromRemoteContextSave: [NSDeletedObjectsKey: ids + pendientes,
+                                                NSUpdatedObjectsKey: idsGrupos],
                         into: [viewContext])
                 }
                 return ids
