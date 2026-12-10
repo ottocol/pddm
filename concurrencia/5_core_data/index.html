@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../4_hilo_principal/">
+      
+      
+        <link rel="next" href="../6_ejercicios/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>5 core data - PDDM-iOS</title>
+        <title>Concurrencia en Core Data - PDDM-iOS</title>
       
     
     
@@ -103,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5 core data
+              Concurrencia en Core Data
             
           </span>
         </div>
@@ -967,6 +971,406 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Swift y Core Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concurrencia en Swift y Core Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_el_problema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_async_await/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia con async/await
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_tareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_hilo_principal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#la-regla-de-oro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La regla de oro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contextos-en-segundo-plano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contextos en segundo plano
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#los-objetos-no-viajan-entre-contextos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los objetos no viajan entre contextos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importar-por-lotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar por lotes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-llegan-los-cambios-a-la-interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo llegan los cambios a la interfaz
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cómo llegan los cambios a la interfaz">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conflictos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflictos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detectar-errores-de-concurrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detectar errores de concurrencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operaciones-masivas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operaciones masivas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operaciones masivas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#borrado-masivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Borrado masivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#insercion-masiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inserción masiva
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contextos-anidados-como-borrador-material-de-ampliacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contextos anidados como borrador (material de ampliación)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1113,6 +1517,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#contextos-anidados-como-borrador-material-de-ampliacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contextos anidados como borrador (material de ampliación)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1130,9 +1545,9 @@
 
 
 
-  <h1>5 core data</h1>
+  <h1>Concurrencia en Core Data</h1>
 
-<p>Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos con la aplicación de mensajería de sesiones anteriores, suponiendo que queremos importar en una conversación una gran cantidad de mensajes descargados de un servidor.</p>
+<p>Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos con la aplicación de mensajería de sesiones anteriores, suponiendo que queremos importar en un grupo una gran cantidad de mensajes descargados de un servidor.</p>
 <h2 id="la-regla-de-oro">La regla de oro<a class="headerlink" href="#la-regla-de-oro" title="Permanent link">&para;</a></h2>
 <p>Cada contexto de Core Data tiene asociada una <strong>cola</strong>: un hilo (o una secuencia de hilos) en el que debe ejecutarse todo el código que lo usa. La regla de oro de la concurrencia en Core Data es:</p>
 <blockquote>
@@ -1142,36 +1557,36 @@
 <p>Si no respetamos la regla, Core Data no siempre da un error inmediato: muchas veces la app funcionará en las pruebas y fallará de forma aparentemente aleatoria más adelante, con datos corruptos o cierres inesperados. Más adelante veremos cómo detectar estos problemas.</p>
 <h2 id="contextos-en-segundo-plano">Contextos en segundo plano<a class="headerlink" href="#contextos-en-segundo-plano" title="Permanent link">&para;</a></h2>
 <p>Para hacer trabajo pesado con Core Data sin bloquear la interfaz, usaremos un <strong>contexto en segundo plano</strong>, asociado a una cola propia distinta de la principal. Lo creamos a partir del contenedor:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">contextoFondo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">contextoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
 </code></pre></div>
 <p>Y todo el código que use este contexto o sus objetos debe ir dentro de una llamada a su método <code>perform</code>, que se encarga de ejecutarlo en la cola del contexto. Desde código asíncrono, <code>perform</code> se puede esperar con <code>await</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">//aquí podemos usar contextoFondo y sus objetos</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//aquí podemos usar contextoBg y sus objetos</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">)</span>
 <span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Hola&quot;</span>
 <span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
-<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
 <span class="p">}</span>
 </code></pre></div>
 <blockquote>
 <p>El código dentro de <code>perform</code> no es asíncrono: no podemos usar <code>await</code> dentro. Es un bloque de código normal que Core Data ejecuta en la cola del contexto, y que puede lanzar errores (de ahí el <code>try</code> delante de <code>await</code>). Si el bloque devuelve un valor, <code>perform</code> lo devuelve también.</p>
-<p>Fíjate en el papel de cada cosa en el ejemplo de lotes de más abajo: el bucle se ejecuta en el <code>MainActor</code>, pero cada <code>await contextoFondo.perform</code> envía el trabajo pesado a la cola del contexto en segundo plano y deja libre el hilo principal mientras tanto.</p>
+<p>Fíjate en el papel de cada cosa en el ejemplo de lotes de más abajo: el bucle se ejecuta en el <code>MainActor</code>, pero cada <code>await contextoBg.perform</code> envía el trabajo pesado a la cola del contexto en segundo plano y deja libre el hilo principal mientras tanto.</p>
 <p>Una alternativa es <code>PersistenceController.shared.container.performBackgroundTask { contexto in ... }</code>, que crea un contexto en segundo plano nuevo y ejecuta el bloque en él.</p>
 </blockquote>
 <h2 id="los-objetos-no-viajan-entre-contextos">Los objetos no viajan entre contextos<a class="headerlink" href="#los-objetos-no-viajan-entre-contextos" title="Permanent link">&para;</a></h2>
-<p>Supongamos que queremos importar los mensajes en una conversación determinada, que el usuario ha elegido en la interfaz. Esa conversación es un objeto del <code>viewContext</code>, y por la regla de oro <strong>no la podemos usar dentro del <code>perform</code> del contexto en segundo plano</strong>: ni leer sus propiedades ni relacionarla con los mensajes nuevos. Si lo intentamos con la relación, Core Data lanzará una excepción (<em>Illegal attempt to establish a relationship between objects in different contexts</em>).</p>
+<p>Supongamos que queremos importar los mensajes en un grupo determinado, que el usuario ha elegido en la interfaz. Ese grupo es un objeto del <code>viewContext</code>, y por la regla de oro <strong>no lo podemos usar dentro del <code>perform</code> del contexto en segundo plano</strong>: ni leer sus propiedades ni relacionarlo con los mensajes nuevos. Si lo intentamos con la relación, Core Data lanzará una excepción (<em>Illegal attempt to establish a relationship between objects in different contexts</em>).</p>
 <p>Lo que sí podemos pasar de un contexto a otro es el <strong>identificador</strong> del objeto, su <code>objectID</code>, que es el mismo en todos los contextos. En el otro contexto, el método <code>object(with:)</code> nos da "su versión" del objeto:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">//en el hilo principal, con la conversación del viewContext</span>
-<span class="kd">let</span><span class="w"> </span><span class="nv">idConversacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">conversacion</span><span class="p">.</span><span class="n">objectID</span>
+<div class="highlight"><pre><span></span><code><span class="c1">//en el hilo principal, con el grupo del viewContext</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">idGrupo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">objectID</span>
 
-<span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">//la conversación, pero en el contexto en segundo plano</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">conversacionFondo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">object</span><span class="p">(</span><span class="n">with</span><span class="p">:</span><span class="w"> </span><span class="n">idConversacion</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="n">Conversacion</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">)</span>
+<span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//el grupo, pero en el contexto en segundo plano</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">grupoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">object</span><span class="p">(</span><span class="n">with</span><span class="p">:</span><span class="w"> </span><span class="n">idGrupo</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="n">Grupo</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">)</span>
 <span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Hola&quot;</span>
 <span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
-<span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">conversacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">conversacionFondo</span>
-<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="w">    </span><span class="n">mensaje</span><span class="p">.</span><span class="n">grupo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">grupoBg</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Lo mismo en sentido contrario: si queremos usar en la interfaz un objeto creado en segundo plano, pasaremos su <code>objectID</code> y obtendremos el objeto del <code>viewContext</code> con <code>object(with:)</code>.</p>
@@ -1187,24 +1602,24 @@
 
 <span class="c1">//en el MainActor: así, entre lote y lote, podemos actualizar la interfaz</span>
 <span class="p">@</span><span class="n">MainActor</span>
-<span class="kd">func</span><span class="w"> </span><span class="nf">importar</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">datos</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">MensajeJSON</span><span class="p">],</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">conversacion</span><span class="p">:</span><span class="w"> </span><span class="n">Conversacion</span><span class="p">)</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">contextoFondo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">idConversacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">conversacion</span><span class="p">.</span><span class="n">objectID</span>
+<span class="kd">func</span><span class="w"> </span><span class="nf">importar</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">datos</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">MensajeJSON</span><span class="p">],</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">grupo</span><span class="p">:</span><span class="w"> </span><span class="n">Grupo</span><span class="p">)</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">contextoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">idGrupo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">objectID</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">tamanoLote</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">500</span>
 
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="bp">stride</span><span class="p">(</span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">:</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="bp">count</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="n">tamanoLote</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">lote</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">datos</span><span class="p">[</span><span class="n">inicio</span><span class="p">..&lt;</span><span class="bp">min</span><span class="p">(</span><span class="n">inicio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tamanoLote</span><span class="p">,</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="bp">count</span><span class="p">)]</span>
-<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">conversacionFondo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">object</span><span class="p">(</span><span class="n">with</span><span class="p">:</span><span class="w"> </span><span class="n">idConversacion</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="n">Conversacion</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">grupoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">object</span><span class="p">(</span><span class="n">with</span><span class="p">:</span><span class="w"> </span><span class="n">idGrupo</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="n">Grupo</span>
 <span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">dato</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">lote</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">)</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">)</span>
 <span class="w">                </span><span class="n">mensaje</span><span class="p">.</span><span class="n">texto</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">dato</span><span class="p">.</span><span class="n">texto</span>
 <span class="w">                </span><span class="n">mensaje</span><span class="p">.</span><span class="n">fecha</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">dato</span><span class="p">.</span><span class="n">fecha</span>
-<span class="w">                </span><span class="n">mensaje</span><span class="p">.</span><span class="n">conversacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">conversacionFondo</span>
+<span class="w">                </span><span class="n">mensaje</span><span class="p">.</span><span class="n">grupo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">grupoBg</span>
 <span class="w">            </span><span class="p">}</span>
-<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
 <span class="w">            </span><span class="c1">//liberamos la memoria de los objetos ya guardados</span>
-<span class="w">            </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="w">            </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">reset</span><span class="p">()</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="c1">//aquí, entre lote y lote, estamos de nuevo en el hilo principal:</span>
 <span class="w">        </span><span class="c1">//podríamos actualizar la interfaz o comprobar si nos han cancelado</span>
@@ -1212,11 +1627,11 @@
 <span class="p">}</span>
 </code></pre></div>
 <blockquote>
-<p>El método <code>reset()</code> hace que el contexto "olvide" todos sus objetos, liberando la memoria. Después de llamarlo, los objetos que tuviéramos de ese contexto dejan de ser válidos. Por eso obtenemos <code>conversacionFondo</code> de nuevo en cada lote.</p>
+<p>El método <code>reset()</code> hace que el contexto "olvide" todos sus objetos, liberando la memoria. Después de llamarlo, los objetos que tuviéramos de ese contexto dejan de ser válidos. Por eso obtenemos <code>grupoBg</code> de nuevo en cada lote.</p>
 </blockquote>
 <h2 id="como-llegan-los-cambios-a-la-interfaz">Cómo llegan los cambios a la interfaz<a class="headerlink" href="#como-llegan-los-cambios-a-la-interfaz" title="Permanent link">&para;</a></h2>
 <p>Cuando guardamos el contexto en segundo plano, los cambios se escriben en la base de datos. Pero el <code>viewContext</code> es otro contexto, con sus propios objetos en memoria: ¿cómo se entera de los cambios?</p>
-<p>Aquí entra la línea del <code>PersistenceController</code> que dejamos pendiente en la primera sesión de Core Data:</p>
+<p>Para ello hay que añadir esta línea al <code>PersistenceController</code>, justo después de cargar el almacén con <code>loadPersistentStores</code> (la plantilla de Core Data de Xcode ya la incluye, pero el <code>PersistenceController</code> que escribimos a mano no):</p>
 <div class="highlight"><pre><span></span><code><span class="n">container</span><span class="p">.</span><span class="n">viewContext</span><span class="p">.</span><span class="n">automaticallyMergesChangesFromParent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div>
 <p>Con esta opción activada, cada vez que otro contexto del mismo contenedor guarda cambios, el <code>viewContext</code> los incorpora automáticamente. Y como las vistas con <code>@FetchRequest</code> se actualizan cuando cambian los datos del <code>viewContext</code>, <strong>la interfaz reflejará los mensajes importados sin que tengamos que hacer nada</strong>.</p>
@@ -1225,8 +1640,14 @@
 </blockquote>
 <h3 id="conflictos">Conflictos<a class="headerlink" href="#conflictos" title="Permanent link">&para;</a></h3>
 <p>Si el mismo objeto se modifica a la vez en dos contextos distintos y ambos lo guardan, el segundo <code>save</code> encontrará que el objeto ha cambiado desde que lo leyó. Qué ocurre entonces lo decide la <em>merge policy</em> del contexto, que vimos con las restricciones de valores únicos: por defecto, el <code>save</code> dará un error. Si preferimos que prevalezcan los cambios del contexto que guarda, podemos cambiar la política del contexto en segundo plano:</p>
-<div class="highlight"><pre><span></span><code><span class="n">contextoFondo</span><span class="p">.</span><span class="n">mergePolicy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSMergePolicy</span><span class="p">.</span><span class="n">mergeByPropertyObjectTrump</span>
+<div class="highlight"><pre><span></span><code><span class="n">contextoBg</span><span class="p">.</span><span class="n">mergePolicy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSMergePolicy</span><span class="p">.</span><span class="n">mergeByPropertyObjectTrump</span>
 </code></pre></div>
+<p>Lo mismo puede ocurrir al guardar el <code>viewContext</code>: si un objeto que tenemos en él ha cambiado en la base de datos desde que lo leímos, el <code>save</code> dará el error <em>Could not merge changes</em>. Por eso conviene poner también esta política en el <code>viewContext</code>, en el <code>PersistenceController</code>, junto a la línea que hemos añadido antes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">container</span><span class="p">.</span><span class="n">viewContext</span><span class="p">.</span><span class="n">automaticallyMergesChangesFromParent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="c1">//si un objeto ha cambiado en la BD desde que lo leímos, ganan los valores en memoria</span>
+<span class="n">container</span><span class="p">.</span><span class="n">viewContext</span><span class="p">.</span><span class="n">mergePolicy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSMergePolicy</span><span class="p">.</span><span class="n">mergeByPropertyObjectTrump</span>
+</code></pre></div>
+<p>Veremos un caso en el que es imprescindible al hablar del borrado masivo.</p>
 <h2 id="detectar-errores-de-concurrencia">Detectar errores de concurrencia<a class="headerlink" href="#detectar-errores-de-concurrencia" title="Permanent link">&para;</a></h2>
 <p>Como hemos dicho, los errores de concurrencia en Core Data pueden pasar desapercibidos durante las pruebas. Para detectarlos, Core Data tiene un modo de depuración que hace que la app <strong>se cierre inmediatamente</strong> en cuanto se usa un contexto o uno de sus objetos desde una cola que no es la suya, indicando en qué línea.</p>
 <p>Para activarlo, en <code>Product &gt; Scheme &gt; Edit Scheme...</code>, sección <code>Run</code>, pestaña <code>Arguments</code>, añade a <code>Arguments Passed On Launch</code>:</p>
@@ -1241,19 +1662,19 @@
 </ul>
 <p>Se ejecutan con el método <code>execute</code> de un contexto, normalmente uno en segundo plano, dentro de su <code>perform</code>.</p>
 <h3 id="borrado-masivo">Borrado masivo<a class="headerlink" href="#borrado-masivo" title="Permanent link">&para;</a></h3>
-<p><code>NSBatchDeleteRequest</code> borra todos los objetos que devuelva una <em>fetch request</em>. Por ejemplo, para borrar todos los mensajes de una conversación:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">idConversacion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">conversacion</span><span class="p">.</span><span class="n">objectID</span>
-<span class="kd">let</span><span class="w"> </span><span class="nv">contextoFondo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
+<p><code>NSBatchDeleteRequest</code> borra todos los objetos que devuelva una <em>fetch request</em>. Por ejemplo, para borrar todos los mensajes de un grupo:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">idGrupo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">objectID</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">contextoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
 
-<span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">//qué objetos queremos borrar. En el predicado podemos usar el objectID</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="bp">NSFetchRequestResult</span><span class="p">&gt;(</span><span class="n">entityName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Mensaje&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">predicate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSPredicate</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;conversacion == %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argumentArray</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">idConversacion</span><span class="p">])</span>
+<span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">predicate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSPredicate</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;grupo == %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argumentArray</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">idGrupo</span><span class="p">])</span>
 
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">borrado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSBatchDeleteRequest</span><span class="p">(</span><span class="n">fetchRequest</span><span class="p">:</span><span class="w"> </span><span class="n">request</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">//queremos que nos devuelva los IDs de los objetos borrados</span>
 <span class="w">    </span><span class="n">borrado</span><span class="p">.</span><span class="n">resultType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">resultTypeObjectIDs</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">borrado</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="bp">NSBatchDeleteResult</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">borrado</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="bp">NSBatchDeleteResult</span>
 
 <span class="w">    </span><span class="c1">//avisamos al viewContext de los objetos que se han borrado</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">ids</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">resultado</span><span class="p">?.</span><span class="n">result</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSManagedObjectID</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
@@ -1265,13 +1686,18 @@
 <blockquote>
 <p>Fíjate en que la <em>fetch request</em> es de tipo <code>NSFetchRequest&lt;NSFetchRequestResult&gt;</code> y no <code>NSFetchRequest&lt;Mensaje&gt;</code>: es el tipo que pide <code>NSBatchDeleteRequest</code>.</p>
 </blockquote>
+<div class="admonition warning">
+<p class="admonition-title">Después de un borrado masivo: <em>Could not merge changes</em></p>
+<p>El borrado masivo no solo borra los mensajes: para mantener la relación, también actualiza en la base de datos el grupo al que pertenecían (Core Data cambia su número de versión). Pero el aviso al <code>viewContext</code> solo incluye los mensajes borrados, así que el grupo que tenemos en el <code>viewContext</code> se queda con la versión antigua.</p>
+<p>Si después modificamos ese grupo en el <code>viewContext</code> (por ejemplo, añadiéndole mensajes nuevos) y lo guardamos, Core Data detecta que ha cambiado en la base de datos desde que lo leyó y, con la política por defecto, el <code>save</code> falla con el error <em>Could not merge changes</em>, aunque los datos sean exactamente los mismos. Por eso es importante poner en el <code>viewContext</code> la política <code>mergeByPropertyObjectTrump</code>, como hemos visto en el apartado de conflictos.</p>
+</div>
 <h3 id="insercion-masiva">Inserción masiva<a class="headerlink" href="#insercion-masiva" title="Permanent link">&para;</a></h3>
-<p><code>NSBatchInsertRequest</code> inserta los datos que le pasamos como un array de diccionarios, uno por objeto, con los nombres de los atributos como claves. Además de las limitaciones generales, <strong>no permite establecer relaciones</strong>: no podríamos indicar a qué conversación pertenece cada mensaje.</p>
-<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<p><code>NSBatchInsertRequest</code> inserta los datos que le pasamos como un array de diccionarios, uno por objeto, con los nombres de los atributos como claves. Además de las limitaciones generales, <strong>no permite establecer relaciones</strong>: no podríamos indicar a qué grupo pertenece cada mensaje.</p>
+<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">filas</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">datos</span><span class="p">.</span><span class="bp">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;texto&quot;</span><span class="p">:</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fecha&quot;</span><span class="p">:</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">fecha</span><span class="p">]</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">insercion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSBatchInsertRequest</span><span class="p">(</span><span class="n">entity</span><span class="p">:</span><span class="w"> </span><span class="n">Mensaje</span><span class="p">.</span><span class="n">entity</span><span class="p">(),</span><span class="w"> </span><span class="n">objects</span><span class="p">:</span><span class="w"> </span><span class="n">filas</span><span class="p">)</span>
 <span class="w">    </span><span class="n">insercion</span><span class="p">.</span><span class="n">resultType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">objectIDs</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoFondo</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">insercion</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="bp">NSBatchInsertResult</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">insercion</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="bp">NSBatchInsertResult</span>
 
 <span class="w">    </span><span class="c1">//avisamos al viewContext de los objetos insertados</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">ids</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">resultado</span><span class="p">?.</span><span class="n">result</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSManagedObjectID</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
@@ -1281,6 +1707,76 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>En resumen: las operaciones masivas son la herramienta adecuada para borrar o importar grandes cantidades de datos sencillos, pero para todo lo demás (relaciones, validaciones, lógica propia), lo normal es trabajar con objetos en un contexto en segundo plano, como hemos visto en el resto de la sección.</p>
+<h2 id="contextos-anidados-como-borrador-material-de-ampliacion">Contextos anidados como borrador (material de ampliación)<a class="headerlink" href="#contextos-anidados-como-borrador-material-de-ampliacion" title="Permanent link">&para;</a></h2>
+<p>Hasta ahora todos los contextos que hemos usado guardan directamente en el almacenamiento persistente. Pero un contexto también puede tener como "padre" otro contexto. En ese caso, cuando hacemos <code>save()</code> en el contexto hijo, los cambios <strong>no se guardan en disco</strong>: solo pasan al contexto padre, en memoria. Y si descartamos el hijo sin guardar, sus cambios desaparecen sin dejar rastro.</p>
+<p>Esto lo convierte en un <strong>borrador</strong>: podemos hacer cambios en él y decidir al final si los queremos o no. El caso típico es un formulario de edición con botones de "Guardar" y "Cancelar".</p>
+<p>¿Por qué no editar directamente el objeto en el <code>viewContext</code>? Porque si el usuario cancela tendríamos que deshacer los cambios. Podríamos llamar a <code>viewContext.rollback()</code>, pero eso descarta <strong>todos</strong> los cambios no guardados del contexto, no solo los del formulario. Si la app guarda siempre en cuanto termina cada operación no habrá problema, pero si no es así podemos perder cambios que no tienen nada que ver con el formulario.</p>
+<p>Para crear el borrador, creamos un contexto nuevo y le asignamos el <code>viewContext</code> como padre. Como lo vamos a usar desde la interfaz, el contexto tiene que trabajar en el hilo principal (<code>.mainQueueConcurrencyType</code>). Fíjate en que el objeto que editamos no es el original, sino su "copia" en el borrador, que obtenemos con su <code>objectID</code>, igual que hacíamos al pasar objetos a un contexto en segundo plano.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">GrupoView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">managedObjectContext</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">contexto</span>
+<span class="w">    </span><span class="p">@</span><span class="n">ObservedObject</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">grupo</span><span class="p">:</span><span class="w"> </span><span class="n">Grupo</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">borrador</span><span class="p">:</span><span class="w"> </span><span class="bp">NSManagedObjectContext</span><span class="p">?</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">editando</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">grupo</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">toolbar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Editar&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="nv">hijo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSManagedObjectContext</span><span class="p">(</span><span class="n">concurrencyType</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">mainQueueConcurrencyType</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">hijo</span><span class="p">.</span><span class="n">parent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contexto</span>
+<span class="w">                    </span><span class="n">borrador</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">hijo</span>
+<span class="w">                    </span><span class="n">editando</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="n">sheet</span><span class="p">(</span><span class="n">isPresented</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">editando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">borrador</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">//el formulario edita la copia del grupo que hay en el borrador</span>
+<span class="w">                    </span><span class="n">EditarGrupoView</span><span class="p">(</span><span class="n">grupo</span><span class="p">:</span><span class="w"> </span><span class="n">borrador</span><span class="p">.</span><span class="n">object</span><span class="p">(</span><span class="n">with</span><span class="p">:</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">objectID</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="n">Grupo</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">managedObjectContext</span><span class="p">,</span><span class="w"> </span><span class="n">borrador</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En el formulario, "Cancelar" simplemente cierra la hoja: los cambios se quedan en el borrador, que nadie va a guardar. "Guardar" tiene que hacer <strong>dos</strong> <code>save()</code>: el del borrador pasa los cambios al <code>viewContext</code>, y el del <code>viewContext</code> los guarda en disco.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">EditarGrupoView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">managedObjectContext</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">borrador</span>
+<span class="w">    </span><span class="p">@</span><span class="n">Environment</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">dismiss</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">dismiss</span>
+<span class="w">    </span><span class="p">@</span><span class="n">ObservedObject</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">grupo</span><span class="p">:</span><span class="w"> </span><span class="n">Grupo</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NavigationStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Form</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TextField</span><span class="p">(</span><span class="s">&quot;Nombre&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="n">Binding</span><span class="p">(</span><span class="kr">get</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                                                  </span><span class="kr">set</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">grupo</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nv">$0</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="n">toolbar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">ToolbarItem</span><span class="p">(</span><span class="n">placement</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">cancellationAction</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Cancelar&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dismiss</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">ToolbarItem</span><span class="p">(</span><span class="n">placement</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">confirmationAction</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Guardar&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="k">try</span><span class="w"> </span><span class="n">borrador</span><span class="p">.</span><span class="n">save</span><span class="p">()</span><span class="w">           </span><span class="c1">//los cambios pasan al viewContext</span>
+<span class="w">                            </span><span class="k">try</span><span class="w"> </span><span class="n">borrador</span><span class="p">.</span><span class="n">parent</span><span class="p">?.</span><span class="n">save</span><span class="p">()</span><span class="w">   </span><span class="c1">//y ahora sí, se guardan en disco</span>
+<span class="w">                        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;Error al guardar: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">dismiss</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p>El error más habitual con los contextos anidados es pensar que con <code>save()</code> en el hijo los datos ya están guardados. Si olvidamos el <code>save()</code> del padre, los cambios se verán en la app, pero se perderán al cerrarla.</p>
+</blockquote>
+<p>En el borrador podemos hacer cualquier cambio: modificar atributos, cambiar relaciones o crear objetos nuevos. Al guardar el borrador, todo pasa al <code>viewContext</code> y la interfaz se actualiza igual que si lo hubiéramos hecho directamente en él.</p>
+<blockquote>
+<p>En versiones antiguas de iOS los contextos anidados también se usaban para guardar en segundo plano, poniendo un contexto privado como padre del principal. Con <code>NSPersistentContainer</code> ya no es necesario: el trabajo pesado se hace en contextos en segundo plano, como hemos visto en esta sección.</p>
+</blockquote>
 
 
 

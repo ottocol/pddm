@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../3_tareas/">
+      
+      
+        <link rel="next" href="../5_core_data/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>4 hilo principal - PDDM-iOS</title>
+        <title>El hilo principal - PDDM-iOS</title>
       
     
     
@@ -103,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              4 hilo principal
+              El hilo principal
             
           </span>
         </div>
@@ -967,6 +971,334 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Swift y Core Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concurrencia en Swift y Core Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_el_problema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_async_await/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia con async/await
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_tareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#actores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cuidado-con-los-await-dentro-de-un-actor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuidado con los await dentro de un actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-mainactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El MainActor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacer-calculos-fuera-del-hilo-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hacer cálculos fuera del hilo principal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobar-el-codigo-con-el-compilador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobar el código con el compilador
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_core_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -999,6 +1331,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Actores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cuidado-con-los-await-dentro-de-un-actor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuidado con los await dentro de un actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1052,12 +1401,12 @@
 
 
 
-  <h1>4 hilo principal</h1>
+  <h1>El hilo principal</h1>
 
 <p>Hemos visto que las funciones asíncronas pueden esperar sin bloquear, pero no hemos dicho <strong>en qué hilo</strong> se ejecutan. Es lo que vamos a ver ahora, y es lo que nos permitirá hacer cálculos largos sin bloquear la interfaz.</p>
 <h2 id="actores">Actores<a class="headerlink" href="#actores" title="Permanent link">&para;</a></h2>
 <p>Cuando varias tareas se ejecutan a la vez en distintos hilos, aparece un problema clásico de la programación concurrente: si dos de ellas modifican la misma variable al mismo tiempo, el resultado puede ser incorrecto, o incluso hacer que la app se cierre. Es lo que se llama una <strong><em>data race</em></strong>.</p>
-<p>Swift resuelve esto con los <strong>actores</strong>. Un actor es como una clase, pero que garantiza que su código se ejecuta <strong>de uno en uno</strong>: aunque varias tareas lo llamen a la vez, cada llamada espera su turno. Así, sus propiedades nunca se modifican desde dos sitios a la vez.</p>
+<p>Swift resuelve esto con los <strong>actores</strong>. Un actor es como una clase, pero que protege su estado haciendo que los accesos a él se ejecuten <strong>de uno en uno</strong>: aunque varias tareas lo llamen a la vez, nunca hay dos trozos de su código ejecutándose al mismo tiempo. Así, sus propiedades nunca se modifican desde dos sitios a la vez.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">actor</span><span class="w"> </span><span class="n">Contador</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">valor</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
 
@@ -1067,6 +1416,23 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>Como una llamada puede tener que esperar su turno, desde fuera del actor hay que usar <code>await</code> para llamar a sus métodos: <code>await contador.incrementar()</code>.</p>
+<blockquote>
+<p>Los actores no garantizan que las llamadas se atiendan en el orden en que llegan, ni tienen un hilo propio: el sistema decide en qué hilo se ejecuta cada trozo de su código.</p>
+</blockquote>
+<h3 id="cuidado-con-los-await-dentro-de-un-actor">Cuidado con los <code>await</code> dentro de un actor<a class="headerlink" href="#cuidado-con-los-await-dentro-de-un-actor" title="Permanent link">&para;</a></h3>
+<p>El "de uno en uno" tiene un matiz importante. Un método sin ningún <code>await</code>, como <code>incrementar()</code>, se ejecuta de principio a fin sin que se intercale nada. Pero si un método del actor llega a un <code>await</code> y se suspende, <strong>el actor puede atender otras llamadas mientras tanto</strong>, y cuando el método continúa, sus propiedades pueden haber cambiado. A esto se le llama <strong>reentrada</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">actor</span><span class="w"> </span><span class="n">Cuenta</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">saldo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">retirar</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">cantidad</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="n">saldo</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">cantidad</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">ErrorPago</span><span class="p">.</span><span class="n">saldoInsuficiente</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">//mientras se autoriza el pago, el actor puede atender otra llamada</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">autorizarPago</span><span class="p">(</span><span class="n">cantidad</span><span class="p">)</span>
+<span class="w">        </span><span class="n">saldo</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">cantidad</span><span class="w">    </span><span class="c1">//¡quizá ya no haya saldo suficiente!</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Con un saldo de 100, dos retiradas de 80 a la vez pueden pasar las dos la comprobación del saldo, suspenderse ambas al autorizar el pago y restar después las dos cantidades, dejando el saldo en -60. No hay una <em>data race</em> (nunca se accede a <code>saldo</code> desde dos sitios a la vez), pero sí un error de lógica. La solución es comprobar el saldo después del <code>await</code>, justo antes de restarlo y sin ningún otro <code>await</code> entre las dos operaciones.</p>
 <h2 id="el-mainactor">El <code>MainActor</code><a class="headerlink" href="#el-mainactor" title="Permanent link">&para;</a></h2>
 <p>El caso más importante de actor es el <strong><code>MainActor</code></strong>, que representa el hilo principal. Todo el código "aislado" en el <code>MainActor</code> se ejecuta en el hilo principal. Para indicar que una función, una clase o una estructura debe ejecutarse en el hilo principal se marca con <code>@MainActor</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">MainActor</span>
@@ -1074,23 +1440,24 @@
 <span class="w">    </span><span class="c1">//esto siempre se ejecutará en el hilo principal</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Todo lo que modifica la interfaz debe ejecutarse en el <code>MainActor</code></strong>, y en SwiftUI eso incluye modificar las variables <code>@State</code>. Si se modifica una variable de estado desde otro hilo, Xcode mostrará un aviso en tiempo de ejecución y el comportamiento puede ser incorrecto.</p>
+<p><strong>Todo lo que modifica la interfaz debe ejecutarse en el <code>MainActor</code>.</strong> Las variables <code>@State</code> son una excepción: según la documentación de Apple, se pueden modificar de forma segura desde cualquier hilo. Con las clases <code>@Observable</code> hay que tener más cuidado: si modificamos sus propiedades desde otro hilo Xcode no muestra ningún aviso, pero SwiftUI espera que los cambios se hagan en el hilo principal y la interfaz podría no actualizarse bien. Por eso Apple recomienda marcar con <code>@MainActor</code> las clases <code>@Observable</code> que usamos como modelo de las vistas. En general, lo más sencillo es que todo el código de la vista se ejecute en el <code>MainActor</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Particularidad de Xcode 15: marca las vistas con <code>@MainActor</code></p>
-<p>En SwiftUI, el <code>body</code> de las vistas está marcado con <code>@MainActor</code>, y por tanto también el código de las acciones de los botones y las tareas creadas dentro de él. Pero en Xcode 15 <strong>el resto de métodos de una vista no lo están</strong>. Si escribimos en la vista un método <code>async</code> que modifica variables de estado y lo llamamos desde una tarea, ese método se ejecutará fuera del hilo principal.</p>
+<p>En SwiftUI, el <code>body</code> de las vistas está marcado con <code>@MainActor</code>, y por tanto también el código de las acciones de los botones y las tareas creadas dentro de él. Pero en Xcode 15 el protocolo <code>View</code> <strong>no marca así el resto de métodos de una vista</strong>. Si escribimos en la vista un método <code>async</code> y lo llamamos desde una tarea, ese método puede ejecutarse fuera del hilo principal. Con las variables <code>@State</code> no pasaría nada, pero sí con cualquier otra cosa que toque la interfaz, y además es fácil perder la pista de en qué hilo se ejecuta cada parte del código.</p>
+<p>Que se ejecute o no en el hilo principal depende de otras reglas que no vamos a ver: por ejemplo, en Swift 5, si la vista usa <code>@StateObject</code> u <code>@ObservedObject</code>, toda la estructura queda marcada con <code>@MainActor</code> sin que lo escribamos. Precisamente para no depender de esas reglas, lo mejor es indicarlo explícitamente.</p>
 <p>Para evitar sorpresas, en este curso marcaremos con <code>@MainActor</code> las vistas que tengan métodos asíncronos:</p>
 <div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">MainActor</span>
 <span class="kd">struct</span><span class="w"> </span><span class="nc">MiVista</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">//...</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>A partir de Xcode 16, el protocolo <code>View</code> ya está marcado con <code>@MainActor</code> y esto no es necesario.</p>
+<p>A partir de Xcode 16, el protocolo <code>View</code> ya está marcado con <code>@MainActor</code> y esto no es necesario. Es un cambio del SDK de iOS que viene con Xcode 16, y se aplica aunque compilemos en modo Swift 5: no tiene que ver con Swift 6.</p>
 </div>
 <h2 id="hacer-calculos-fuera-del-hilo-principal">Hacer cálculos fuera del hilo principal<a class="headerlink" href="#hacer-calculos-fuera-del-hilo-principal" title="Permanent link">&para;</a></h2>
 <p>¿En qué hilo se ejecuta entonces el código asíncrono? La regla, en Swift 5.9/5.10 (Xcode 15), es:</p>
 <ul>
 <li>Una función o tarea <strong>aislada en un actor</strong> se ejecuta en ese actor. En particular, si está aislada en el <code>MainActor</code>, en el hilo principal.</li>
-<li>Una tarea creada con <code>Task { ... }</code> hereda el actor del sitio donde se crea. Una tarea creada en la acción de un botón se ejecuta, por tanto, en el <code>MainActor</code>.</li>
+<li>Una tarea creada con <code>Task { ... }</code> hereda el actor del código en el que está escrita (no del hilo en el que se esté ejecutando en ese momento). Una tarea escrita en la acción de un botón, dentro del <code>body</code>, se ejecuta, por tanto, en el <code>MainActor</code>.</li>
 <li>Una función asíncrona <strong>no aislada</strong> (que no pertenece a ningún actor) se ejecuta en un conjunto de hilos que el sistema gestiona para la concurrencia, <strong>fuera del hilo principal</strong>.</li>
 </ul>
 <p>Volvamos al ejemplo de los números primos. Un intento habitual de arreglarlo es meter el cálculo en una tarea:</p>
@@ -1106,10 +1473,12 @@
 <div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">MainActor</span>
 <span class="kd">struct</span><span class="w"> </span><span class="nc">PrimosView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">pulsaciones</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">VStack</span><span class="p">(</span><span class="n">spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">ProgressView</span><span class="p">()</span>
+<span class="w">            </span><span class="c1">//si el hilo principal está ocupado, este botón no responde</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Púlsame: </span><span class="si">\(</span><span class="n">pulsaciones</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pulsaciones</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
 <span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Contar primos&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">Task</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="nv">cuenta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contarPrimosEnSegundoPlano</span><span class="p">(</span><span class="n">hasta</span><span class="p">:</span><span class="w"> </span><span class="mi">2_000_000</span><span class="p">)</span>
@@ -1126,17 +1495,22 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Ahora el indicador sigue girando mientras se calcula. Fíjate en lo que ocurre:</p>
+<p>Ahora el botón "Púlsame" sigue respondiendo mientras se calcula. Fíjate en lo que ocurre:</p>
 <ol>
-<li>La tarea se ejecuta en el hilo principal. Al llegar al <code>await</code>, llama a <code>contarPrimosEnSegundoPlano</code>, que al no estar aislada se ejecuta en otro hilo. Mientras tanto, el hilo principal queda libre.</li>
+<li>La tarea se ejecuta en el hilo principal. Al llegar al <code>await</code>, llama a <code>contarPrimosEnSegundoPlano</code>, que al no estar aislada se ejecuta en otro hilo. Dentro de ella, <code>contarPrimos</code>, que es una función síncrona normal, se ejecuta en el mismo hilo que la llama, es decir, también fuera del hilo principal. Mientras tanto, el hilo principal queda libre.</li>
 <li>Cuando el cálculo termina, la tarea continúa en el hilo principal, ya que pertenece al <code>MainActor</code>, y puede modificar <code>resultado</code> sin problemas.</li>
 </ol>
-<p>Es decir: Swift se encarga de pasar de un hilo a otro en cada <code>await</code>, según a qué actor pertenezca cada código. Nosotros solo tenemos que indicar qué código debe ejecutarse dónde.</p>
+<p>Es decir: al llamar a una función asíncrona y al volver de ella, Swift respeta el actor al que pertenece cada código. Si una función del <code>MainActor</code> se suspende, al continuar vuelve al <code>MainActor</code>. Nosotros solo tenemos que indicar qué código debe ejecutarse dónde.</p>
 <blockquote>
-<p>Las reglas sobre en qué hilo se ejecuta el código asíncrono no aislado han cambiado en las versiones más recientes de Swift (6.2 y posteriores) si se activan ciertas opciones del compilador. Lo explicado aquí es el comportamiento de Xcode 15, y es también el de las versiones posteriores con la configuración por defecto de Swift 5.</p>
+<p>Un <code>await</code> no implica por sí mismo un cambio de hilo. Lo que decide dónde se ejecuta cada cosa es el aislamiento: aquí cambiamos de hilo porque pasamos de código del <code>MainActor</code> a código no aislado, y después volvemos.</p>
+<p>Lo explicado aquí es el comportamiento de Swift 5.9/5.10 (Xcode 15), que es el que usamos en el curso. En las versiones más recientes de Swift (6.2 y posteriores), las reglas sobre dónde se ejecuta el código asíncrono no aislado pueden cambiar según las opciones de concurrencia del proyecto y el aislamiento por defecto del módulo.</p>
 </blockquote>
 <h2 id="comprobar-el-codigo-con-el-compilador">Comprobar el código con el compilador<a class="headerlink" href="#comprobar-el-codigo-con-el-compilador" title="Permanent link">&para;</a></h2>
-<p>Swift puede comprobar al compilar muchos de los posibles problemas de concurrencia (por ejemplo, que pasemos de un hilo a otro datos que no son seguros). En Xcode 15 estas comprobaciones están desactivadas por defecto, y en Swift 6 son obligatorias. Si quieres verlas, en los <em>Build Settings</em> del proyecto busca <code>Strict Concurrency Checking</code> y ponlo a <code>Complete</code>: Xcode mostrará <em>warnings</em> en el código que podría tener problemas. No lo necesitarás para los ejercicios, pero es interesante probarlo.</p>
+<p>Swift puede comprobar al compilar muchos de los posibles problemas de concurrencia (por ejemplo, que pasemos de un hilo a otro datos que no son seguros). Algunas comprobaciones se hacen siempre: por ejemplo, llamar sin <code>await</code> a un método de un actor desde fuera es un error de compilación. Pero muchas otras no están activadas por defecto en Xcode 15.</p>
+<p>Para ampliarlas, en los <em>Build Settings</em> del proyecto busca <code>Strict Concurrency Checking</code>, que tiene tres niveles: <code>Minimal</code> (el valor por defecto), <code>Targeted</code> y <code>Complete</code>. Con <code>Complete</code>, Xcode mostrará <em>warnings</em> en el código que podría tener problemas. No lo necesitarás para los ejercicios, pero es interesante probarlo.</p>
+<blockquote>
+<p>En el <strong>modo de lenguaje</strong> Swift 6 las comprobaciones completas son obligatorias y lo que en Swift 5 eran <em>warnings</em> pasan a ser errores. Ojo: usar un compilador de Swift 6 (el de Xcode 16, por ejemplo) no implica compilar en modo Swift 6. En Xcode 16, por ejemplo, los proyectos nuevos siguen en modo Swift 5, y el modo se cambia en los <em>Build Settings</em> (<code>Swift Language Version</code>).</p>
+</blockquote>
 
 
 

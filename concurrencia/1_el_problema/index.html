@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../../consultas/4_ejercicios/">
+      
+      
+        <link rel="next" href="../2_async_await/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>1 el problema - PDDM-iOS</title>
+        <title>El problema de la concurrencia en una app iOS - PDDM-iOS</title>
       
     
     
@@ -103,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1 el problema
+              El problema de la concurrencia en una app iOS
             
           </span>
         </div>
@@ -967,6 +971,295 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Swift y Core Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concurrencia en Swift y Core Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#el-hilo-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El hilo principal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#esperar-y-calcular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esperar y calcular
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_async_await/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia con async/await
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_tareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_hilo_principal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_core_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1030,11 +1323,11 @@
 
 
 
-  <h1>1 el problema</h1>
+  <h1>El problema de la concurrencia en una app iOS</h1>
 
 <h2 id="el-hilo-principal">El hilo principal<a class="headerlink" href="#el-hilo-principal" title="Permanent link">&para;</a></h2>
 <p>En una app iOS, todo lo relacionado con la interfaz de usuario ocurre en un único hilo de ejecución, el <strong>hilo principal</strong> (<em>main thread</em>). Es el que dibuja la pantalla, responde a los toques del usuario y ejecuta el código de nuestras vistas: el <code>body</code>, las acciones de los botones, los <code>.onAppear</code>...</p>
-<p>La pantalla se redibuja 60 veces por segundo (120 en los dispositivos más recientes), así que el hilo principal tiene unos 16 milisegundos para preparar cada fotograma. Si alguna operación lo mantiene ocupado más tiempo, la app deja de dibujar y de responder: las animaciones se paran, los botones no hacen caso y, si el bloqueo dura varios segundos, el sistema puede llegar a cerrar la aplicación.</p>
+<p>La pantalla se redibuja normalmente 60 veces por segundo (hasta 120 en algunos modelos), así que hay unos 16,7 milisegundos para preparar cada fotograma (unos 8,3 a 120 Hz), y ese tiempo no es todo para nuestro código. Si alguna operación mantiene ocupado el hilo principal más tiempo, la app deja de actualizar la interfaz y de responder: los botones no hacen caso, las listas no se desplazan y, si el bloqueo dura varios segundos, el sistema puede llegar a cerrar la aplicación.</p>
 <p>Vamos a verlo con un ejemplo. Esta vista cuenta los números primos hasta dos millones con un algoritmo muy poco eficiente, para que tarde unos segundos:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">func</span><span class="w"> </span><span class="nf">contarPrimos</span><span class="p">(</span><span class="n">hasta</span><span class="w"> </span><span class="n">limite</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">cuenta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
@@ -1057,11 +1350,12 @@
 
 <span class="kd">struct</span><span class="w"> </span><span class="nc">PrimosView</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">pulsaciones</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
 
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">VStack</span><span class="p">(</span><span class="n">spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="c1">//un indicador de actividad que gira continuamente</span>
-<span class="w">            </span><span class="n">ProgressView</span><span class="p">()</span>
+<span class="w">            </span><span class="c1">//un botón para comprobar si la interfaz responde</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Púlsame: </span><span class="si">\(</span><span class="n">pulsaciones</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pulsaciones</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
 <span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Contar primos&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">cuenta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">contarPrimos</span><span class="p">(</span><span class="n">hasta</span><span class="p">:</span><span class="w"> </span><span class="mi">2_000_000</span><span class="p">)</span>
 <span class="w">                </span><span class="n">resultado</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Hay </span><span class="si">\(</span><span class="n">cuenta</span><span class="si">)</span><span class="s"> primos&quot;</span>
@@ -1071,9 +1365,9 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Si lo ejecutas y pulsas el botón, verás que el indicador de actividad <strong>deja de girar</strong> hasta que termina el cálculo, y que mientras tanto la app no responde. La acción del botón se ejecuta en el hilo principal, y mientras está calculando no puede hacer nada más.</p>
+<p>Si lo ejecutas, pulsas "Contar primos" e intentas pulsar después "Púlsame", verás que <strong>la app no responde</strong> hasta que termina el cálculo. La acción del botón se ejecuta en el hilo principal, y mientras está calculando no puede hacer nada más.</p>
 <blockquote>
-<p>El <code>ProgressView</code> girando es un truco muy útil para detectar bloqueos del hilo principal: si se para, aunque sea un instante, es que el hilo principal está ocupado.</p>
+<p>Para comprobar si el hilo principal está bloqueado, lo más fiable es interactuar con la app: pulsar un botón o desplazar una lista. Un <code>ProgressView</code> girando no sirve: su animación la hace el sistema, y puede seguir girando aunque el hilo principal esté bloqueado. Si quieres verificarlo con precisión, Xcode tiene una herramienta para medir los bloqueos (Instruments).</p>
 </blockquote>
 <h2 id="esperar-y-calcular">Esperar y calcular<a class="headerlink" href="#esperar-y-calcular" title="Permanent link">&para;</a></h2>
 <p>Hay dos tipos de operaciones "lentas", y es importante distinguirlas porque se resuelven de forma distinta:</p>
@@ -1081,6 +1375,7 @@
 <li>Las operaciones en las que <strong>esperamos</strong>: descargar datos de un servidor, leer un archivo grande... El procesador no está haciendo nada, simplemente espera a que lleguen los datos. Bloquear el hilo principal mientras tanto es un desperdicio: podría seguir dibujando la interfaz mientras esperamos.</li>
 <li>Las operaciones en las que <strong>calculamos</strong>: procesar muchos datos, aplicar un filtro a una imagen, contar primos... Aquí el procesador está realmente ocupado, y la única solución es hacer el trabajo en <strong>otro hilo</strong>, dejando libre el principal.</li>
 </ul>
+<p>Una misma operación puede combinar las dos cosas: al descargar datos de un servidor primero esperamos a que lleguen y después calculamos al decodificarlos. Y para no bloquear mientras esperamos no basta con cualquier código: hay que usar funciones que sepan esperar sin bloquear (las asíncronas, que veremos enseguida). Una lectura síncrona de un archivo, por ejemplo con <code>Data(contentsOf:)</code>, bloquea el hilo mientras lee, la pongamos donde la pongamos.</p>
 <p>Swift tiene, desde la versión 5.5, un sistema de concurrencia integrado en el lenguaje que resuelve los dos casos: las funciones asíncronas (<code>async</code>/<code>await</code>) para las esperas, y una serie de reglas sobre en qué hilo se ejecuta cada cosa para los cálculos. Es lo que veremos en esta sesión.</p>
 <blockquote>
 <p>En código anterior (y en mucha documentación que encontraréis por internet) veréis otra forma de hacer esto: con colas de GCD (<code>DispatchQueue.main.async { ... }</code>, <code>DispatchQueue.global().async { ... }</code>) y funciones que reciben como parámetro una clausura a la que llaman cuando terminan (<em>completion handlers</em>). El sistema de <code>async</code>/<code>await</code> sustituye a todo esto con un código mucho más legible y más seguro.</p>

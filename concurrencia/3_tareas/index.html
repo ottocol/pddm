@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../2_async_await/">
+      
+      
+        <link rel="next" href="../4_hilo_principal/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>3 tareas - PDDM-iOS</title>
+        <title>Tareas - PDDM-iOS</title>
       
     
     
@@ -103,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3 tareas
+              Tareas
             
           </span>
         </div>
@@ -967,6 +971,295 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Swift y Core Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concurrencia en Swift y Core Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_el_problema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_async_await/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia con async/await
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cancelar-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cancelar tareas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tareas-automaticas-en-swiftui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tareas automáticas en SwiftUI
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_hilo_principal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_core_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1030,7 +1323,7 @@
 
 
 
-  <h1>3 tareas</h1>
+  <h1>Tareas</h1>
 
 <p>Una <strong>tarea</strong> (<code>Task</code>) es una unidad de trabajo asíncrono. Ya hemos visto las dos formas habituales de crearlas desde SwiftUI: con <code>Task { ... }</code> y con el modificador <code>.task</code>. Todo código asíncrono se ejecuta dentro de alguna tarea.</p>
 <h2 id="cancelar-tareas">Cancelar tareas<a class="headerlink" href="#cancelar-tareas" title="Permanent link">&para;</a></h2>
@@ -1041,6 +1334,8 @@
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">body</span><span class="p">:</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">VStack</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Empezar&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">//si ya había una tarea en marcha, la cancelamos</span>
+<span class="w">                </span><span class="n">tarea</span><span class="p">?.</span><span class="n">cancel</span><span class="p">()</span>
 <span class="w">                </span><span class="n">tarea</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="c1">//...operación larga</span>
 <span class="w">                </span><span class="p">}</span>
@@ -1055,6 +1350,7 @@
 <blockquote>
 <p><code>Task&lt;Void, Never&gt;</code> es el tipo de una tarea que no devuelve ningún resultado (<code>Void</code>) y no lanza errores (<code>Never</code>).</p>
 </blockquote>
+<p>Fíjate en el <code>tarea?.cancel()</code> antes de crear la tarea nueva. Si el usuario pulsa "Empezar" dos veces, sin esa línea perderíamos la referencia a la primera tarea, pero <strong>seguiría ejecutándose</strong>: descartar la referencia a una tarea no la cancela. Otra opción es desactivar el botón mientras hay una tarea en marcha.</p>
 <p>Pero cuidado: <strong>la cancelación es cooperativa</strong>. Llamar a <code>cancel()</code> no detiene la tarea a la fuerza: solo la marca como cancelada. Es el código de la tarea el que tiene que comprobar de vez en cuando si lo han cancelado, y en ese caso terminar. Para ello tenemos dos opciones:</p>
 <ul>
 <li>Consultar <code>Task.isCancelled</code>, que es <code>true</code> si la tarea actual está cancelada.</li>
@@ -1069,9 +1365,29 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Las funciones asíncronas del sistema ya hacen esta comprobación. Por ejemplo, si cancelamos una tarea mientras está esperando en <code>URLSession.shared.data(from:)</code>, la descarga se interrumpe y la función lanza un error.</p>
+<p>Algunas funciones asíncronas del sistema reaccionan a la cancelación por sí mismas. Por ejemplo, si cancelamos una tarea mientras está esperando en <code>Task.sleep</code> o en <code>URLSession.shared.data(from:)</code>, la espera se interrumpe y la función lanza un error. Pero no todas lo hacen, y el error no es siempre el mismo: <code>Task.sleep</code> lanza <code>CancellationError</code>, pero <code>URLSession</code> lanza un <code>URLError</code> con el código <code>.cancelled</code>. Y una función nuestra no comprueba nada por el hecho de ser <code>async</code>: si queremos que reaccione a la cancelación, tenemos que hacerlo nosotros.</p>
+<p>Normalmente, si el usuario cancela no queremos mostrarle un mensaje de error. Una forma de conseguirlo es comprobar en el <code>catch</code> si la tarea se ha cancelado:</p>
+<div class="highlight"><pre><span></span><code><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">nuevos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">descargarUsuarios</span><span class="p">()</span>
+<span class="w">    </span><span class="c1">//si nos han cancelado mientras tanto, no mostramos los resultados</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">checkCancellation</span><span class="p">()</span>
+<span class="w">    </span><span class="n">usuarios</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nuevos</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">isCancelled</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">error</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;No se han podido descargar los usuarios&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p>Ten en cuenta que <code>cancel()</code> no espera a que la tarea termine: solo la marca. Por eso, antes de mostrar los resultados de una operación, conviene comprobar si la tarea se ha cancelado, como en el ejemplo.</p>
+</blockquote>
 <h2 id="tareas-automaticas-en-swiftui">Tareas automáticas en SwiftUI<a class="headerlink" href="#tareas-automaticas-en-swiftui" title="Permanent link">&para;</a></h2>
-<p>Las tareas creadas con el modificador <code>.task</code> tienen una ventaja: <strong>SwiftUI las cancela automáticamente cuando la vista desaparece</strong>. Así, si la vista estaba descargando datos y el usuario se va a otra pantalla, la descarga se cancela sin que tengamos que hacer nada.</p>
+<p>Las tareas creadas con el modificador <code>.task</code> tienen una ventaja: <strong>SwiftUI las cancela automáticamente cuando la vista desaparece</strong>. Así, si la vista estaba descargando datos y el usuario se va a otra pantalla, la descarga se cancela sin que tengamos que hacer nada. Como siempre, la cancelación es cooperativa: SwiftUI marca la tarea como cancelada, y el código reacciona cuando lo comprueba.</p>
+<div class="admonition warning">
+<p class="admonition-title">No metas un <code>Task { ... }</code> dentro de <code>.task</code></p>
+<p><code>Task { ... }</code> crea una tarea independiente, que no depende de la tarea en la que se crea: si se cancela la de <code>.task</code>, la nueva sigue ejecutándose. Si dentro de <code>.task</code> escribimos <code>Task { ... }</code>, perdemos precisamente la cancelación automática que queríamos aprovechar. El código de <code>.task</code> ya es asíncrono: podemos usar <code>await</code> directamente.</p>
+</div>
 <p>La variante <code>.task(id:)</code> va más allá: la tarea se vuelve a lanzar cada vez que cambia el valor indicado en <code>id</code>, cancelando la anterior si todavía no había terminado. Es lo que usamos en la sesión de consultas para retardar las búsquedas:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">task</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">textoBusqueda</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
@@ -1082,7 +1398,7 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Ahora ya podemos entender cómo funciona: <code>Task.sleep</code> es una función asíncrona que espera el tiempo indicado sin bloquear el hilo. Si mientras espera cambia el texto, SwiftUI cancela la tarea, y <code>Task.sleep</code>, como todas las funciones asíncronas del sistema, comprueba la cancelación y lanza un error, así que no se llega a llamar a <code>actualizarBusqueda()</code>.</p>
+<p>Ahora ya podemos entender cómo funciona: <code>Task.sleep</code> es una función asíncrona que espera el tiempo indicado sin bloquear el hilo. Si mientras espera cambia el texto, SwiftUI cancela la tarea, y <code>Task.sleep</code> reacciona a la cancelación lanzando un error, así que no se llega a llamar a <code>actualizarBusqueda()</code>.</p>
 
 
 

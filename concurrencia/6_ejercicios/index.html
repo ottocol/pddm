@@ -9,6 +9,8 @@
       
       
       
+        <link rel="prev" href="../5_core_data/">
+      
       
       
         
@@ -19,7 +21,7 @@
     
     
       
-        <title>6 ejercicios - PDDM-iOS</title>
+        <title>Ejercicios - PDDM-iOS</title>
       
     
     
@@ -103,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              6 ejercicios
+              Ejercicios
             
           </span>
         </div>
@@ -967,6 +969,417 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Swift y Core Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concurrencia en Swift y Core Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_el_problema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El problema de la concurrencia en una app iOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_async_await/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia con async/await
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_tareas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tareas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_hilo_principal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El hilo principal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_core_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrencia en Core Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#preparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#primera-parte-descargar-las-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primera parte: descargar las notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Primera parte: descargar las notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descargar-las-notas-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descargar las notas (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#descargar-en-paralelo-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descargar en paralelo (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#segunda-parte-importar-las-notas-en-core-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segunda parte: importar las notas en Core Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Segunda parte: importar las notas en Core Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparacion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#borrar-todas-las-notas-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Borrar todas las notas (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-el-hilo-principal-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en el hilo principal (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-segundo-plano-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en segundo plano (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-la-libreta-seleccionada-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en la libreta seleccionada (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancelar-la-importacion-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cancelar la importación (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcional-importacion-masiva-sin-puntuacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opcional: importación masiva (sin puntuación)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1003,6 +1416,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#primera-parte-descargar-las-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primera parte: descargar las notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Primera parte: descargar las notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#descargar-las-notas-015-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1012,63 +1437,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#borrar-todas-las-notas-01-puntos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Borrar todas las notas (0.1 puntos)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importar-en-el-hilo-principal-01-puntos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importar en el hilo principal (0.1 puntos)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importar-en-segundo-plano-025-puntos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importar en segundo plano (0.25 puntos)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#importar-en-la-libreta-seleccionada-015-puntos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Importar en la libreta seleccionada (0.15 puntos)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cancelar-la-importacion-01-puntos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cancelar la importación (0.1 puntos)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#descargar-en-paralelo-015-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1078,8 +1448,91 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#segunda-parte-importar-las-notas-en-core-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segunda parte: importar las notas en Core Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Segunda parte: importar las notas en Core Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparacion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#borrar-todas-las-notas-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Borrar todas las notas (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-el-hilo-principal-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en el hilo principal (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-segundo-plano-025-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en segundo plano (0.25 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importar-en-la-libreta-seleccionada-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar en la libreta seleccionada (0.15 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancelar-la-importacion-01-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cancelar la importación (0.1 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#opcional-importacion-masiva-sin-puntuacion" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1087,6 +1540,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1107,18 +1565,20 @@
 
 
 
-  <h1>6 ejercicios</h1>
+  <h1>Ejercicios</h1>
 
 <p>Vamos a añadir a la aplicación de notas la posibilidad de <strong>importar notas</strong> desde un servidor. Las notas están en un archivo JSON con 10.000 notas, publicado junto a estos apuntes. Lo usaremos para ver en la práctica la diferencia entre hacer el trabajo en el hilo principal y hacerlo en segundo plano.</p>
+<p>El ejercicio tiene dos partes:</p>
+<ul>
+<li>La <strong>primera parte</strong> (descargar las notas) solo usa la concurrencia de Swift. La puedes hacer en cuanto hayas visto las secciones 1 a 4.</li>
+<li>La <strong>segunda parte</strong> (importar las notas en Core Data) necesita además la sección 5, sobre concurrencia en Core Data.</li>
+</ul>
 <blockquote>
 <p>Antes de empezar, haz un <code>commit</code> con el mensaje <code>terminada no presencial 2</code>.</p>
 </blockquote>
 <p>Además del código, en la entrega tendrás que responder a algunas preguntas, que se indican en cada apartado.</p>
 <h2 id="preparacion">Preparación<a class="headerlink" href="#preparacion" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Activa la depuración de concurrencia de Core Data</strong>: añade el argumento de lanzamiento <code>-com.apple.CoreData.ConcurrencyDebug 1</code>, como se explica en la sección de Core Data, y déjalo activado durante todo el ejercicio. Comprueba que al arrancar la app aparece en la consola el mensaje <code>Core Data multi-threading assertions enabled</code>.</li>
-<li><strong>Crea una vista <code>ImportarView</code></strong> con el siguiente esqueleto, y añádela como tercera pestaña del <code>TabView</code> de <code>ContentView</code>, con el título "Importar" y el icono <code>square.and.arrow.down</code>.</li>
-</ol>
+<p><strong>Crea una vista <code>ImportarView</code></strong> con el siguiente esqueleto, y añádela como tercera pestaña del <code>TabView</code> de <code>ContentView</code>, con el título "Importar" y el icono <code>square.and.arrow.down</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">SwiftUI</span>
 <span class="kd">import</span><span class="w"> </span><span class="nc">CoreData</span>
 
@@ -1156,6 +1616,10 @@
 <span class="w">                </span><span class="c1">//apartado &quot;Descargar las notas&quot;</span>
 <span class="w">            </span><span class="p">}</span>
 
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Descargar en paralelo&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">//apartado &quot;Descargar en paralelo&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+
 <span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="s">&quot;Importar en el hilo principal&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="c1">//apartado &quot;Importar en el hilo principal&quot;</span>
 <span class="w">            </span><span class="p">}</span>
@@ -1168,7 +1632,14 @@
 <span class="w">                </span><span class="c1">//apartado &quot;Borrar todas las notas&quot;</span>
 <span class="w">            </span><span class="p">}</span>
 
-<span class="w">            </span><span class="c1">//se ve mientras se importa: si deja de girar, el hilo principal está bloqueado</span>
+<span class="w">            </span><span class="c1">//reloj que se actualiza 10 veces por segundo desde el hilo principal:</span>
+<span class="w">            </span><span class="c1">//si se para, el hilo principal está bloqueado</span>
+<span class="w">            </span><span class="n">TimelineView</span><span class="p">(.</span><span class="n">periodic</span><span class="p">(</span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">reloj</span><span class="w"> </span><span class="k">in</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">reloj</span><span class="p">.</span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">dateTime</span><span class="p">.</span><span class="n">minute</span><span class="p">().</span><span class="n">second</span><span class="p">().</span><span class="n">secondFraction</span><span class="p">(.</span><span class="n">fractional</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
+<span class="w">                    </span><span class="p">.</span><span class="n">monospacedDigit</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">//se ve mientras se descarga o se importa</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">importando</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">ProgressView</span><span class="p">()</span>
 <span class="w">            </span><span class="p">}</span>
@@ -1179,7 +1650,8 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="descargar-las-notas-015-puntos">Descargar las notas (0.15 puntos)<a class="headerlink" href="#descargar-las-notas-015-puntos" title="Permanent link">&para;</a></h2>
+<h2 id="primera-parte-descargar-las-notas">Primera parte: descargar las notas<a class="headerlink" href="#primera-parte-descargar-las-notas" title="Permanent link">&para;</a></h2>
+<h3 id="descargar-las-notas-015-puntos">Descargar las notas (0.15 puntos)<a class="headerlink" href="#descargar-las-notas-015-puntos" title="Permanent link">&para;</a></h3>
 <p>Escribe en <code>ImportarView</code> una función que descargue el JSON de una URL y lo decodifique a un array de <code>NotaJSON</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">nonisolated</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">descargarNotas</span><span class="p">(</span><span class="n">de</span><span class="w"> </span><span class="n">url</span><span class="p">:</span><span class="w"> </span><span class="n">URL</span><span class="p">)</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">NotaJSON</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">//FALTA el código</span>
@@ -1187,62 +1659,69 @@
 </code></pre></div>
 <ul>
 <li>Las fechas del JSON están en formato ISO 8601. Recuerda configurar el <em>decoder</em> para que las decodifique correctamente (lo vimos en la sesión de persistencia básica).</li>
+<li>Comprueba el código de estado HTTP de la respuesta antes de decodificar, como en el ejemplo de la sección de <code>async</code>/<code>await</code>.</li>
 <li>Fíjate en que la función es <code>nonisolated</code>. Decodificar 10.000 notas lleva su tiempo, y así no se hace en el hilo principal.</li>
 </ul>
 <p>En la acción del botón "Descargar", llama a la función con la URL <code>urlNotas</code> dentro de una tarea, y muestra en <code>mensaje</code> cuántas notas se han descargado o, si se produce un error, un mensaje que lo indique. Pon <code>importando</code> a <code>true</code> antes de descargar y a <code>false</code> al terminar.</p>
 <p>Comprueba que se descargan 10.000 notas. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.</p>
-<h2 id="borrar-todas-las-notas-01-puntos">Borrar todas las notas (0.1 puntos)<a class="headerlink" href="#borrar-todas-las-notas-01-puntos" title="Permanent link">&para;</a></h2>
-<p>Durante el ejercicio vas a importar varias veces 10.000 notas, así que lo primero es poder borrarlas fácilmente. Haz que el botón "Borrar todas las notas" borre todas las notas con un <strong>borrado masivo</strong> en un contexto en segundo plano, como se explica en la sección de Core Data, y muestre en <code>mensaje</code> cuántas notas se han borrado.</p>
-<p>Comprueba que, tras borrar, la lista de notas queda vacía <strong>sin necesidad de cambiar de pestaña ni reiniciar la app</strong>, y que las libretas siguen existiendo. Si la lista sigue mostrando las notas, repasa en la sección de Core Data qué hay que hacer después de una operación masiva.</p>
-<blockquote>
-<p>Con este botón ya no hace falta borrar la app del simulador para volver a empezar.</p>
-</blockquote>
-<h2 id="importar-en-el-hilo-principal-01-puntos">Importar en el hilo principal (0.1 puntos)<a class="headerlink" href="#importar-en-el-hilo-principal-01-puntos" title="Permanent link">&para;</a></h2>
-<p>Escribe una función <code>importarEnPrincipal(_ notas: [NotaJSON])</code> que cree en el contexto de la vista (el <code>viewContext</code>) una <code>Nota</code> por cada nota del array, en la libreta seleccionada en el <code>Picker</code>, y al final guarde el contexto.</p>
-<p>En la acción del botón "Importar en el hilo principal", dentro de una tarea: descarga las notas, impórtalas con esta función, y muestra en <code>mensaje</code> cuántas notas se han importado y cuánto tiempo ha tardado la importación (sin contar la descarga). Para medir el tiempo:</p>
+<h3 id="descargar-en-paralelo-015-puntos">Descargar en paralelo (0.15 puntos)<a class="headerlink" href="#descargar-en-paralelo-015-puntos" title="Permanent link">&para;</a></h3>
+<p>Las mismas 10.000 notas están también repartidas en 5 archivos de 2.000 notas cada uno (<code>urlsPartes</code>). Vamos a descargarlos todos a la vez.</p>
+<p>Escribe una función <code>descargarEnParalelo() async throws -&gt; [NotaJSON]</code> que descargue los 5 archivos a la vez con un <strong>grupo de tareas</strong>, reutilizando <code>descargarNotas(de:)</code>, y que devuelva todas las notas juntas. Mientras se descargan, <code>mensaje</code> debe mostrar el progreso: "Descargados 3 de 5 archivos", por ejemplo.</p>
+<p>En la acción del botón "Descargar en paralelo", llama a esta función dentro de una tarea y, al terminar, muestra en <code>mensaje</code> cuántas notas se han descargado, igual que en el apartado anterior.</p>
+<p>Comprueba que se descargan igualmente 10.000 notas y que el progreso se ve en pantalla.</p>
+<p><strong>Para la entrega:</strong> mide el tiempo de descarga con un único archivo (botón "Descargar") y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender. Para medir el tiempo:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">inicio</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
 <span class="c1">//...lo que queremos medir</span>
 <span class="kd">let</span><span class="w"> </span><span class="nv">segundos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">().</span><span class="n">timeIntervalSince</span><span class="p">(</span><span class="n">inicio</span><span class="p">)</span>
-<span class="n">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Importadas en </span><span class="si">\(</span><span class="n">segundos</span><span class="p">.</span><span class="n">formatted</span><span class="si">(</span><span class="p">.</span><span class="n">number</span><span class="p">.</span><span class="n">precision</span><span class="si">(</span><span class="p">.</span><span class="n">fractionLength</span><span class="si">(</span><span class="mi">1</span><span class="si">))))</span><span class="s"> segundos&quot;</span>
+<span class="n">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Descargadas en </span><span class="si">\(</span><span class="n">segundos</span><span class="p">.</span><span class="n">formatted</span><span class="si">(</span><span class="p">.</span><span class="n">number</span><span class="p">.</span><span class="n">precision</span><span class="si">(</span><span class="p">.</span><span class="n">fractionLength</span><span class="si">(</span><span class="mi">1</span><span class="si">))))</span><span class="s"> segundos&quot;</span>
 </code></pre></div>
-<p>Importa las notas mientras observas el indicador de actividad, e intenta cambiar de pestaña mientras se importan. Comprueba en la lista que las notas se han importado.</p>
+<h2 id="segunda-parte-importar-las-notas-en-core-data">Segunda parte: importar las notas en Core Data<a class="headerlink" href="#segunda-parte-importar-las-notas-en-core-data" title="Permanent link">&para;</a></h2>
+<h3 id="preparacion_1">Preparación<a class="headerlink" href="#preparacion_1" title="Permanent link">&para;</a></h3>
+<p><strong>Activa la depuración de concurrencia de Core Data</strong>: añade el argumento de lanzamiento <code>-com.apple.CoreData.ConcurrencyDebug 1</code>, como se explica en la sección de Core Data, y déjalo activado durante todo el ejercicio. Comprueba que al arrancar la app aparece en la consola el mensaje <code>Core Data multi-threading assertions enabled</code>.</p>
+<h3 id="borrar-todas-las-notas-01-puntos">Borrar todas las notas (0.1 puntos)<a class="headerlink" href="#borrar-todas-las-notas-01-puntos" title="Permanent link">&para;</a></h3>
+<p>En esta parte vas a importar varias veces 10.000 notas, así que lo primero es poder borrarlas fácilmente. Haz que el botón "Borrar todas las notas" borre todas las notas con un <strong>borrado masivo</strong> en un contexto en segundo plano, como se explica en la sección de Core Data, y muestre en <code>mensaje</code> cuántas notas se han borrado.</p>
+<p>Comprueba que, tras borrar, la lista de notas queda vacía <strong>sin necesidad de cambiar de pestaña ni reiniciar la app</strong>, y que las libretas siguen existiendo. Si la lista sigue mostrando las notas, repasa en la sección de Core Data qué hay que hacer después de una operación masiva.</p>
+<blockquote>
+<p>Con este botón no hace falta borrar la app del simulador para volver a empezar.</p>
+</blockquote>
+<h3 id="importar-en-el-hilo-principal-01-puntos">Importar en el hilo principal (0.1 puntos)<a class="headerlink" href="#importar-en-el-hilo-principal-01-puntos" title="Permanent link">&para;</a></h3>
+<p>Escribe una función <code>importarEnPrincipal(_ notas: [NotaJSON])</code> que cree en el contexto de la vista (el <code>viewContext</code>) una <code>Nota</code> por cada nota del array, en la libreta seleccionada en el <code>Picker</code>, y al final guarde el contexto.</p>
+<p>En la acción del botón "Importar en el hilo principal", dentro de una tarea: descarga las notas (con la función de descarga que prefieras), impórtalas con esta función, y muestra en <code>mensaje</code> cuántas notas se han importado y cuánto tiempo ha tardado la importación, sin contar la descarga.</p>
+<p>Importa las notas mientras observas el reloj, e intenta cambiar de pestaña mientras se importan. Comprueba en la lista que las notas se han importado.</p>
 <p><strong>Para la entrega:</strong> indica cuánto ha tardado la importación, describe qué le pasa a la interfaz mientras tanto y explica por qué ocurre.</p>
-<h2 id="importar-en-segundo-plano-025-puntos">Importar en segundo plano (0.25 puntos)<a class="headerlink" href="#importar-en-segundo-plano-025-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="importar-en-segundo-plano-025-puntos">Importar en segundo plano (0.25 puntos)<a class="headerlink" href="#importar-en-segundo-plano-025-puntos" title="Permanent link">&para;</a></h3>
 <p>Escribe una función <code>importarEnSegundoPlano(_ notas: [NotaJSON]) async throws</code> que haga la importación en un contexto en segundo plano, por lotes de 500 notas. Después de cada lote, actualiza <code>mensaje</code> para indicar el progreso ("Importadas 1500 de 10000", por ejemplo).</p>
 <p><strong>De momento, importa las notas sin libreta</strong>: lo resolveremos en el siguiente apartado.</p>
-<p>En la acción del botón "Importar en segundo plano", descarga las notas e impórtalas con esta función, midiendo también el tiempo de importación.</p>
+<p>En la acción del botón "Importar en segundo plano", descarga las notas con <code>descargarEnParalelo()</code> e impórtalas con esta función, midiendo también el tiempo de importación.</p>
 <p>Comprueba que:</p>
 <ul>
-<li>El indicador de actividad sigue girando durante toda la importación, y se puede cambiar de pestaña.</li>
+<li>El reloj sigue avanzando durante toda la importación, y se puede cambiar de pestaña.</li>
 <li>Si cambias a la pestaña de la lista durante la importación, las notas van apareciendo según se importan.</li>
 <li>La app no se cierra por ningún error de concurrencia de Core Data (recuerda que tienes activada la depuración).</li>
 </ul>
 <p><strong>Para la entrega:</strong> compara el tiempo con el del apartado anterior. Explica también por qué las notas aparecen en la lista sin que hayas escrito ningún código para actualizarla, y por qué en cambio en el borrado masivo sí tuviste que avisar al <code>viewContext</code>.</p>
-<h2 id="importar-en-la-libreta-seleccionada-015-puntos">Importar en la libreta seleccionada (0.15 puntos)<a class="headerlink" href="#importar-en-la-libreta-seleccionada-015-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="importar-en-la-libreta-seleccionada-015-puntos">Importar en la libreta seleccionada (0.15 puntos)<a class="headerlink" href="#importar-en-la-libreta-seleccionada-015-puntos" title="Permanent link">&para;</a></h3>
 <p>Ahora haz que las notas importadas en segundo plano se guarden en la libreta seleccionada en el <code>Picker</code> (o sin libreta, si está seleccionado "Sin libreta").</p>
 <p>Primero hazlo de la forma "intuitiva": dentro del <code>perform</code>, asigna directamente <code>libretaSeleccionada</code> a la libreta de cada nota. Ejecuta la app, selecciona una libreta e importa. Lee el mensaje de error de la consola. Después corrígelo como se explica en la sección de Core Data.</p>
 <p><strong>Para la entrega:</strong> copia el mensaje de error que obtuviste y explica en dos o tres líneas por qué se produce y cómo lo has resuelto.</p>
-<h2 id="cancelar-la-importacion-01-puntos">Cancelar la importación (0.1 puntos)<a class="headerlink" href="#cancelar-la-importacion-01-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="cancelar-la-importacion-01-puntos">Cancelar la importación (0.1 puntos)<a class="headerlink" href="#cancelar-la-importacion-01-puntos" title="Permanent link">&para;</a></h3>
 <p>Añade un botón "Cancelar" que se vea solo mientras se está importando, y que cancele la importación en segundo plano.</p>
 <ul>
 <li>Guarda la tarea de la importación en segundo plano en una variable de estado, para poder cancelarla.</li>
 <li>La función <code>importarEnSegundoPlano</code> debe comprobar entre lote y lote si se ha cancelado la tarea y, en ese caso, terminar sin importar más notas.</li>
-<li>Al cancelar, <code>mensaje</code> debe indicar cuántas notas se habían importado.</li>
+<li>Al cancelar, <code>mensaje</code> debe indicar cuántas notas se habían importado, y no un mensaje de error. Ten en cuenta que, si se cancela durante la descarga, <code>URLSession</code> lanza un error (como se explica en la sección de tareas).</li>
 </ul>
-<p>Comprueba que si pulsas "Cancelar" a mitad de la importación, se detiene y que el indicador de actividad desaparece.</p>
-<p><strong>Para la entrega:</strong> las notas importadas antes de cancelar se quedan en la base de datos. ¿Te parece un comportamiento correcto? Si quisieras que la importación fuera "todo o nada" (o se importan todas las notas o ninguna), ¿cómo lo harías? No hace falta que lo implementes.</p>
-<h2 id="descargar-en-paralelo-015-puntos">Descargar en paralelo (0.15 puntos)<a class="headerlink" href="#descargar-en-paralelo-015-puntos" title="Permanent link">&para;</a></h2>
-<p>Las mismas 10.000 notas están también repartidas en 5 archivos de 2.000 notas cada uno (<code>urlsPartes</code>). Vamos a descargarlos todos a la vez.</p>
-<p>Escribe una función <code>descargarEnParalelo() async throws -&gt; [NotaJSON]</code> que descargue los 5 archivos a la vez con un <strong>grupo de tareas</strong>, reutilizando <code>descargarNotas(de:)</code>, y que devuelva todas las notas juntas. Mientras se descargan, <code>mensaje</code> debe mostrar el progreso: "Descargados 3 de 5 archivos", por ejemplo.</p>
-<p>Modifica el botón "Importar en segundo plano" para que descargue las notas con esta función en lugar de descargar el archivo único.</p>
 <p>Comprueba que:</p>
 <ul>
-<li>Se importan igualmente 10.000 notas.</li>
-<li>El progreso de la descarga se ve en pantalla.</li>
-<li>Si pulsas "Cancelar" mientras se están descargando los archivos, también se cancela la descarga.</li>
+<li>Si pulsas "Cancelar" a mitad de la importación, se detiene y el indicador de actividad desaparece.</li>
+<li>Si pulsas "Cancelar" mientras todavía se están descargando los archivos, también se cancela la descarga.</li>
 </ul>
-<p><strong>Para la entrega:</strong> mide el tiempo de descarga con un único archivo y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender.</p>
-<h2 id="opcional-importacion-masiva-sin-puntuacion">Opcional: importación masiva (sin puntuación)<a class="headerlink" href="#opcional-importacion-masiva-sin-puntuacion" title="Permanent link">&para;</a></h2>
+<p><strong>Para la entrega:</strong></p>
+<ul>
+<li>Explica por qué se cancela la descarga en paralelo sin que hayas escrito ningún código específico para ello.</li>
+<li>Las notas importadas antes de cancelar se quedan en la base de datos. ¿Te parece un comportamiento correcto? Si quisieras que la importación fuera "todo o nada" (o se importan todas las notas o ninguna), ¿cómo lo harías? No hace falta que lo implementes.</li>
+</ul>
+<h3 id="opcional-importacion-masiva-sin-puntuacion">Opcional: importación masiva (sin puntuación)<a class="headerlink" href="#opcional-importacion-masiva-sin-puntuacion" title="Permanent link">&para;</a></h3>
 <p>Si te sobra tiempo, añade un botón "Importación masiva" que importe las notas con un <code>NSBatchInsertRequest</code>, avisando al <code>viewContext</code> de los objetos insertados, y mide el tiempo.</p>
 <p><strong>Para la entrega:</strong> compara el tiempo con el de la importación por lotes. ¿Por qué con esta técnica no podrías guardar las notas en la libreta seleccionada? ¿En qué casos usarías cada una?</p>
 
