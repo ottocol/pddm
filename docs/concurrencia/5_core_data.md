@@ -123,16 +123,6 @@ Si el mismo objeto se modifica a la vez en dos contextos distintos y ambos lo gu
 contextoBg.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
 ```
 
-Lo mismo puede ocurrir al guardar el `viewContext`: si un objeto que tenemos en él ha cambiado en la base de datos desde que lo leímos, el `save` dará el error *Could not merge changes*. Por eso conviene poner también esta política en el `viewContext`, en el `PersistenceController`, junto a la línea que hemos añadido antes:
-
-```swift
-container.viewContext.automaticallyMergesChangesFromParent = true
-//si un objeto ha cambiado en la BD desde que lo leímos, ganan los valores en memoria
-container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
-```
-
-Veremos un caso en el que es imprescindible al hablar del borrado masivo.
-
 ## Detectar errores de concurrencia
 
 Como hemos dicho, los errores de concurrencia en Core Data pueden pasar desapercibidos durante las pruebas. Para detectarlos, Core Data tiene un modo de depuración que hace que la app **se cierre inmediatamente** en cuanto se usa un contexto o uno de sus objetos desde una cola que no es la suya, indicando en qué línea.
@@ -172,9 +162,10 @@ try await contextoBg.perform {
     borrado.resultType = .resultTypeObjectIDs
     let resultado = try contextoBg.execute(borrado) as? NSBatchDeleteResult
 
-    //avisamos al viewContext de los objetos que se han borrado
+    //avisamos al viewContext de los mensajes borrados y del grupo, que también ha cambiado
     if let ids = resultado?.result as? [NSManagedObjectID] {
-        NSManagedObjectContext.mergeChanges(fromRemoteContextSave: [NSDeletedObjectsKey: ids],
+        NSManagedObjectContext.mergeChanges(fromRemoteContextSave: [NSDeletedObjectsKey: ids,
+                                                                    NSUpdatedObjectsKey: [idGrupo]],
                                             into: [PersistenceController.shared.container.viewContext])
     }
 }
@@ -182,10 +173,12 @@ try await contextoBg.perform {
 
 > Fíjate en que la *fetch request* es de tipo `NSFetchRequest<NSFetchRequestResult>` y no `NSFetchRequest<Mensaje>`: es el tipo que pide `NSBatchDeleteRequest`.
 
-!!! warning "Después de un borrado masivo: *Could not merge changes*"
-    El borrado masivo no solo borra los mensajes: para mantener la relación, también actualiza en la base de datos el grupo al que pertenecían (Core Data cambia su número de versión). Pero el aviso al `viewContext` solo incluye los mensajes borrados, así que el grupo que tenemos en el `viewContext` se queda con la versión antigua.
+!!! warning "Avisa también de los objetos relacionados"
+    El borrado masivo no solo borra los mensajes: para mantener la relación, también actualiza en la base de datos el grupo al que pertenecían (Core Data cambia su número de versión). Por eso en el aviso al `viewContext` incluimos el grupo con la clave `NSUpdatedObjectsKey`: así el `viewContext` vuelve a leerlo de la base de datos.
 
-    Si después modificamos ese grupo en el `viewContext` (por ejemplo, añadiéndole mensajes nuevos) y lo guardamos, Core Data detecta que ha cambiado en la base de datos desde que lo leyó y, con la política por defecto, el `save` falla con el error *Could not merge changes*, aunque los datos sean exactamente los mismos. Por eso es importante poner en el `viewContext` la política `mergeByPropertyObjectTrump`, como hemos visto en el apartado de conflictos.
+    Si solo avisamos de los mensajes borrados, el grupo del `viewContext` se queda con la versión antigua. Si después lo modificamos (por ejemplo, añadiéndole mensajes nuevos) y lo guardamos, Core Data detecta que ha cambiado en la base de datos desde que lo leyó y el `save` falla con el error *Could not merge changes*, aunque los datos sean exactamente los mismos.
+
+    Si borramos mensajes de varios grupos, hay que avisar de todos ellos. Cuando no sepamos cuáles son, podemos obtener los `objectID` de todos los grupos con una *fetch request* con `resultType = .managedObjectIDResultType`.
 
 ### Inserción masiva
 
