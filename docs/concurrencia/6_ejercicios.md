@@ -35,9 +35,9 @@ struct ImportarView: View {
     @State private var mensaje = ""
 
     //las 10.000 notas en un solo archivo
-    let urlNotas = URL(string: "https://https://ottocol.github.io/pddm/concurrencia/datos/notas.json")!
+    let urlNotas = URL(string: "https://ottocol.github.io/pddm/concurrencia/datos/notas.json")!
     //las mismas notas, repartidas en 5 archivos de 2.000
-    let urlsPartes = (1...5).map { URL(string: "https://https://ottocol.github.io/pddm/concurrencia/datos/notas_\($0).json")! }
+    let urlsPartes = (1...5).map { URL(string: "https://ottocol.github.io/pddm/concurrencia/datos/notas_\($0).json")! }
 
     var body: some View {
         VStack(spacing: 20) {
