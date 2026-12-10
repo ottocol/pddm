@@ -1,5 +1,5 @@
 
-Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos con la aplicación de mensajería de sesiones anteriores, suponiendo que queremos importar en una conversación una gran cantidad de mensajes descargados de un servidor.
+Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos con la aplicación de mensajería de sesiones anteriores, suponiendo que queremos importar en un grupo una gran cantidad de mensajes descargados de un servidor.
 
 ## La regla de oro
 
@@ -16,45 +16,45 @@ Si no respetamos la regla, Core Data no siempre da un error inmediato: muchas ve
 Para hacer trabajo pesado con Core Data sin bloquear la interfaz, usaremos un **contexto en segundo plano**, asociado a una cola propia distinta de la principal. Lo creamos a partir del contenedor:
 
 ```swift
-let contextoFondo = PersistenceController.shared.container.newBackgroundContext()
+let contextoBg = PersistenceController.shared.container.newBackgroundContext()
 ```
 
 Y todo el código que use este contexto o sus objetos debe ir dentro de una llamada a su método `perform`, que se encarga de ejecutarlo en la cola del contexto. Desde código asíncrono, `perform` se puede esperar con `await`:
 
 ```swift
-try await contextoFondo.perform {
-    //aquí podemos usar contextoFondo y sus objetos
-    let mensaje = Mensaje(context: contextoFondo)
+try await contextoBg.perform {
+    //aquí podemos usar contextoBg y sus objetos
+    let mensaje = Mensaje(context: contextoBg)
     mensaje.texto = "Hola"
     mensaje.fecha = Date()
-    try contextoFondo.save()
+    try contextoBg.save()
 }
 ```
 
 > El código dentro de `perform` no es asíncrono: no podemos usar `await` dentro. Es un bloque de código normal que Core Data ejecuta en la cola del contexto, y que puede lanzar errores (de ahí el `try` delante de `await`). Si el bloque devuelve un valor, `perform` lo devuelve también.
 
-> Fíjate en el papel de cada cosa en el ejemplo de lotes de más abajo: el bucle se ejecuta en el `MainActor`, pero cada `await contextoFondo.perform` envía el trabajo pesado a la cola del contexto en segundo plano y deja libre el hilo principal mientras tanto.
+> Fíjate en el papel de cada cosa en el ejemplo de lotes de más abajo: el bucle se ejecuta en el `MainActor`, pero cada `await contextoBg.perform` envía el trabajo pesado a la cola del contexto en segundo plano y deja libre el hilo principal mientras tanto.
 
 > Una alternativa es `PersistenceController.shared.container.performBackgroundTask { contexto in ... }`, que crea un contexto en segundo plano nuevo y ejecuta el bloque en él.
 
 ## Los objetos no viajan entre contextos
 
-Supongamos que queremos importar los mensajes en una conversación determinada, que el usuario ha elegido en la interfaz. Esa conversación es un objeto del `viewContext`, y por la regla de oro **no la podemos usar dentro del `perform` del contexto en segundo plano**: ni leer sus propiedades ni relacionarla con los mensajes nuevos. Si lo intentamos con la relación, Core Data lanzará una excepción (*Illegal attempt to establish a relationship between objects in different contexts*).
+Supongamos que queremos importar los mensajes en un grupo determinado, que el usuario ha elegido en la interfaz. Ese grupo es un objeto del `viewContext`, y por la regla de oro **no lo podemos usar dentro del `perform` del contexto en segundo plano**: ni leer sus propiedades ni relacionarlo con los mensajes nuevos. Si lo intentamos con la relación, Core Data lanzará una excepción (*Illegal attempt to establish a relationship between objects in different contexts*).
 
 Lo que sí podemos pasar de un contexto a otro es el **identificador** del objeto, su `objectID`, que es el mismo en todos los contextos. En el otro contexto, el método `object(with:)` nos da "su versión" del objeto:
 
 ```swift
-//en el hilo principal, con la conversación del viewContext
-let idConversacion = conversacion.objectID
+//en el hilo principal, con el grupo del viewContext
+let idGrupo = grupo.objectID
 
-try await contextoFondo.perform {
-    //la conversación, pero en el contexto en segundo plano
-    let conversacionFondo = contextoFondo.object(with: idConversacion) as! Conversacion
-    let mensaje = Mensaje(context: contextoFondo)
+try await contextoBg.perform {
+    //el grupo, pero en el contexto en segundo plano
+    let grupoBg = contextoBg.object(with: idGrupo) as! Grupo
+    let mensaje = Mensaje(context: contextoBg)
     mensaje.texto = "Hola"
     mensaje.fecha = Date()
-    mensaje.conversacion = conversacionFondo
-    try contextoFondo.save()
+    mensaje.grupo = grupoBg
+    try contextoBg.save()
 }
 ```
 
@@ -74,24 +74,24 @@ struct MensajeJSON: Codable {
 
 //en el MainActor: así, entre lote y lote, podemos actualizar la interfaz
 @MainActor
-func importar(_ datos: [MensajeJSON], en conversacion: Conversacion) async throws {
-    let contextoFondo = PersistenceController.shared.container.newBackgroundContext()
-    let idConversacion = conversacion.objectID
+func importar(_ datos: [MensajeJSON], en grupo: Grupo) async throws {
+    let contextoBg = PersistenceController.shared.container.newBackgroundContext()
+    let idGrupo = grupo.objectID
     let tamanoLote = 500
 
     for inicio in stride(from: 0, to: datos.count, by: tamanoLote) {
         let lote = datos[inicio..<min(inicio + tamanoLote, datos.count)]
-        try await contextoFondo.perform {
-            let conversacionFondo = contextoFondo.object(with: idConversacion) as! Conversacion
+        try await contextoBg.perform {
+            let grupoBg = contextoBg.object(with: idGrupo) as! Grupo
             for dato in lote {
-                let mensaje = Mensaje(context: contextoFondo)
+                let mensaje = Mensaje(context: contextoBg)
                 mensaje.texto = dato.texto
                 mensaje.fecha = dato.fecha
-                mensaje.conversacion = conversacionFondo
+                mensaje.grupo = grupoBg
             }
-            try contextoFondo.save()
+            try contextoBg.save()
             //liberamos la memoria de los objetos ya guardados
-            contextoFondo.reset()
+            contextoBg.reset()
         }
         //aquí, entre lote y lote, estamos de nuevo en el hilo principal:
         //podríamos actualizar la interfaz o comprobar si nos han cancelado
@@ -99,13 +99,13 @@ func importar(_ datos: [MensajeJSON], en conversacion: Conversacion) async throw
 }
 ```
 
-> El método `reset()` hace que el contexto "olvide" todos sus objetos, liberando la memoria. Después de llamarlo, los objetos que tuviéramos de ese contexto dejan de ser válidos. Por eso obtenemos `conversacionFondo` de nuevo en cada lote.
+> El método `reset()` hace que el contexto "olvide" todos sus objetos, liberando la memoria. Después de llamarlo, los objetos que tuviéramos de ese contexto dejan de ser válidos. Por eso obtenemos `grupoBg` de nuevo en cada lote.
 
 ## Cómo llegan los cambios a la interfaz
 
 Cuando guardamos el contexto en segundo plano, los cambios se escriben en la base de datos. Pero el `viewContext` es otro contexto, con sus propios objetos en memoria: ¿cómo se entera de los cambios?
 
-Aquí entra la línea del `PersistenceController` que dejamos pendiente en la primera sesión de Core Data:
+Para ello hay que añadir esta línea al `PersistenceController`, justo después de cargar el almacén con `loadPersistentStores` (la plantilla de Core Data de Xcode ya la incluye, pero el `PersistenceController` que escribimos a mano no):
 
 ```swift
 container.viewContext.automaticallyMergesChangesFromParent = true
@@ -120,8 +120,18 @@ Con esta opción activada, cada vez que otro contexto del mismo contenedor guard
 Si el mismo objeto se modifica a la vez en dos contextos distintos y ambos lo guardan, el segundo `save` encontrará que el objeto ha cambiado desde que lo leyó. Qué ocurre entonces lo decide la *merge policy* del contexto, que vimos con las restricciones de valores únicos: por defecto, el `save` dará un error. Si preferimos que prevalezcan los cambios del contexto que guarda, podemos cambiar la política del contexto en segundo plano:
 
 ```swift
-contextoFondo.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+contextoBg.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
 ```
+
+Lo mismo puede ocurrir al guardar el `viewContext`: si un objeto que tenemos en él ha cambiado en la base de datos desde que lo leímos, el `save` dará el error *Could not merge changes*. Por eso conviene poner también esta política en el `viewContext`, en el `PersistenceController`, junto a la línea que hemos añadido antes:
+
+```swift
+container.viewContext.automaticallyMergesChangesFromParent = true
+//si un objeto ha cambiado en la BD desde que lo leímos, ganan los valores en memoria
+container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+```
+
+Veremos un caso en el que es imprescindible al hablar del borrado masivo.
 
 ## Detectar errores de concurrencia
 
@@ -146,21 +156,21 @@ Se ejecutan con el método `execute` de un contexto, normalmente uno en segundo 
 
 ### Borrado masivo
 
-`NSBatchDeleteRequest` borra todos los objetos que devuelva una *fetch request*. Por ejemplo, para borrar todos los mensajes de una conversación:
+`NSBatchDeleteRequest` borra todos los objetos que devuelva una *fetch request*. Por ejemplo, para borrar todos los mensajes de un grupo:
 
 ```swift
-let idConversacion = conversacion.objectID
-let contextoFondo = PersistenceController.shared.container.newBackgroundContext()
+let idGrupo = grupo.objectID
+let contextoBg = PersistenceController.shared.container.newBackgroundContext()
 
-try await contextoFondo.perform {
+try await contextoBg.perform {
     //qué objetos queremos borrar. En el predicado podemos usar el objectID
     let request = NSFetchRequest<NSFetchRequestResult>(entityName: "Mensaje")
-    request.predicate = NSPredicate(format: "conversacion == %@", argumentArray: [idConversacion])
+    request.predicate = NSPredicate(format: "grupo == %@", argumentArray: [idGrupo])
 
     let borrado = NSBatchDeleteRequest(fetchRequest: request)
     //queremos que nos devuelva los IDs de los objetos borrados
     borrado.resultType = .resultTypeObjectIDs
-    let resultado = try contextoFondo.execute(borrado) as? NSBatchDeleteResult
+    let resultado = try contextoBg.execute(borrado) as? NSBatchDeleteResult
 
     //avisamos al viewContext de los objetos que se han borrado
     if let ids = resultado?.result as? [NSManagedObjectID] {
@@ -172,16 +182,21 @@ try await contextoFondo.perform {
 
 > Fíjate en que la *fetch request* es de tipo `NSFetchRequest<NSFetchRequestResult>` y no `NSFetchRequest<Mensaje>`: es el tipo que pide `NSBatchDeleteRequest`.
 
+!!! warning "Después de un borrado masivo: *Could not merge changes*"
+    El borrado masivo no solo borra los mensajes: para mantener la relación, también actualiza en la base de datos el grupo al que pertenecían (Core Data cambia su número de versión). Pero el aviso al `viewContext` solo incluye los mensajes borrados, así que el grupo que tenemos en el `viewContext` se queda con la versión antigua.
+
+    Si después modificamos ese grupo en el `viewContext` (por ejemplo, añadiéndole mensajes nuevos) y lo guardamos, Core Data detecta que ha cambiado en la base de datos desde que lo leyó y, con la política por defecto, el `save` falla con el error *Could not merge changes*, aunque los datos sean exactamente los mismos. Por eso es importante poner en el `viewContext` la política `mergeByPropertyObjectTrump`, como hemos visto en el apartado de conflictos.
+
 ### Inserción masiva
 
-`NSBatchInsertRequest` inserta los datos que le pasamos como un array de diccionarios, uno por objeto, con los nombres de los atributos como claves. Además de las limitaciones generales, **no permite establecer relaciones**: no podríamos indicar a qué conversación pertenece cada mensaje.
+`NSBatchInsertRequest` inserta los datos que le pasamos como un array de diccionarios, uno por objeto, con los nombres de los atributos como claves. Además de las limitaciones generales, **no permite establecer relaciones**: no podríamos indicar a qué grupo pertenece cada mensaje.
 
 ```swift
-try await contextoFondo.perform {
+try await contextoBg.perform {
     let filas = datos.map { ["texto": $0.texto, "fecha": $0.fecha] as [String: Any] }
     let insercion = NSBatchInsertRequest(entity: Mensaje.entity(), objects: filas)
     insercion.resultType = .objectIDs
-    let resultado = try contextoFondo.execute(insercion) as? NSBatchInsertResult
+    let resultado = try contextoBg.execute(insercion) as? NSBatchInsertResult
 
     //avisamos al viewContext de los objetos insertados
     if let ids = resultado?.result as? [NSManagedObjectID] {
@@ -192,3 +207,82 @@ try await contextoFondo.perform {
 ```
 
 En resumen: las operaciones masivas son la herramienta adecuada para borrar o importar grandes cantidades de datos sencillos, pero para todo lo demás (relaciones, validaciones, lógica propia), lo normal es trabajar con objetos en un contexto en segundo plano, como hemos visto en el resto de la sección.
+
+## Contextos anidados como borrador (material de ampliación)
+
+Hasta ahora todos los contextos que hemos usado guardan directamente en el almacenamiento persistente. Pero un contexto también puede tener como "padre" otro contexto. En ese caso, cuando hacemos `save()` en el contexto hijo, los cambios **no se guardan en disco**: solo pasan al contexto padre, en memoria. Y si descartamos el hijo sin guardar, sus cambios desaparecen sin dejar rastro.
+
+Esto lo convierte en un **borrador**: podemos hacer cambios en él y decidir al final si los queremos o no. El caso típico es un formulario de edición con botones de "Guardar" y "Cancelar".
+
+¿Por qué no editar directamente el objeto en el `viewContext`? Porque si el usuario cancela tendríamos que deshacer los cambios. Podríamos llamar a `viewContext.rollback()`, pero eso descarta **todos** los cambios no guardados del contexto, no solo los del formulario. Si la app guarda siempre en cuanto termina cada operación no habrá problema, pero si no es así podemos perder cambios que no tienen nada que ver con el formulario.
+
+Para crear el borrador, creamos un contexto nuevo y le asignamos el `viewContext` como padre. Como lo vamos a usar desde la interfaz, el contexto tiene que trabajar en el hilo principal (`.mainQueueConcurrencyType`). Fíjate en que el objeto que editamos no es el original, sino su "copia" en el borrador, que obtenemos con su `objectID`, igual que hacíamos al pasar objetos a un contexto en segundo plano.
+
+```swift
+struct GrupoView: View {
+    @Environment(\.managedObjectContext) private var contexto
+    @ObservedObject var grupo: Grupo
+    @State private var borrador: NSManagedObjectContext?
+    @State private var editando = false
+
+    var body: some View {
+        Text(grupo.nombre ?? "")
+            .toolbar {
+                Button("Editar") {
+                    let hijo = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+                    hijo.parent = contexto
+                    borrador = hijo
+                    editando = true
+                }
+            }
+            .sheet(isPresented: $editando) {
+                if let borrador {
+                    //el formulario edita la copia del grupo que hay en el borrador
+                    EditarGrupoView(grupo: borrador.object(with: grupo.objectID) as! Grupo)
+                        .environment(\.managedObjectContext, borrador)
+                }
+            }
+    }
+}
+```
+
+En el formulario, "Cancelar" simplemente cierra la hoja: los cambios se quedan en el borrador, que nadie va a guardar. "Guardar" tiene que hacer **dos** `save()`: el del borrador pasa los cambios al `viewContext`, y el del `viewContext` los guarda en disco.
+
+```swift
+struct EditarGrupoView: View {
+    @Environment(\.managedObjectContext) private var borrador
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var grupo: Grupo
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("Nombre", text: Binding(get: { grupo.nombre ?? "" },
+                                                  set: { grupo.nombre = $0 }))
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancelar") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Guardar") {
+                        do {
+                            try borrador.save()           //los cambios pasan al viewContext
+                            try borrador.parent?.save()   //y ahora sí, se guardan en disco
+                        } catch {
+                            print("Error al guardar: \(error)")
+                        }
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+> El error más habitual con los contextos anidados es pensar que con `save()` en el hijo los datos ya están guardados. Si olvidamos el `save()` del padre, los cambios se verán en la app, pero se perderán al cerrarla.
+
+En el borrador podemos hacer cualquier cambio: modificar atributos, cambiar relaciones o crear objetos nuevos. Al guardar el borrador, todo pasa al `viewContext` y la interfaz se actualiza igual que si lo hubiéramos hecho directamente en él.
+
+> En versiones antiguas de iOS los contextos anidados también se usaban para guardar en segundo plano, poniendo un contexto privado como padre del principal. Con `NSPersistentContainer` ya no es necesario: el trabajo pesado se hace en contextos en segundo plano, como hemos visto en esta sección.
