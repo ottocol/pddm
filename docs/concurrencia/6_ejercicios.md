@@ -8,7 +8,7 @@ El ejercicio tiene dos partes:
 
 > Antes de empezar, haz un `commit` con el mensaje `terminada no presencial 2`.
 
-Además del código, en la entrega tendrás que responder a algunas preguntas, que se indican en cada apartado.
+Además del código, en la entrega tendrás que responder a algunas preguntas, que se indican en cada apartado. Incluye todas las respuestas en un archivo llamado `respuestas_concurrencia.txt` o `respuestas_concurrencia.md` (si lo quieres hacer en *markdown*) incluido en el proyecto.
 
 ## Preparación
 
@@ -87,9 +87,9 @@ struct ImportarView: View {
 }
 ```
 
-## Primera parte: descargar las notas
+## Primera parte: descargar las notas (0.3 puntos)
 
-### Descargar las notas (0.15 puntos)
+### Descargar las notas 
 
 Escribe en `ImportarView` una función que descargue el JSON de una URL y lo decodifique a un array de `NotaJSON`:
 
@@ -103,11 +103,11 @@ nonisolated func descargarNotas(de url: URL) async throws -> [NotaJSON] {
 - Comprueba el código de estado HTTP de la respuesta antes de decodificar, como en el ejemplo de la sección de `async`/`await`.
 - Fíjate en que la función es `nonisolated`. Decodificar 10.000 notas lleva su tiempo, y así no se hace en el hilo principal.
 
-En la acción del botón "Descargar", llama a la función con la URL `urlNotas` dentro de una tarea, y muestra en `mensaje` cuántas notas se han descargado o, si se produce un error, un mensaje que lo indique. Pon `importando` a `true` antes de descargar y a `false` al terminar.
+En la acción del botón "Descargar", llama a la función con la URL `urlNotas` dentro de una tarea, y muestra en `mensaje` cuántas notas se han descargado o, si se produce un error, un mensaje que lo indique. Pon `importando` a `true` antes de descargar y a `false` al terminar para que aparezca el *spinner*.
 
-Comprueba que se descargan 30.000 notas. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.
+Comprueba que se descargan 30.000 notas. De momento no es necesario hacer nada con ellas, luego las añadiremos a Core Data. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.
 
-### Descargar en paralelo (0.15 puntos)
+### Descargar en paralelo 
 
 Las mismas notas están también repartidas en 5 archivos (`urlsPartes`). Vamos a descargarlos todos a la vez.
 
@@ -115,9 +115,11 @@ Escribe una función `descargarEnParalelo() async throws -> [NotaJSON]` que desc
 
 En la acción del botón "Descargar en paralelo", llama a esta función dentro de una tarea y, al terminar, muestra en `mensaje` cuántas notas se han descargado, igual que en el apartado anterior.
 
-Comprueba que se descargan igualmente 10.000 notas y que el progreso se ve en pantalla.
+Comprueba que se descargan igualmente todas las notas y que el progreso se ve en pantalla.
 
-**Para la entrega:** mide el tiempo de descarga con un único archivo (botón "Descargar") y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender. Para medir el tiempo:
+### Preguntas sobre rendimiento 
+
+**Mide el tiempo de descarga** con un único archivo (botón "Descargar") y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender. Para medir el tiempo:
 
 ```swift
 let inicio = Date()
@@ -125,6 +127,17 @@ let inicio = Date()
 let segundos = Date().timeIntervalSince(inicio)
 mensaje = "Descargadas en \(segundos.formatted(.number.precision(.fractionLength(1)))) segundos"
 ```
+
+**Quita provisionalmente el `nonisolated`** de `descargarNotas(de:)`. Ahora la función pertenece al `MainActor`, como el resto de la vista. Antes de probarlo, piensa: ¿se bloqueará la interfaz durante la descarga? Después pruébalo con los dos botones de descarga mientras observas el reloj, y mide cuánto tarda la decodificación. Como es poco tiempo, mídelo en milisegundos y muéstralo en la consola:
+
+```swift
+let inicio = Date()
+let notas = try decoder.decode([NotaJSON].self, from: datos)
+print("Decodificación: \(Int(Date().timeIntervalSince(inicio) * 1000)) ms")
+```
+
+Explica lo que has observado: ¿qué parte de la función se ejecuta en el hilo principal y cuál no? ¿Por qué, entonces, conviene que sea nonisolated? Al terminar, vuelve a poner el nonisolated.
+
 
 ## Segunda parte: importar las notas en Core Data
 
