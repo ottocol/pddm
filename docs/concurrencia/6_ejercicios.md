@@ -34,9 +34,9 @@ struct ImportarView: View {
     @State private var importando = false
     @State private var mensaje = ""
 
-    //las 10.000 notas en un solo archivo
+    //Todas las notas en un solo archivo
     let urlNotas = URL(string: "https://ottocol.github.io/pddm/concurrencia/datos/notas.json")!
-    //las mismas notas, repartidas en 5 archivos de 2.000
+    //las mismas notas, repartidas en 5 archivos 
     let urlsPartes = (1...5).map { URL(string: "https://ottocol.github.io/pddm/concurrencia/datos/notas_\($0).json")! }
 
     var body: some View {
@@ -105,11 +105,11 @@ nonisolated func descargarNotas(de url: URL) async throws -> [NotaJSON] {
 
 En la acción del botón "Descargar", llama a la función con la URL `urlNotas` dentro de una tarea, y muestra en `mensaje` cuántas notas se han descargado o, si se produce un error, un mensaje que lo indique. Pon `importando` a `true` antes de descargar y a `false` al terminar.
 
-Comprueba que se descargan 10.000 notas. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.
+Comprueba que se descargan 30.000 notas. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.
 
 ### Descargar en paralelo (0.15 puntos)
 
-Las mismas 10.000 notas están también repartidas en 5 archivos de 2.000 notas cada uno (`urlsPartes`). Vamos a descargarlos todos a la vez.
+Las mismas notas están también repartidas en 5 archivos (`urlsPartes`). Vamos a descargarlos todos a la vez.
 
 Escribe una función `descargarEnParalelo() async throws -> [NotaJSON]` que descargue los 5 archivos a la vez con un **grupo de tareas**, reutilizando `descargarNotas(de:)`, y que devuelva todas las notas juntas. Mientras se descargan, `mensaje` debe mostrar el progreso: "Descargados 3 de 5 archivos", por ejemplo.
 
