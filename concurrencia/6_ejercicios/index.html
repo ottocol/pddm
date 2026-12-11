@@ -1232,22 +1232,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#primera-parte-descargar-las-notas" class="md-nav__link">
+  <a href="#primera-parte-descargar-las-notas-03-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Primera parte: descargar las notas
+        Primera parte: descargar las notas (0.3 puntos)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Primera parte: descargar las notas">
+    <nav class="md-nav" aria-label="Primera parte: descargar las notas (0.3 puntos)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#descargar-las-notas-015-puntos" class="md-nav__link">
+  <a href="#descargar-las-notas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descargar las notas (0.15 puntos)
+        Descargar las notas
       
     </span>
   </a>
@@ -1255,10 +1255,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#descargar-en-paralelo-015-puntos" class="md-nav__link">
+  <a href="#descargar-en-paralelo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descargar en paralelo (0.15 puntos)
+        Descargar en paralelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preguntas-sobre-rendimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preguntas sobre rendimiento
       
     </span>
   </a>
@@ -1416,22 +1427,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#primera-parte-descargar-las-notas" class="md-nav__link">
+  <a href="#primera-parte-descargar-las-notas-03-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Primera parte: descargar las notas
+        Primera parte: descargar las notas (0.3 puntos)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Primera parte: descargar las notas">
+    <nav class="md-nav" aria-label="Primera parte: descargar las notas (0.3 puntos)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#descargar-las-notas-015-puntos" class="md-nav__link">
+  <a href="#descargar-las-notas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descargar las notas (0.15 puntos)
+        Descargar las notas
       
     </span>
   </a>
@@ -1439,10 +1450,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#descargar-en-paralelo-015-puntos" class="md-nav__link">
+  <a href="#descargar-en-paralelo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descargar en paralelo (0.15 puntos)
+        Descargar en paralelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preguntas-sobre-rendimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preguntas sobre rendimiento
       
     </span>
   </a>
@@ -1576,7 +1598,7 @@
 <blockquote>
 <p>Antes de empezar, haz un <code>commit</code> con el mensaje <code>terminada no presencial 2</code>.</p>
 </blockquote>
-<p>Además del código, en la entrega tendrás que responder a algunas preguntas, que se indican en cada apartado.</p>
+<p>Además del código, en la entrega tendrás que responder a algunas preguntas, que se indican en cada apartado. Incluye todas las respuestas en un archivo llamado <code>respuestas_concurrencia.txt</code> o <code>respuestas_concurrencia.md</code> (si lo quieres hacer en <em>markdown</em>) incluido en el proyecto.</p>
 <h2 id="preparacion">Preparación<a class="headerlink" href="#preparacion" title="Permanent link">&para;</a></h2>
 <p><strong>Crea una vista <code>ImportarView</code></strong> con el siguiente esqueleto, y añádela como tercera pestaña del <code>TabView</code> de <code>ContentView</code>, con el título "Importar" y el icono <code>square.and.arrow.down</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">import</span><span class="w"> </span><span class="nc">SwiftUI</span>
@@ -1650,8 +1672,8 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="primera-parte-descargar-las-notas">Primera parte: descargar las notas<a class="headerlink" href="#primera-parte-descargar-las-notas" title="Permanent link">&para;</a></h2>
-<h3 id="descargar-las-notas-015-puntos">Descargar las notas (0.15 puntos)<a class="headerlink" href="#descargar-las-notas-015-puntos" title="Permanent link">&para;</a></h3>
+<h2 id="primera-parte-descargar-las-notas-03-puntos">Primera parte: descargar las notas (0.3 puntos)<a class="headerlink" href="#primera-parte-descargar-las-notas-03-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="descargar-las-notas">Descargar las notas<a class="headerlink" href="#descargar-las-notas" title="Permanent link">&para;</a></h3>
 <p>Escribe en <code>ImportarView</code> una función que descargue el JSON de una URL y lo decodifique a un array de <code>NotaJSON</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">nonisolated</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">descargarNotas</span><span class="p">(</span><span class="n">de</span><span class="w"> </span><span class="n">url</span><span class="p">:</span><span class="w"> </span><span class="n">URL</span><span class="p">)</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">NotaJSON</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">//FALTA el código</span>
@@ -1664,17 +1686,24 @@
 </ul>
 <p>En la acción del botón "Descargar", llama a la función con la URL <code>urlNotas</code> dentro de una tarea, y muestra en <code>mensaje</code> cuántas notas se han descargado o, si se produce un error, un mensaje que lo indique. Pon <code>importando</code> a <code>true</code> antes de descargar y a <code>false</code> al terminar para que aparezca el <em>spinner</em>.</p>
 <p>Comprueba que se descargan 30.000 notas. De momento no es necesario hacer nada con ellas, luego las añadiremos a Core Data. Después cambia provisionalmente la URL por una incorrecta y comprueba que se muestra el error y la app no se cierra.</p>
-<h3 id="descargar-en-paralelo-015-puntos">Descargar en paralelo (0.15 puntos)<a class="headerlink" href="#descargar-en-paralelo-015-puntos" title="Permanent link">&para;</a></h3>
+<h3 id="descargar-en-paralelo">Descargar en paralelo<a class="headerlink" href="#descargar-en-paralelo" title="Permanent link">&para;</a></h3>
 <p>Las mismas notas están también repartidas en 5 archivos (<code>urlsPartes</code>). Vamos a descargarlos todos a la vez.</p>
 <p>Escribe una función <code>descargarEnParalelo() async throws -&gt; [NotaJSON]</code> que descargue los 5 archivos a la vez con un <strong>grupo de tareas</strong>, reutilizando <code>descargarNotas(de:)</code>, y que devuelva todas las notas juntas. Mientras se descargan, <code>mensaje</code> debe mostrar el progreso: "Descargados 3 de 5 archivos", por ejemplo.</p>
 <p>En la acción del botón "Descargar en paralelo", llama a esta función dentro de una tarea y, al terminar, muestra en <code>mensaje</code> cuántas notas se han descargado, igual que en el apartado anterior.</p>
-<p>Comprueba que se descargan igualmente 10.000 notas y que el progreso se ve en pantalla.</p>
-<p><strong>Para la entrega:</strong> mide el tiempo de descarga con un único archivo (botón "Descargar") y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender. Para medir el tiempo:</p>
+<p>Comprueba que se descargan igualmente todas las notas y que el progreso se ve en pantalla.</p>
+<h3 id="preguntas-sobre-rendimiento">Preguntas sobre rendimiento<a class="headerlink" href="#preguntas-sobre-rendimiento" title="Permanent link">&para;</a></h3>
+<p><strong>Mide el tiempo de descarga</strong> con un único archivo (botón "Descargar") y con los 5 en paralelo, y comenta el resultado. No esperes necesariamente una gran diferencia: piensa de qué puede depender. Para medir el tiempo:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">inicio</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
 <span class="c1">//...lo que queremos medir</span>
 <span class="kd">let</span><span class="w"> </span><span class="nv">segundos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">().</span><span class="n">timeIntervalSince</span><span class="p">(</span><span class="n">inicio</span><span class="p">)</span>
 <span class="n">mensaje</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Descargadas en </span><span class="si">\(</span><span class="n">segundos</span><span class="p">.</span><span class="n">formatted</span><span class="si">(</span><span class="p">.</span><span class="n">number</span><span class="p">.</span><span class="n">precision</span><span class="si">(</span><span class="p">.</span><span class="n">fractionLength</span><span class="si">(</span><span class="mi">1</span><span class="si">))))</span><span class="s"> segundos&quot;</span>
 </code></pre></div>
+<p><strong>Quita provisionalmente el <code>nonisolated</code></strong> de <code>descargarNotas(de:)</code>. Ahora la función pertenece al <code>MainActor</code>, como el resto de la vista. Antes de probarlo, piensa: ¿se bloqueará la interfaz durante la descarga? Después pruébalo con los dos botones de descarga mientras observas el reloj, y mide cuánto tarda la decodificación. Como es poco tiempo, mídelo en milisegundos y muéstralo en la consola:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">inicio</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Date</span><span class="p">()</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">notas</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">decoder</span><span class="p">.</span><span class="n">decode</span><span class="p">([</span><span class="n">NotaJSON</span><span class="p">].</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="n">datos</span><span class="p">)</span>
+<span class="bp">print</span><span class="p">(</span><span class="s">&quot;Decodificación: </span><span class="si">\(</span><span class="nb">Int</span><span class="si">(</span><span class="n">Date</span><span class="si">()</span><span class="p">.</span><span class="n">timeIntervalSince</span><span class="si">(</span><span class="n">inicio</span><span class="si">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">))</span><span class="s"> ms&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Explica lo que has observado: ¿qué parte de la función se ejecuta en el hilo principal y cuál no? ¿Por qué, entonces, conviene que sea nonisolated? Al terminar, vuelve a poner el nonisolated.</p>
 <h2 id="segunda-parte-importar-las-notas-en-core-data">Segunda parte: importar las notas en Core Data<a class="headerlink" href="#segunda-parte-importar-las-notas-en-core-data" title="Permanent link">&para;</a></h2>
 <h3 id="preparacion_1">Preparación<a class="headerlink" href="#preparacion_1" title="Permanent link">&para;</a></h3>
 <p><strong>Activa la depuración de concurrencia de Core Data</strong>: añade el argumento de lanzamiento <code>-com.apple.CoreData.ConcurrencyDebug 1</code>, como se explica en la sección de Core Data, y déjalo activado durante todo el ejercicio. Comprueba que al arrancar la app aparece en la consola el mensaje <code>Core Data multi-threading assertions enabled</code>.</p>
