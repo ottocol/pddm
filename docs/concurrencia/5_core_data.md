@@ -3,7 +3,7 @@ Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos 
 
 ## La regla de oro
 
-Cada contexto de Core Data tiene asociada una **cola**: un hilo (o una secuencia de hilos) en el que debe ejecutarse todo el código que lo usa. La regla de oro de la concurrencia en Core Data es:
+Cada contexto de Core Data tiene asociada una **cola**: una lista de trabajos que se ejecutan de uno en uno, por orden. Todo el código que usa el contexto debe ejecutarse en su cola. No es un hilo fijo: cada trabajo se ejecuta en el hilo que le asigne el sistema, pero nunca dos a la vez. Es la misma idea que un actor, que vimos en la sección anterior. La regla de oro de la concurrencia en Core Data es:
 
 > **Un contexto, y los objetos que pertenecen a él, solo se pueden usar desde la cola de ese contexto.**
 
