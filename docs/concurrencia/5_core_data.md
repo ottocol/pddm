@@ -19,19 +19,58 @@ Para hacer trabajo pesado con Core Data sin bloquear la interfaz, usaremos un **
 let contextoBg = PersistenceController.shared.container.newBackgroundContext()
 ```
 
-Y todo el código que use este contexto o sus objetos debe ir dentro de una llamada a su método `perform`, que se encarga de ejecutarlo en la cola del contexto. Desde código asíncrono, `perform` se puede esperar con `await`:
+Y todo el código que use este contexto o sus objetos debe ir dentro de una llamada a su método `perform`, que se encarga de ejecutarlo en la cola del contexto. Desde código asíncrono, `perform` se puede esperar con `await`.
+
+Por ejemplo, supongamos que queremos **exportar** todos los mensajes a un archivo JSON. Con unos pocos mensajes daría igual dónde hacerlo, pero si hay miles, leerlos, convertirlos a JSON y escribir el archivo lleva su tiempo, y si lo hiciéramos con el `viewContext` la interfaz se quedaría congelada mientras tanto. Con un contexto en segundo plano, todo ese trabajo se hace en su cola:
 
 ```swift
-try await contextoBg.perform {
-    //aquí podemos usar contextoBg y sus objetos
-    let mensaje = Mensaje(context: contextoBg)
-    mensaje.texto = "Hola"
-    mensaje.fecha = Date()
-    try contextoBg.save()
+//cómo se guarda cada mensaje en el archivo
+struct MensajeExportado: Codable {
+    let texto: String
+    let fecha: Date
+}
+
+//devuelve el número de mensajes exportados
+func exportarMensajes(a url: URL) async throws -> Int {
+    let contextoBg = PersistenceController.shared.container.newBackgroundContext()
+    return try await contextoBg.perform {
+        //aquí podemos usar contextoBg y sus objetos
+        let request = NSFetchRequest<Mensaje>(entityName: "Mensaje")
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \Mensaje.fecha, ascending: true)]
+        let mensajes = try contextoBg.fetch(request)
+        //convertimos los objetos de Core Data en structs normales para codificarlos
+        let exportados = mensajes.map {
+            MensajeExportado(texto: $0.texto ?? "", fecha: $0.fecha ?? Date())
+        }
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        try encoder.encode(exportados).write(to: url)
+        return exportados.count
+    }
 }
 ```
 
-> El código dentro de `perform` no es asíncrono: no podemos usar `await` dentro. Es un bloque de código normal que Core Data ejecuta en la cola del contexto, y que puede lanzar errores (de ahí el `try` delante de `await`). Si el bloque devuelve un valor, `perform` lo devuelve también.
+Desde la interfaz la llamamos dentro de una tarea, como cualquier función asíncrona:
+
+```swift
+Button("Exportar") {
+    Task {
+        do {
+            let url = URL.documentsDirectory.appending(path: "mensajes.json")
+            let cuantos = try await exportarMensajes(a: url)
+            estado = "Exportados \(cuantos) mensajes"
+        } catch {
+            estado = "Error al exportar: \(error.localizedDescription)"
+        }
+    }
+}
+```
+
+Mientras se exporta, el hilo principal queda libre y la app sigue respondiendo. Cuando termina, la tarea continúa en el hilo principal y muestra el resultado.
+
+> El código dentro de `perform` no es asíncrono: no podemos usar `await` dentro. Es un bloque de código normal que Core Data ejecuta en la cola del contexto, y que puede lanzar errores (de ahí el `try` delante de `await`). Si el bloque devuelve un valor, `perform` lo devuelve también: aquí, el número de mensajes exportados.
+
+> Fíjate en que todo lo que hacemos con los mensajes ocurre **dentro** del `perform`, y que lo único que sale de él es un número. No devolvemos los objetos `Mensaje`, porque fuera del `perform` no se podrían usar: lo veremos en el siguiente apartado.
 
 > Fíjate en el papel de cada cosa en el ejemplo de lotes de más abajo: el bucle se ejecuta en el `MainActor`, pero cada `await contextoBg.perform` envía el trabajo pesado a la cola del contexto en segundo plano y deja libre el hilo principal mientras tanto.
 
