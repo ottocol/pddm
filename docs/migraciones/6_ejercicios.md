@@ -1,5 +1,5 @@
 
-# Ejercicio de migraciones de datos (0.5 puntos)
+# 6.6 Ejercicio de migraciones de datos (0.5 puntos)
 
 Vamos a hacer dos migraciones sobre el modelo de datos de (¡cómo no!) la aplicación de notas: primero una ligera y después una manual.
 

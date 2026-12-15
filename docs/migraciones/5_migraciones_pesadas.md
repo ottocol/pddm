@@ -1,16 +1,17 @@
+# 6.5 Migraciones pesadas
 
 Hay muchos cambios que Core Data no puede deducir automáticamente. Por ejemplo, si queremos dividir un atributo en dos, calcular el valor de un atributo nuevo a partir de otros, o convertir un atributo en una entidad. En estos casos tenemos que especificar nosotros cómo transformar los datos del modelo antiguo al nuevo.
 
 ## El ejemplo
 
-Supongamos que en nuestra app de mensajería cada `Usuario` tenía un atributo `departamento` de tipo `String`, con el nombre del departamento de la empresa al que pertenece. Nos hemos dado cuenta de que no es buena idea: el nombre de cada departamento se repite en todos sus usuarios, si alguien lo escribe de forma ligeramente distinta tendremos dos departamentos diferentes, y no podemos guardar más información sobre los departamentos. Sería mejor tener una entidad `Departamento` aparte, con un atributo `nombre`, y una relación "uno a muchos" entre `Departamento` y `Usuario`.
+Supongamos que en una versión de nuestra app de mensajería quisimos que los usuarios pudieran clasificar sus grupos por categorías ("Familia", "Trabajo", "Amigos"...), como las listas de chats de WhatsApp, y lo resolvimos de la forma más rápida: añadiendo a `Grupo` un atributo `categoria` de tipo `String` (una migración ligera, ya que es un atributo nuevo). Con el tiempo nos hemos dado cuenta de que no es buena idea: el nombre de cada categoría se repite en todos sus grupos, si alguien lo escribe de forma ligeramente distinta ("Trabajo" y "trabajo") tendremos dos categorías diferentes, y no podemos guardar más información sobre las categorías, por ejemplo un color o un icono para mostrarlas en la lista. Sería mejor tener una entidad `Categoria` aparte, con un atributo `nombre`, y una relación "uno a muchos" entre `Categoria` y `Grupo`.
 
 Así, en la nueva versión del modelo:
 
-- Creamos la entidad `Departamento`, con un atributo `nombre` de tipo `String`.
-- Eliminamos el atributo `departamento` de `Usuario`, y en su lugar creamos una relación `departamento` "a uno" de `Usuario` a `Departamento`, con su inversa `usuarios` "a muchos".
+- Creamos la entidad `Categoria`, con un atributo `nombre` de tipo `String`.
+- Eliminamos el atributo `categoria` de `Grupo`, y en su lugar creamos una relación `categoria` "a uno" de `Grupo` a `Categoria`, con su inversa `grupos` "a muchos".
 
-Core Data no tiene forma de saber que hay que crear un `Departamento` por cada nombre distinto que aparezca en los usuarios, y asociarle los usuarios correspondientes. Esto lo tendremos que hacer nosotros.
+Core Data no tiene forma de saber que hay que crear una `Categoria` por cada nombre distinto que aparezca en los grupos, y asociarle los grupos correspondientes. Esto lo tendremos que hacer nosotros.
 
 ## Cómo funciona una migración manual
 
@@ -30,9 +31,9 @@ Si abrimos el archivo creado, veremos que Xcode ha intentado deducir la correspo
 
 ![](img/mapping_model.png)
 
-A la izquierda están los ***entity mappings***, que indican cómo crear los objetos de cada entidad nueva a partir de los de la antigua. Normalmente se llaman con el nombre de la entidad antigua y la nueva, por ejemplo `UsuarioToUsuario`. Para cada uno, a la derecha vemos los ***attribute mappings*** y los ***relationship mappings***, con una expresión que indica de dónde sacar el valor de cada atributo o relación. Por ejemplo, `$source.login` indica que el valor del atributo `login` del nuevo usuario se copiará del atributo `login` del usuario origen (`$source`).
+A la izquierda están los ***entity mappings***, que indican cómo crear los objetos de cada entidad nueva a partir de los de la antigua. Normalmente se llaman con el nombre de la entidad antigua y la nueva, por ejemplo `GrupoToGrupo`. Para cada uno, a la derecha vemos los ***attribute mappings*** y los ***relationship mappings***, con una expresión que indica de dónde sacar el valor de cada atributo o relación. Por ejemplo, `$source.nombre` indica que el valor del atributo `nombre` del nuevo grupo se copiará del atributo `nombre` del grupo origen (`$source`).
 
-Normalmente Xcode deduce bien la mayoría de correspondencias, pero **hay que revisarlas**. En nuestro ejemplo, en el *entity mapping* `UsuarioToUsuario`, la relación `departamento` debe quedar **sin expresión** (*Value Expression* vacía), ya que la estableceremos por código.
+Normalmente Xcode deduce bien la mayoría de correspondencias, pero **hay que revisarlas**. En nuestro ejemplo, en el *entity mapping* `GrupoToGrupo`, la relación `categoria` debe quedar **sin expresión** (*Value Expression* vacía), ya que la estableceremos por código.
 
 > El *mapping model* está ligado a las dos versiones concretas del modelo que elegimos al crearlo. **Si después modificamos la versión de destino, el *mapping model* deja de ser válido** y Core Data no lo encontrará al migrar. En ese caso hay que volver a seleccionar la versión de destino en el inspector del *mapping model*, o crearlo de nuevo.
 
@@ -45,47 +46,47 @@ La forma más sencilla de hacerlo es llamar primero a la implementación de `sup
 ```swift
 import CoreData
 
-class DepartamentosMigrationPolicy: NSEntityMigrationPolicy {
-    //Departamentos ya creados, por nombre, para no crear dos con el mismo nombre
-    private var departamentos: [String: NSManagedObject] = [:]
+class CategoriasMigrationPolicy: NSEntityMigrationPolicy {
+    //Categorías ya creadas, por nombre, para no crear dos con el mismo nombre
+    private var categorias: [String: NSManagedObject] = [:]
 
     override func createDestinationInstances(forSource sInstance: NSManagedObject,
                                              in mapping: NSEntityMapping,
                                              manager: NSMigrationManager) throws {
-        //1. Core Data crea el usuario nuevo y copia los atributos según el mapping model
+        //1. Core Data crea el grupo nuevo y copia los atributos según el mapping model
         try super.createDestinationInstances(forSource: sInstance, in: mapping, manager: manager)
 
-        //2. Obtenemos el usuario nuevo que se acaba de crear
-        guard let usuarioDestino = manager.destinationInstances(forEntityMappingName: mapping.name,
-                                                                sourceInstances: [sInstance]).first
+        //2. Obtenemos el grupo nuevo que se acaba de crear
+        guard let grupoDestino = manager.destinationInstances(forEntityMappingName: mapping.name,
+                                                              sourceInstances: [sInstance]).first
         else { return }
 
-        //3. Leemos el antiguo atributo "departamento" del usuario origen
-        guard let nombreDpto = sInstance.value(forKey: "departamento") as? String,
-              !nombreDpto.isEmpty
+        //3. Leemos el antiguo atributo "categoria" del grupo origen
+        guard let nombreCategoria = sInstance.value(forKey: "categoria") as? String,
+              !nombreCategoria.isEmpty
         else { return }
 
-        //4. Buscamos el departamento entre los ya creados, o lo creamos si es el primero
-        let departamento: NSManagedObject
-        if let existente = departamentos[nombreDpto] {
-            departamento = existente
+        //4. Buscamos la categoría entre las ya creadas, o la creamos si es la primera
+        let categoria: NSManagedObject
+        if let existente = categorias[nombreCategoria] {
+            categoria = existente
         } else {
-            departamento = NSEntityDescription.insertNewObject(forEntityName: "Departamento",
-                                                               into: manager.destinationContext)
-            departamento.setValue(nombreDpto, forKey: "nombre")
-            departamentos[nombreDpto] = departamento
+            categoria = NSEntityDescription.insertNewObject(forEntityName: "Categoria",
+                                                            into: manager.destinationContext)
+            categoria.setValue(nombreCategoria, forKey: "nombre")
+            categorias[nombreCategoria] = categoria
         }
 
-        //5. Asociamos el usuario nuevo con su departamento
-        usuarioDestino.setValue(departamento, forKey: "departamento")
+        //5. Asociamos el grupo nuevo con su categoría
+        grupoDestino.setValue(categoria, forKey: "categoria")
     }
 }
 ```
 
 !!! warning "Durante la migración no se usan las clases de las entidades"
-    Fíjate en que no usamos la clase `Usuario`, sino `NSManagedObject` y los métodos `value(forKey:)` y `setValue(_:forKey:)`. La clase `Usuario` que genera Xcode corresponde a la versión **actual** del modelo, en la que ya no existe el atributo `departamento` como `String`, así que no nos serviría para leer los datos antiguos. Durante una migración, los objetos de origen siguen la versión antigua del modelo y los de destino la nueva, y la única forma segura de acceder a sus propiedades es por su nombre.
+    Fíjate en que no usamos la clase `Grupo`, sino `NSManagedObject` y los métodos `value(forKey:)` y `setValue(_:forKey:)`. La clase `Grupo` que genera Xcode corresponde a la versión **actual** del modelo, en la que ya no existe el atributo `categoria` como `String`, así que no nos serviría para leer los datos antiguos. Durante una migración, los objetos de origen siguen la versión antigua del modelo y los de destino la nueva, y la única forma segura de acceder a sus propiedades es por su nombre.
 
-Una vez creada la clase, hay que indicar en el *mapping model* que el *entity mapping* `UsuarioToUsuario` debe usarla. Lo seleccionamos y en el panel de la derecha escribimos el nombre de la clase en el campo `Custom Policy`, **precedido del nombre del módulo**, que normalmente es el nombre del proyecto: `Mensajeria.DepartamentosMigrationPolicy`.
+Una vez creada la clase, hay que indicar en el *mapping model* que el *entity mapping* `GrupoToGrupo` debe usarla. Lo seleccionamos y en el panel de la derecha escribimos el nombre de la clase en el campo `Custom Policy`, **precedido del nombre del módulo**, que normalmente es el nombre del proyecto: `Mensajeria.CategoriasMigrationPolicy`.
 
 ![](img/mapping_model_custom_policy.png)
 

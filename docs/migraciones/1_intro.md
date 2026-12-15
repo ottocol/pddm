@@ -1,3 +1,4 @@
+# 6.1 Introducción a las migraciones en Core Data
 
 A lo largo del ciclo de desarrollo de una aplicación, conforme le vayamos añadiendo funcionalidades es habitual que el modelo de datos vaya creciendo: iremos añadiendo entidades y/o relaciones, o atributos a entidades. En otros casos tendremos que *refactorizar* el modelo porque nos habremos dado cuenta de que hay ciertas cosas mejorables: quizá tenemos que eliminar atributos, o renombrarlos, o fusionar o dividir entidades, ... Es decir, el modelo de datos va a ir evolucionando en el proceso de desarrollo, incluso después de lanzar la primera versión de la aplicación en la App Store. 
 

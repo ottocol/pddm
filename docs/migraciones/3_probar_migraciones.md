@@ -1,3 +1,4 @@
+# 6.3 Cómo probar las migraciones
 
 Antes de ver cómo se hacen las migraciones, vamos a resolver un problema práctico: **¿cómo las probamos?**
 

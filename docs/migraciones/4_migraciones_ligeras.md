@@ -1,3 +1,4 @@
+# 6.4 Migraciones ligeras
 
 Se conocen como migraciones *ligeras* aquellas en las que Core Data puede deducir por sí mismo cómo migrar los datos a la nueva versión del modelo. Típicamente comprenden estas operaciones:
 
