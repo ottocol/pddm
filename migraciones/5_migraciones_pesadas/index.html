@@ -1497,6 +1497,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#alternativa-migracion-ligera-codigo-propio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternativa: migración ligera + código propio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternativa: migración ligera + código propio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-la-nueva-version-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La nueva versión del modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-el-codigo-que-crea-las-categorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. El código que crea las categorías
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ventajas-e-inconvenientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventajas e inconvenientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1644,6 +1694,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#alternativa-migracion-ligera-codigo-propio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternativa: migración ligera + código propio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternativa: migración ligera + código propio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-la-nueva-version-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La nueva versión del modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-el-codigo-que-crea-las-categorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. El código que crea las categorías
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ventajas-e-inconvenientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventajas e inconvenientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1745,11 +1845,77 @@
 </blockquote>
 <p>Gracias al punto de restauración, podemos ejecutar la migración, comprobar el resultado, corregir lo que haga falta y repetirla tantas veces como necesitemos.</p>
 <h2 id="saltos-de-version">Saltos de versión<a class="headerlink" href="#saltos-de-version" title="Permanent link">&para;</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Nota</p>
-<p>Este apartado es de ampliación.</p>
-</div>
-<p>Core Data no encadena migraciones automáticamente. Si un usuario tiene instalada la versión 1 de nuestra app y se salta la 2, al instalar la 3 Core Data necesitará migrar directamente de la versión 1 del modelo a la 3. Si existe un <em>mapping model</em> de la 1 a la 2 y otro de la 2 a la 3, no los aplicará uno detrás de otro: necesitaremos un <em>mapping model</em> de la 1 a la 3, o bien escribir nosotros el código que haga las migraciones paso a paso. Es algo a tener en cuenta en una app publicada que tenga varias versiones del modelo.</p>
+<p>Core Data no encadena migraciones automáticamente. Si un usuario tiene instalada la versión 1 de nuestra app y se salta la 2, al instalar la 3 Core Data necesitará migrar directamente de la versión 1 del modelo a la 3. Si existe un <em>mapping model</em> de la 1 a la 2 y otro de la 2 a la 3, no los aplicará uno detrás de otro: necesitaremos un <em>mapping model</em> de la 1 a la 3, o bien escribir nosotros el código que haga las migraciones paso a paso. Es algo a tener en cuenta en una app publicada que tenga varias versiones del modelo.
+La alternativa del apartado siguiente evita este problema.</p>
+<h2 id="alternativa-migracion-ligera-codigo-propio">Alternativa: migración ligera + código propio<a class="headerlink" href="#alternativa-migracion-ligera-codigo-propio" title="Permanent link">&para;</a></h2>
+<p>El <em>mapping model</em> y la <em>migration policy</em> funcionan, pero son poco flexibles: hay que trabajar con <code>NSManagedObject</code> y <code>value(forKey:)</code>, el <em>mapping model</em> deja de valer en cuanto tocamos la versión de destino, no se encadenan, y mientras se ejecutan la app no arranca. En la práctica, muchas veces es más sencillo <strong>hacer una migración ligera que conserve los datos antiguos, y transformarlos después con nuestro propio código</strong>.</p>
+<h3 id="1-la-nueva-version-del-modelo">1. La nueva versión del modelo<a class="headerlink" href="#1-la-nueva-version-del-modelo" title="Permanent link">&para;</a></h3>
+<p>En lugar de eliminar el atributo <code>categoria</code> de <code>Grupo</code>, lo conservamos con otro nombre para no perder los datos:</p>
+<ul>
+<li>Creamos la entidad <code>Categoria</code>, con un atributo <code>nombre</code> de tipo <code>String</code>, igual que antes.</li>
+<li>En <code>Grupo</code>, cambiamos el nombre del atributo <code>categoria</code> a <code>categoriaAntigua</code>, poniendo <code>categoria</code> en su <code>Renaming ID</code> para que la migración ligera conserve los valores.</li>
+<li>Creamos la relación <code>categoria</code> "a uno" de <code>Grupo</code> a <code>Categoria</code>, con su inversa <code>grupos</code> "a muchos".</li>
+</ul>
+<p>Todos estos cambios los puede deducir Core Data, así que la migración es ligera: se hace con SQL sobre el propio archivo, es rápida y no necesita <em>mapping model</em>. Después de ella, cada grupo tiene el nombre de su categoría en <code>categoriaAntigua</code> y la relación <code>categoria</code> vacía.</p>
+<h3 id="2-el-codigo-que-crea-las-categorias">2. El código que crea las categorías<a class="headerlink" href="#2-el-codigo-que-crea-las-categorias" title="Permanent link">&para;</a></h3>
+<p>Ahora escribimos una función normal que, para cada grupo que aún tenga <code>categoriaAntigua</code>, busca o crea la <code>Categoria</code> correspondiente, se la asigna y borra el texto antiguo:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">extension</span><span class="w"> </span><span class="nc">PersistenceController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">/// Convierte el antiguo texto de categoría de cada grupo en un objeto Categoria.</span>
+<span class="w">    </span><span class="c1">/// Se puede llamar en cada arranque: si no queda nada por convertir, no hace nada.</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">convertirCategorias</span><span class="p">()</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">contextoBg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">container</span><span class="p">.</span><span class="n">newBackgroundContext</span><span class="p">()</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">perform</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">peticion</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Grupo</span><span class="p">&gt;(</span><span class="n">entityName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Grupo&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">peticion</span><span class="p">.</span><span class="n">predicate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">NSPredicate</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;categoriaAntigua != nil&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">grupos</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">peticion</span><span class="p">)</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="o">!</span><span class="n">grupos</span><span class="p">.</span><span class="bp">isEmpty</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">//Categorías que ya existen, indexadas por su nombre en minúsculas</span>
+<span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="nv">categorias</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">:</span><span class="w"> </span><span class="n">Categoria</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[:]</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">fetch</span><span class="p">(</span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Categoria</span><span class="p">&gt;(</span><span class="n">entityName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Categoria&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">categorias</span><span class="p">[(</span><span class="n">categoria</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">).</span><span class="n">lowercased</span><span class="p">()]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">categoria</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">grupo</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">grupos</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="n">grupo</span><span class="p">.</span><span class="n">categoriaAntigua</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">).</span><span class="n">trimmingCharacters</span><span class="p">(</span><span class="k">in</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">whitespaces</span><span class="p">)</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">nombre</span><span class="p">.</span><span class="bp">isEmpty</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">//&quot;Trabajo&quot; y &quot;trabajo&quot; acaban en la misma categoría</span>
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="nv">clave</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="n">lowercased</span><span class="p">()</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">existente</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">categorias</span><span class="p">[</span><span class="n">clave</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">grupo</span><span class="p">.</span><span class="n">categoria</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">existente</span>
+<span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="kd">let</span><span class="w"> </span><span class="nv">nueva</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Categoria</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">nueva</span><span class="p">.</span><span class="n">nombre</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nombre</span>
+<span class="w">                        </span><span class="n">categorias</span><span class="p">[</span><span class="n">clave</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nueva</span>
+<span class="w">                        </span><span class="n">grupo</span><span class="p">.</span><span class="n">categoria</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nueva</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">grupo</span><span class="p">.</span><span class="n">categoriaAntigua</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">nil</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>La llamamos al arrancar la app, por ejemplo desde la vista principal:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">task</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">PersistenceController</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">convertirCategorias</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Como la función trabaja en un contexto en segundo plano, la interfaz no se bloquea, y con <code>automaticallyMergesChangesFromParent</code> activado en el <code>viewContext</code> las vistas se actualizan solas al guardar. Si hubiera muchos objetos que convertir, podríamos procesarlos por lotes, como vimos en la sesión de concurrencia.</p>
+<h3 id="ventajas-e-inconvenientes">Ventajas e inconvenientes<a class="headerlink" href="#ventajas-e-inconvenientes" title="Permanent link">&para;</a></h3>
+<p>Comparado con el <em>mapping model</em>, esta forma de hacerlo tiene varias ventajas:</p>
+<ul>
+<li><strong>Es código Swift normal</strong>: podemos usar las clases <code>Grupo</code> y <code>Categoria</code>, porque los datos ya están en la versión actual del modelo, y depurarlo como cualquier otro código.</li>
+<li><strong>Es más flexible</strong>: en el ejemplo aprovechamos para unificar categorías escritas con mayúsculas distintas, algo complicado de expresar en un <em>mapping model</em>.</li>
+<li><strong>La app arranca enseguida</strong>: la migración ligera es rápida y la conversión se hace en segundo plano.</li>
+<li><strong>Funciona aunque el usuario se salte versiones</strong>: la migración ligera va directamente de la versión que tenga a la actual, y la función solo busca grupos con <code>categoriaAntigua</code>, venga de donde venga el almacén. Y si se interrumpe a medias, la siguiente vez continúa donde lo dejó.</li>
+</ul>
+<p>A cambio, hay que tener en cuenta dos cosas:</p>
+<ul>
+<li>Durante unos instantes tras la migración, los grupos todavía no tienen su <code>categoria</code>, así que la interfaz debe funcionar aunque esté vacía.</li>
+<li>El atributo <code>categoriaAntigua</code> se queda en el modelo. No conviene eliminarlo en la siguiente versión de la app, porque un usuario que se la hubiera saltado perdería su categoría. Lo normal es mantenerlo bastante tiempo y quitarlo cuando estemos seguros de que ya nadie tiene la versión antigua.</li>
+</ul>
 
 
 

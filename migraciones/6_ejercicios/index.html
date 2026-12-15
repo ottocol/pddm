@@ -1469,10 +1469,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migracion-manual-025-puntos" class="md-nav__link">
+  <a href="#migracion-con-calculo-de-datos-025-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migración manual (0.25 puntos)
+        Migración con cálculo de datos (0.25 puntos)
       
     </span>
   </a>
@@ -1544,10 +1544,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migracion-manual-025-puntos" class="md-nav__link">
+  <a href="#migracion-con-calculo-de-datos-025-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migración manual (0.25 puntos)
+        Migración con cálculo de datos (0.25 puntos)
       
     </span>
   </a>
@@ -1572,7 +1572,7 @@
 
 
 <h1 id="66-ejercicio-de-migraciones-de-datos-05-puntos">6.6 Ejercicio de migraciones de datos (0.5 puntos)<a class="headerlink" href="#66-ejercicio-de-migraciones-de-datos-05-puntos" title="Permanent link">&para;</a></h1>
-<p>Vamos a hacer dos migraciones sobre el modelo de datos de (¡cómo no!) la aplicación de notas: primero una ligera y después una manual.</p>
+<p>Vamos a hacer dos migraciones sobre el modelo de datos de (¡cómo no!) la aplicación de notas: primero una ligera y después otra en la que, además, hay que calcular datos nuevos a partir de los que ya existen.</p>
 <blockquote>
 <p>Antes de empezar, haz un <code>commit</code> con el mensaje <code>terminada presencial 2</code>, para poder volver al estado actual del código si lo necesitas.</p>
 </blockquote>
@@ -1598,7 +1598,7 @@
 <li>Cuando todo funcione, desactiva <code>-restaurarPunto</code>.</li>
 </ol>
 <p>En la entrega, explica en un par de líneas qué ocurrió en el paso 3 y por qué. Comprueba también, abriendo la base de datos como se explica en el apéndice de la primera sesión de Core Data, qué valor tiene la columna de <code>favorita</code> en las notas que ya existían.</p>
-<h2 id="migracion-manual-025-puntos">Migración manual (0.25 puntos)<a class="headerlink" href="#migracion-manual-025-puntos" title="Permanent link">&para;</a></h2>
+<h2 id="migracion-con-calculo-de-datos-025-puntos">Migración con cálculo de datos (0.25 puntos)<a class="headerlink" href="#migracion-con-calculo-de-datos-025-puntos" title="Permanent link">&para;</a></h2>
 <p>Queremos que cada nota tenga un <strong>título</strong>, que será la primera línea de su contenido. Así podremos mostrarlo en la lista en lugar del contenido completo.</p>
 <blockquote>
 <p>Podríamos pensar en calcular el título con una propiedad calculada en una extensión de <code>Nota</code>. Pero recuerda que en los predicados y en la ordenación de las consultas solo se pueden usar atributos del modelo, y queremos poder buscar y ordenar por título en el futuro. Por eso lo guardaremos como un atributo más.</p>
@@ -1606,27 +1606,32 @@
 <p>Los requisitos son:</p>
 <ul>
 <li>Añadir a <code>Nota</code> un atributo <code>titulo</code> de tipo <code>String</code>.</li>
-<li>Al migrar, el título de cada nota existente debe ser la primera línea no vacía de su contenido, sin espacios al principio ni al final. Si el contenido está vacío, el título será "Sin título".</li>
-<li>Las notas nuevas que se creen en la app después de la migración (tanto desde la pantalla de nueva nota como al importarlas) también deben tener su título, calculado con el mismo criterio. Procura no repetir el código que lo calcula (por ejemplo, puedes escribirlo como una función en una extensión de <code>String</code>, que puedes usar tanto desde la <em>migration policy</em> como desde el resto de la app).</li>
+<li>Tras la migración, el título de cada nota existente debe ser la primera línea no vacía de su contenido, sin espacios al principio ni al final. Si el contenido está vacío, el título será "Sin título".</li>
+<li>Las notas nuevas que se creen en la app después de la migración (tanto desde la pantalla de nueva nota como al importarlas) también deben tener su título, calculado con el mismo criterio. Procura no repetir el código que lo calcula: escríbelo una sola vez, por ejemplo como una propiedad en una extensión de <code>String</code>, y úsalo en todos los sitios.</li>
 <li>En la lista de notas debe aparecer el título de cada nota.</li>
 </ul>
+<p>Esto se podría resolver con una migración manual (un <em>mapping model</em> con una <em>migration policy</em> que calcule el título), pero en la práctica lo habitual es otra estrategia, más sencilla de escribir y de probar: hacer una <strong>migración ligera</strong> que solo añade el atributo, y después <strong>rellenar los títulos con código normal</strong> al arrancar la app.</p>
 <p>Para ello:</p>
 <ol>
 <li>Como vas a hacer un nuevo cambio en el modelo, <strong>guarda un nuevo punto de restauración</strong> con los datos ya migrados a la versión anterior.</li>
-<li>Crea una nueva versión del modelo con el nuevo atributo y hazla la versión actual.</li>
-<li>Crea un <em>mapping model</em> de la versión anterior a la nueva, y una <em>migration policy</em> que calcule el título. Recuerda configurar en el <em>mapping model</em> la <em>custom policy</em>.</li>
-<li>Prueba la migración con <code>-restaurarPunto</code> tantas veces como necesites hasta que funcione correctamente. Con miles de notas, la migración manual tardará unos segundos en arrancar la app: es normal, y es una buena forma de comprobar que estas migraciones son mucho más costosas que las ligeras.</li>
+<li>Crea una nueva versión del modelo con el atributo <code>titulo</code> (opcional) y hazla la versión actual. Al añadir un atributo opcional, Core Data puede hacer la migración ligera sin que tengas que hacer nada más.</li>
+<li>Escribe una función <code>rellenarTitulos()</code> que busque las notas que todavía no tienen título (<code>titulo == nil</code>) y les asigne el suyo. Puedes basarte en la función <code>convertirCategorias()</code> del apartado "Alternativa: migración ligera + código propio" de los apuntes. Hazla en un <strong>contexto en segundo plano</strong> y <strong>por lotes</strong>, como en la sesión de concurrencia: con miles de notas, hacerlo en el <code>viewContext</code> congelaría la interfaz al arrancar.</li>
+<li>Llama a esa función cada vez que arranque la app. Como solo procesa las notas sin título, la primera vez rellenará todas y las siguientes no hará nada.</li>
+<li>Prueba la migración con <code>-restaurarPunto</code> tantas veces como necesites hasta que funcione correctamente.</li>
 </ol>
 <p>Comprueba que tras la migración:</p>
 <ul>
-<li>Las notas de varias líneas tienen como título su primera línea.</li>
+<li>La app arranca enseguida, y los títulos aparecen en la lista unos instantes después, sin que se bloquee la interfaz.</li>
+<li>Las notas de varias líneas tienen como título su primera línea no vacía.</li>
 <li>Las notas vacías tienen como título "Sin título".</li>
 <li>Las notas siguen en sus libretas, y las secciones de la lista siguen funcionando.</li>
-<li>Las notas que creas después de la migración tienen título.</li>
+<li>Las notas que creas o importas después de la migración tienen título.</li>
+<li>Si vuelves a ejecutar la app, <code>rellenarTitulos()</code> no modifica ninguna nota.</li>
 </ul>
 <blockquote>
-<p>Si al ejecutar la app Core Data no usa tu <em>mapping model</em> (por ejemplo, los títulos quedan vacíos), revisa la sección de migraciones manuales: probablemente has modificado el modelo después de crear el <em>mapping model</em>, o falta el nombre del módulo en la <em>custom policy</em>.</p>
+<p>Si los títulos no aparecen en la lista hasta que reinicias la app, revisa cómo llegan a la interfaz los cambios que se guardan en un contexto en segundo plano (sección de concurrencia en Core Data).</p>
 </blockquote>
+<p><strong>Para la entrega:</strong> ¿por qué no ha hecho falta un <em>mapping model</em>? ¿Qué ventajas e inconvenientes tiene rellenar los datos con código, comparado con calcularlos en una <em>migration policy</em> durante la migración? Piensa, por ejemplo, en un usuario que se salte una versión de la app.</p>
 
 
 
