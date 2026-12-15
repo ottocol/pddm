@@ -1,3 +1,4 @@
+# 5.5 Concurrencia en Core Data
 
 Core Data añade sus propias reglas a todo lo que hemos visto. Las ilustraremos con la aplicación de mensajería de sesiones anteriores, suponiendo que queremos importar en un grupo una gran cantidad de mensajes descargados de un servidor.
 

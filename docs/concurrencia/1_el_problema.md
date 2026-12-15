@@ -1,4 +1,6 @@
 
+# 5.1 El problema de la concurrencia en Swift
+
 ## El hilo principal
 
 En una app iOS, todo lo relacionado con la interfaz de usuario ocurre en un único hilo de ejecución, el **hilo principal** (*main thread*). Es el que dibuja la pantalla, responde a los toques del usuario y ejecuta el código de nuestras vistas: el `body`, las acciones de los botones, los `.onAppear`...

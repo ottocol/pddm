@@ -8,31 +8,38 @@ nav:
     - Serialización: 'persistencia_basica/1.2_serializacion.md'
     - Property lists: 'persistencia_basica/1.3_property_lists.md'
     - Preferencias: 'persistencia_basica/1.4_preferencias.md'
-  - ¡Hola Core Data!. Una aplicación de ejemplo: 
-    - Introducción a Core Data: 'hola_core_data/3.1_intro.md'
-    - La plantilla de Core Data en Xcode: 'hola_core_data/3.2_plantilla_core_data.md'
-    - Ejercicio parte I. almacenar datos: 'hola_core_data/3.3_entidades.md'
-    - Ejercicio parte II. recuperar los datos: 'hola_core_data/3.4_recuperar_datos.md' 
+  - Tema 2. ¡Hola Core Data!. Una aplicación de ejemplo:
+    - 2.1 Introducción a Core Data: 'hola_core_data/3.1_intro.md'
+    - 2.2 La plantilla de Core Data en Xcode: 'hola_core_data/3.2_plantilla_core_data.md'
+    - 2.3 Ejercicio parte I. almacenar datos: 'hola_core_data/3.3_entidades.md'
+    - 2.4 Ejercicio parte II. recuperar los datos: 'hola_core_data/3.4_recuperar_datos.md' 
     - Apéndice. Cómo examinar el almacenamiento persistente: 'hola_core_data/apendice_ver_almacenamiento.md'        
-  - Modelos de datos en Core Data: 
-     - Crear y editar modelos: 'modelos_de_datos/4.1_crear_modelo.md'
-     - Modelar las entidades en código Swift: 'modelos_de_datos/4.2_clases_propias.md'
-     - CRUD en Core Data: 'modelos_de_datos/4.3_CRUD.md'
-     - Validaciones: 'modelos_de_datos/4.4_validaciones.md'
-     - Material de ampliación: 'modelos_de_datos/4.5_ampliacion.md'
-     - Ejercicios de modelos de datos: 'modelos_de_datos/4.6_ejercicios.md'
-  - Búsquedas/consultas en Core Data: 
-     - Predicados: 'consultas/1_predicados.md'
-     - Ordenación: 'consultas/2_ordenacion.md'
-     - Tablas: 'consultas/3_consultas_en_vistas.md'
-     - Ejercicios: 'consultas/4_ejercicios.md'
-  - Concurrencia en Swift y Core Data: 
-     - El problema de la concurrencia en una app iOS: 'concurrencia/1_el_problema.md'
-     - Concurrencia con async/await: 'concurrencia/2_async_await.md'
-     - Tareas: 'concurrencia/3_tareas.md'
-     - El hilo principal: 'concurrencia/4_hilo_principal.md'
-     - Concurrencia en Core Data: 'concurrencia/5_core_data.md'
-     - Ejercicios: 'concurrencia/6_ejercicios.md'
+  - Tema 3. Modelos de datos en Core Data: 
+     - 3.1 Crear y editar modelos: 'modelos_de_datos/4.1_crear_modelo.md'
+     - 3.2 Modelar las entidades en código Swift: 'modelos_de_datos/4.2_clases_propias.md'
+     - 3.3 CRUD en Core Data: 'modelos_de_datos/4.3_CRUD.md'
+     - 3.4 Validaciones: 'modelos_de_datos/4.4_validaciones.md'
+     - 3.5 Material de ampliación: 'modelos_de_datos/4.5_ampliacion.md'
+     - 3.6 Ejercicios de modelos de datos: 'modelos_de_datos/4.6_ejercicios.md'
+  - Tema 4. Búsquedas/consultas en Core Data: 
+     - 4.1 Predicados: 'consultas/1_predicados.md'
+     - 4.2 Ordenación: 'consultas/2_ordenacion.md'
+     - 4.3 Tablas: 'consultas/3_consultas_en_vistas.md'
+     - 4.4 Ejercicios: 'consultas/4_ejercicios.md'
+  - Tema 5. Concurrencia en Swift y Core Data: 
+     - 5.1 El problema de la concurrencia en una app iOS: 'concurrencia/1_el_problema.md'
+     - 5.2 Concurrencia con async/await: 'concurrencia/2_async_await.md'
+     - 5.3 Tareas: 'concurrencia/3_tareas.md'
+     - 5.4 El hilo principal: 'concurrencia/4_hilo_principal.md'
+     - 5.5 Concurrencia en Core Data: 'concurrencia/5_core_data.md'
+     - 5.6 Ejercicios: 'concurrencia/6_ejercicios.md'
+  - Tema 6. Migraciones en Core Data: 
+     - 6.1 Introducción a las migraciones en Core Data: 'migraciones/1_intro.md'
+     - 6.2 Versiones del modelo de datos: 'migraciones/2_versiones.md'
+     - 6.3 Cómo probar las migraciones: 'migraciones/3_probar_migraciones.md'
+     - 6.4 Migraciones ligeras: 'migraciones/4_migraciones_ligeras.md'
+     - 6.5 Migraciones pesadas: 'migraciones/5_migraciones_pesadas.md'   
+     - 6.6 Ejercicios: 'migraciones/6_ejercicios.md' 
 
 
 theme:

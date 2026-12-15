@@ -1,3 +1,5 @@
+# 5.3 Tareas
+
 
 Una **tarea** (`Task`) es una unidad de trabajo asíncrono. Ya hemos visto las dos formas habituales de crearlas desde SwiftUI: con `Task { ... }` y con el modificador `.task`. Todo código asíncrono se ejecuta dentro de alguna tarea.
 

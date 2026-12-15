@@ -1,3 +1,4 @@
+# 5.6 Ejercicios de concurrencia en Swift y en Core Data
 
 Vamos a añadir a la aplicación de notas la posibilidad de **importar notas** desde un servidor. Las notas están en un archivo JSON con 10.000 notas, publicado junto a estos apuntes. Lo usaremos para ver en la práctica la diferencia entre hacer el trabajo en el hilo principal y hacerlo en segundo plano.
 

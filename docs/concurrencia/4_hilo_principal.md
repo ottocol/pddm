@@ -1,3 +1,4 @@
+# 5.4 El hilo principal
 
 Hemos visto que las funciones asíncronas pueden esperar sin bloquear, pero no hemos dicho **en qué hilo** se ejecutan. Es lo que vamos a ver ahora, y es lo que nos permitirá hacer cálculos largos sin bloquear la interfaz.
 
