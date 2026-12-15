@@ -108,7 +108,87 @@ Gracias al punto de restauración, podemos ejecutar la migración, comprobar el 
 
 ## Saltos de versión
 
-!!! info "Nota"
-    Este apartado es de ampliación.
-
 Core Data no encadena migraciones automáticamente. Si un usuario tiene instalada la versión 1 de nuestra app y se salta la 2, al instalar la 3 Core Data necesitará migrar directamente de la versión 1 del modelo a la 3. Si existe un *mapping model* de la 1 a la 2 y otro de la 2 a la 3, no los aplicará uno detrás de otro: necesitaremos un *mapping model* de la 1 a la 3, o bien escribir nosotros el código que haga las migraciones paso a paso. Es algo a tener en cuenta en una app publicada que tenga varias versiones del modelo.
+La alternativa del apartado siguiente evita este problema.
+
+## Alternativa: migración ligera + código propio
+
+El *mapping model* y la *migration policy* funcionan, pero son poco flexibles: hay que trabajar con `NSManagedObject` y `value(forKey:)`, el *mapping model* deja de valer en cuanto tocamos la versión de destino, no se encadenan, y mientras se ejecutan la app no arranca. En la práctica, muchas veces es más sencillo **hacer una migración ligera que conserve los datos antiguos, y transformarlos después con nuestro propio código**.
+
+### 1. La nueva versión del modelo
+
+En lugar de eliminar el atributo `categoria` de `Grupo`, lo conservamos con otro nombre para no perder los datos:
+
+- Creamos la entidad `Categoria`, con un atributo `nombre` de tipo `String`, igual que antes.
+- En `Grupo`, cambiamos el nombre del atributo `categoria` a `categoriaAntigua`, poniendo `categoria` en su `Renaming ID` para que la migración ligera conserve los valores.
+- Creamos la relación `categoria` "a uno" de `Grupo` a `Categoria`, con su inversa `grupos` "a muchos".
+
+Todos estos cambios los puede deducir Core Data, así que la migración es ligera: se hace con SQL sobre el propio archivo, es rápida y no necesita *mapping model*. Después de ella, cada grupo tiene el nombre de su categoría en `categoriaAntigua` y la relación `categoria` vacía.
+
+### 2. El código que crea las categorías
+
+Ahora escribimos una función normal que, para cada grupo que aún tenga `categoriaAntigua`, busca o crea la `Categoria` correspondiente, se la asigna y borra el texto antiguo:
+
+```swift
+extension PersistenceController {
+    /// Convierte el antiguo texto de categoría de cada grupo en un objeto Categoria.
+    /// Se puede llamar en cada arranque: si no queda nada por convertir, no hace nada.
+    func convertirCategorias() async throws {
+        let contextoBg = container.newBackgroundContext()
+        try await contextoBg.perform {
+            let peticion = NSFetchRequest<Grupo>(entityName: "Grupo")
+            peticion.predicate = NSPredicate(format: "categoriaAntigua != nil")
+            let grupos = try contextoBg.fetch(peticion)
+            guard !grupos.isEmpty else { return }
+
+            //Categorías que ya existen, indexadas por su nombre en minúsculas
+            var categorias: [String: Categoria] = [:]
+            for categoria in try contextoBg.fetch(NSFetchRequest<Categoria>(entityName: "Categoria")) {
+                categorias[(categoria.nombre ?? "").lowercased()] = categoria
+            }
+
+            for grupo in grupos {
+                let nombre = (grupo.categoriaAntigua ?? "").trimmingCharacters(in: .whitespaces)
+                if !nombre.isEmpty {
+                    //"Trabajo" y "trabajo" acaban en la misma categoría
+                    let clave = nombre.lowercased()
+                    if let existente = categorias[clave] {
+                        grupo.categoria = existente
+                    } else {
+                        let nueva = Categoria(context: contextoBg)
+                        nueva.nombre = nombre
+                        categorias[clave] = nueva
+                        grupo.categoria = nueva
+                    }
+                }
+                grupo.categoriaAntigua = nil
+            }
+            try contextoBg.save()
+        }
+    }
+}
+```
+
+La llamamos al arrancar la app, por ejemplo desde la vista principal:
+
+```swift
+.task {
+    try? await PersistenceController.shared.convertirCategorias()
+}
+```
+
+Como la función trabaja en un contexto en segundo plano, la interfaz no se bloquea, y con `automaticallyMergesChangesFromParent` activado en el `viewContext` las vistas se actualizan solas al guardar. Si hubiera muchos objetos que convertir, podríamos procesarlos por lotes, como vimos en la sesión de concurrencia.
+
+### Ventajas e inconvenientes
+
+Comparado con el *mapping model*, esta forma de hacerlo tiene varias ventajas:
+
+- **Es código Swift normal**: podemos usar las clases `Grupo` y `Categoria`, porque los datos ya están en la versión actual del modelo, y depurarlo como cualquier otro código.
+- **Es más flexible**: en el ejemplo aprovechamos para unificar categorías escritas con mayúsculas distintas, algo complicado de expresar en un *mapping model*.
+- **La app arranca enseguida**: la migración ligera es rápida y la conversión se hace en segundo plano.
+- **Funciona aunque el usuario se salte versiones**: la migración ligera va directamente de la versión que tenga a la actual, y la función solo busca grupos con `categoriaAntigua`, venga de donde venga el almacén. Y si se interrumpe a medias, la siguiente vez continúa donde lo dejó.
+
+A cambio, hay que tener en cuenta dos cosas:
+
+- Durante unos instantes tras la migración, los grupos todavía no tienen su `categoria`, así que la interfaz debe funcionar aunque esté vacía.
+- El atributo `categoriaAntigua` se queda en el modelo. No conviene eliminarlo en la siguiente versión de la app, porque un usuario que se la hubiera saltado perdería su categoría. Lo normal es mantenerlo bastante tiempo y quitarlo cuando estemos seguros de que ya nadie tiene la versión antigua.

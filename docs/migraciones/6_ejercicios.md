@@ -1,7 +1,7 @@
 
 # 6.6 Ejercicio de migraciones de datos (0.5 puntos)
 
-Vamos a hacer dos migraciones sobre el modelo de datos de (¡cómo no!) la aplicación de notas: primero una ligera y después una manual.
+Vamos a hacer dos migraciones sobre el modelo de datos de (¡cómo no!) la aplicación de notas: primero una ligera y después otra en la que, además, hay que calcular datos nuevos a partir de los que ya existen.
 
 > Antes de empezar, haz un `commit` con el mensaje `terminada presencial 2`, para poder volver al estado actual del código si lo necesitas.
 
@@ -29,7 +29,7 @@ Para ello:
 
 En la entrega, explica en un par de líneas qué ocurrió en el paso 3 y por qué. Comprueba también, abriendo la base de datos como se explica en el apéndice de la primera sesión de Core Data, qué valor tiene la columna de `favorita` en las notas que ya existían.
 
-## Migración manual (0.25 puntos)
+## Migración con cálculo de datos (0.25 puntos)
 
 Queremos que cada nota tenga un **título**, que será la primera línea de su contenido. Así podremos mostrarlo en la lista en lugar del contenido completo.
 
@@ -38,22 +38,29 @@ Queremos que cada nota tenga un **título**, que será la primera línea de su c
 Los requisitos son:
 
 - Añadir a `Nota` un atributo `titulo` de tipo `String`.
-- Al migrar, el título de cada nota existente debe ser la primera línea no vacía de su contenido, sin espacios al principio ni al final. Si el contenido está vacío, el título será "Sin título".
-- Las notas nuevas que se creen en la app después de la migración (tanto desde la pantalla de nueva nota como al importarlas) también deben tener su título, calculado con el mismo criterio. Procura no repetir el código que lo calcula (por ejemplo, puedes escribirlo como una función en una extensión de `String`, que puedes usar tanto desde la *migration policy* como desde el resto de la app).
+- Tras la migración, el título de cada nota existente debe ser la primera línea no vacía de su contenido, sin espacios al principio ni al final. Si el contenido está vacío, el título será "Sin título".
+- Las notas nuevas que se creen en la app después de la migración (tanto desde la pantalla de nueva nota como al importarlas) también deben tener su título, calculado con el mismo criterio. Procura no repetir el código que lo calcula: escríbelo una sola vez, por ejemplo como una propiedad en una extensión de `String`, y úsalo en todos los sitios.
 - En la lista de notas debe aparecer el título de cada nota.
+
+Esto se podría resolver con una migración manual (un *mapping model* con una *migration policy* que calcule el título), pero en la práctica lo habitual es otra estrategia, más sencilla de escribir y de probar: hacer una **migración ligera** que solo añade el atributo, y después **rellenar los títulos con código normal** al arrancar la app.
 
 Para ello:
 
 1. Como vas a hacer un nuevo cambio en el modelo, **guarda un nuevo punto de restauración** con los datos ya migrados a la versión anterior.
-2. Crea una nueva versión del modelo con el nuevo atributo y hazla la versión actual.
-3. Crea un *mapping model* de la versión anterior a la nueva, y una *migration policy* que calcule el título. Recuerda configurar en el *mapping model* la *custom policy*.
-4. Prueba la migración con `-restaurarPunto` tantas veces como necesites hasta que funcione correctamente. Con miles de notas, la migración manual tardará unos segundos en arrancar la app: es normal, y es una buena forma de comprobar que estas migraciones son mucho más costosas que las ligeras.
+2. Crea una nueva versión del modelo con el atributo `titulo` (opcional) y hazla la versión actual. Al añadir un atributo opcional, Core Data puede hacer la migración ligera sin que tengas que hacer nada más.
+3. Escribe una función `rellenarTitulos()` que busque las notas que todavía no tienen título (`titulo == nil`) y les asigne el suyo. Puedes basarte en la función `convertirCategorias()` del apartado "Alternativa: migración ligera + código propio" de los apuntes. Hazla en un **contexto en segundo plano** y **por lotes**, como en la sesión de concurrencia: con miles de notas, hacerlo en el `viewContext` congelaría la interfaz al arrancar.
+4. Llama a esa función cada vez que arranque la app. Como solo procesa las notas sin título, la primera vez rellenará todas y las siguientes no hará nada.
+5. Prueba la migración con `-restaurarPunto` tantas veces como necesites hasta que funcione correctamente.
 
 Comprueba que tras la migración:
 
-- Las notas de varias líneas tienen como título su primera línea.
+- La app arranca enseguida, y los títulos aparecen en la lista unos instantes después, sin que se bloquee la interfaz.
+- Las notas de varias líneas tienen como título su primera línea no vacía.
 - Las notas vacías tienen como título "Sin título".
 - Las notas siguen en sus libretas, y las secciones de la lista siguen funcionando.
-- Las notas que creas después de la migración tienen título.
+- Las notas que creas o importas después de la migración tienen título.
+- Si vuelves a ejecutar la app, `rellenarTitulos()` no modifica ninguna nota.
 
-> Si al ejecutar la app Core Data no usa tu *mapping model* (por ejemplo, los títulos quedan vacíos), revisa la sección de migraciones manuales: probablemente has modificado el modelo después de crear el *mapping model*, o falta el nombre del módulo en la *custom policy*.
+> Si los títulos no aparecen en la lista hasta que reinicias la app, revisa cómo llegan a la interfaz los cambios que se guardan en un contexto en segundo plano (sección de concurrencia en Core Data).
+
+**Para la entrega:** ¿por qué no ha hecho falta un *mapping model*? ¿Qué ventajas e inconvenientes tiene rellenar los datos con código, comparado con calcularlos en una *migration policy* durante la migración? Piensa, por ejemplo, en un usuario que se salte una versión de la app.
