@@ -1,29 +1,30 @@
-# 7. Miniproyecto · Restaurante  **2,5 puntos**
+# 7. Miniproyecto · Restaurante **2,5 puntos**
 
-El objetivo es desarrollar una pequeña aplicación para gestionar pedidos *online* a un restaurante. La carta del restaurante se descarga de un servidor y se guarda en Core Data, junto con los pedidos que va haciendo el usuario. Usaremos buena parte de lo que hemos visto en el bloque: modelo de datos, restricciones de unicidad, consultas con secciones y búsqueda, relaciones, concurrencia...
+El objetivo es desarrollar una pequeña aplicación para gestionar pedidos *online* a un restaurante. Para ello almacenaremos los datos de la carta y de los pedidos realizados por el usuario en Core Data.
 
-Descomprime el ZIP de Moodle, abre `plantilla/Restaurante.xcodeproj` y ejecuta la app en el simulador de iOS 17. De momento puedes ignorar el error de conexión de la consola. Encontrarás tres pestañas con ejemplos que irás sustituyendo por datos de Core Data. Los dos archivos de la carta se descargan del servidor. Los pedidos se guardan en el dispositivo y la confirmación simula el envío al restaurante. Usa datos de entrega ficticios.
+Descárgate la plantilla de la aplicación desde moodle, aquí está ya implementada la mayor parte de la interfaz. El proyecto Xcode está en la carpeta `Plantilla` y se llama `Restaurante`. Ejecuta la app en el simulador. De momento puedes ignorar el "error al importar la carta" de la consola. Encontrarás tres pestañas con código de ejemplo que irás sustituyendo por el real.
 
 ## Cómo está organizado el código
 
 - **RestauranteApp y ContentView** preparan el arranque, el contexto del entorno y las tres pestañas.
 - **Carta, Pedido e Historial** contienen las vistas. Declaran sus consultas con `@FetchRequest` o `@SectionedFetchRequest` y responden a las acciones del usuario.
 - **Modelo** contiene extensiones de las entidades. Aquí implementarás las consultas reutilizables y reglas como qué ocurre al añadir dos veces el mismo plato.
-- **Persistencia** contiene la pila de Core Data, el actualizador de la carta y el método `guardar()` del contexto.
-- **FilaPlato y FilaLinea** reciben valores sencillos y una clausura para comunicar la acción del usuario. Puedes probarlas en las previews sin base de datos.
+- **Persistencia** contiene el *stack* de Core Data, el actualizador de la carta y el método `guardar()` del contexto.
+- **FilaPlato y FilaLinea** muestran los platos en la carta y las líneas de pedido respectivamente.
 
-Busca los comentarios `TODO`. **Los métodos del modelo modifican objetos y quien los llama decide cuándo guardar.** Así una acción puede agrupar varios cambios en un solo guardado. En la interfaz, `contexto.guardar()` devuelve un booleano y revierte los cambios pendientes si falla.
+Busca los comentarios `//TODO:` para saber qué código debes completar.
 
-!!! warning "Si modificas el modelo durante la práctica"
-    Al editar directamente el modelo puedes dejar el almacén anterior en un formato incompatible. Si ocurre, elimina la app del simulador y vuelve a ejecutarla. Perderás también los pedidos y las preferencias. En una aplicación publicada se conservan las versiones del modelo necesarias para migrar los datos.
 
 ## El modelo de datos (0,50 puntos)
 
-**En el proyecto abre el fichero `Restaurante.xcdatamodeld` y crea el siguiente modelo de datos**
+!!! warning "Si modificas el modelo una vez añadidos datos"
+    En principio la edición del modelo de datos se hace antes de añadirlos, pero si tienes que hace algún cambio cuando ya haya datos, puedes dejar el almacén en un formato incompatible. Si ocurre, elimina la app del simulador y vuelve a ejecutarla. Perderás también los datos. En una aplicación real publicada en la App Store la modificación se haría con una migración, para conservar los datos ya introducidos.
+
+**En el proyecto, abre el fichero `Restaurante.xcdatamodeld` y crea el siguiente modelo de datos**
 
 Nuestro modelo de datos debe tener tres entidades, `Plato`, `Pedido` y `LineaPedido`. Esta última es la que relaciona los platos con los pedidos, guardando cuántas unidades de un plato se han incluido en un pedido y a qué precio.
 
-> Lee la multiplicidad junto a cada entidad. Un pedido puede tener muchas líneas y cada línea pertenece, como máximo, a un pedido.
+> Mira la multiplicidad en el diagrama. Un pedido puede tener muchas líneas y cada línea pertenece, como máximo, a un pedido.
 
 ![Pedido y Plato se relacionan a través de LineaPedido](modelo_datos.png)
 
@@ -55,118 +56,149 @@ Cada entidad debe tener las siguientes propiedades y relaciones
 -  `LineaPedido`:
     +  Propiedades
         *  `cantidad` de tipo `Integer 16`
-        *  `precio` de tipo `Double`. Es el precio del plato **al crear la línea**
+        *  `precio` de tipo `Double`. Es el precio del plato **al crear la línea** (lo guardamos aquí porque luego puede cambiar en la carta)
     +  Relaciones
-        *  `pedido`, relación "a uno" con destino `Pedido`. La inversa es la relación `lineasPedido`
-        *  `plato`, relación "a uno" con destino `Plato`. La inversa es la relación `lineasPedido`
+        *  `pedido`, relación "a uno" con destino `Pedido`. La inversa es la relación `lineasPedido`. Recuerda que es necesario fijar la inversa de la relación. Puedes dejar `nullify` en la regla de borrado.
+        *  `plato`, relación "a uno" con destino `Plato`. La inversa es la relación `lineasPedido`. Puedes dejar `nullify` en la regla de borrado.
 
 **Deja todos los atributos como opcionales**. En particular, la fecha de un pedido tiene que poder ser `nil`, ya que la usaremos para distinguir el pedido que el usuario está haciendo en este momento (todavía sin fecha) de los ya realizados (ver el apartado del pedido actual).
 
-Dos de estas decisiones tienen que ver con que la carta **cambia con el tiempo**: el restaurante sube precios, añade platos y retira otros. Pero los pedidos ya realizados son un registro de lo que pasó, y no deberían cambiar.
 
-- **Los platos nunca se borran**: cuando el restaurante retira un plato de la carta, lo marcamos como no disponible. Así, las líneas de los pedidos antiguos siguen apuntando a él y el historial puede mostrar su nombre. La regla `Deny` es una red de seguridad: si por error intentáramos borrar un plato que aparece en algún pedido, `save()` daría error en lugar de dejar el historial con líneas sin plato.
-- **El precio se copia en la línea de pedido**: si el total de un pedido se calculara con el precio actual del plato, al subir el precio cambiarían también los totales de los pedidos antiguos. Por eso, al añadir un plato al pedido, copiamos su precio en la línea, y los totales se calculan siempre con el precio de la línea.
+!!! info "Decisiones tomadas en el modelo de datos"
+Algunas de estas decisiones tienen que ver con que la carta **cambia con el tiempo**: el restaurante sube precios, añade platos y retira otros. Pero los pedidos ya realizados son un registro de lo que pasó, y no deberían cambiar. Por eso guardamos el precio en cada línea de pedido.
 
-Cuando tengas el modelo, **descomenta el contenido de los tres archivos de `Modelo`** (borra las líneas `/*` y `*/`). Ahora que existen las clases `Plato`, `Pedido` y `LineaPedido`, la app debería volver a compilar.
+Además aunque la carta cambie, **los platos nunca se borran**: cuando el restaurante retira un plato de la carta, simplemente lo marcamos como no disponible. Así, las líneas de los pedidos antiguos siguen apuntando a él y el historial puede mostrar su nombre. La regla `Deny` es una red de seguridad: si por error intentáramos borrar un plato que aparece en algún pedido, `save()` daría error en lugar de dejar el historial con líneas sin plato.
+
+Por último, para evitar errores de redondeo en los pedidos probablemente deberíamos usar el tipo `Decimal` para los precios, o guardar el precio como un entero en céntimos, pero así simplificamos la aplicación.
 
 
-!!! info "Dos decisiones para esta práctica"
-    Deja las relaciones opcionales y utiliza `Nullify` en las dos relaciones que salen de `LineaPedido`. Mantén los tipos escalares para los números y el booleano. Usaremos `Double` por sencillez. Para importes monetarios también puedes utilizar céntimos enteros o el tipo Decimal de Core Data, representado por `NSDecimalNumber`.
+Cuando tengas el modelo terminado, **descomenta el contenido de los tres archivos de la carpeta `Modelo`** (borra las líneas `/*` y `*/`). Ya deberían haberse generado las clases `Pedido`, `Plato` y `LineaPedido` y la app debería compilar, pero si no lo hace prueba a hacer un `File > Save` del modelo de datos o un `Product > Clean Build Folder...` seguido de un `Product > Build`.
+
 
 ## Importación concurrente y preferencias (0,50 puntos)
 
-### Arranca el servidor en tu Mac
+### El servidor web con la carta
 
-En esta práctica tú decides cuándo cambia la carta. Junto a la plantilla encontrarás la carpeta `servidor` con tres archivos JSON. En Terminal escribe `cd ` con un espacio al final, arrastra esa carpeta desde Finder y pulsa Intro. Ejecuta lo siguiente.
+La app descarga los platos de la carta de un servidor web. Para que tú puedas controlarla usaremos un servidor en tu propio Mac. Junto a la plantilla encontrarás la carpeta `servidor` con tres archivos JSON. En Terminal escribe `cd ` con un espacio al final, arrastra esa carpeta desde Finder para obtener la trayectoria hasta ella y pulsa Intro. Ejecuta lo siguiente.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Deja abierta esa terminal. Desde Safari del simulador abre [version.json](http://localhost:8000/version.json). Al principio verás este contenido.
-
-```json
-{"version": 1}
-```
-
-Cuando quieras publicar la carta modificada, cambia el 1 por un 2 con un editor de texto y guarda el archivo. No reinicies Python. En la app, desliza hacia abajo desde el principio de la lista. Para volver a la original repite el proceso con el 1. Al terminar la práctica, detén el servidor con Ctrl+C.
-
-!!! tip "Si no ves el JSON"
-    Un error 404 suele indicar que has arrancado el servidor en otra carpeta. Comprueba con `pwd` y `ls` que estás en la que contiene los tres JSON. Si el puerto está ocupado, comprueba si ya tienes el servidor abierto en otra terminal. En un iPhone físico, `localhost` sería el propio teléfono.
-
-En `Persistencia/ActualizadorCarta.swift` ya tienes la descarga del número de versión y de la carta correspondiente, `carta-v1.json` o `carta-v2.json`. El arranque y el gesto de actualización ya llaman a `actualizar(en:)`. Mientras no implementes el guardado verás un error provisional en la consola. Cada elemento tiene esta forma.
+Deja abierta esa terminal. Desde el navegador abre por ejemplo [carta-v1.json](http://localhost:8000/carta-v1.json) (http://localhost:8000/carta-v1.json). Cada plato tiene esta forma en el json:
 
 ```json
 {"codigo": 5, "nombre": "Pizza margarita", "descripcion": "Tomate, mozzarella fresca y albahaca. La de toda la vida", "precio": 8.5, "tipo": "Pizzas"}
 ```
 
-El código identifica al mismo plato entre versiones. La disponibilidad se deduce de su presencia en la carta. El actualizador ignora nuevas peticiones mientras hay una importación en curso.
+El código identifica al mismo plato entre versiones de la carta. La disponibilidad se deduce de su presencia en el archivo, los ya no disponibles no aparecen en el json.
+
+!!! tip "Si no ves el JSON"
+    Un error 404 suele indicar que has arrancado el servidor en otra carpeta. Comprueba con `pwd` y `ls` que estás en la que contiene los tres JSON. Si el puerto está ocupado, comprueba si ya tienes el servidor abierto en otra terminal. 
+
+La versión actual de la carta está en el archivo `version.json`. Ahora mismo es la 1, lo que quiere decir que el archivo con los platos es `carta-v1.json`. Cuando quieras publicar la carta modificada, cambia el 1 por un 2 en `version.json` con un editor de texto y guarda el archivo. No reinicies Python. En la app, para recargar la carta desliza hacia abajo desde el principio de la lista. Para volver a la original repite el proceso con el 1.
+
+
+En la plantilla, la importación de los platos se hace en `Persistencia/ActualizadorCarta.swift`. Aquí ya tienes implementado el *parseo* del número de versión y la lectura del json correspondiente, dentro del método `actualizar(en:)`. Este método se llama en el arranque de la app y cuando haces un *pull* de la carta para forzar el refresco. Lo que falta por hacer son dos cosas, guardar los datos leídos en Core Data y gestionar en las preferencias de usuario la versión actual de la carta (para saber si tenemos que actualizar datos o no).
 
 ### Guardar los platos
 
-Implementa `guardar(_:en:)` y retira el error provisional. Crea un contexto privado con `container.newBackgroundContext()`. Dentro de un único `try await contextoBg.perform { ... }` realiza estos pasos.
+Este método tiene que "fusionar" los platos que haya ahora mismo en Core Data con los de la carta actual. Inicialmente marcamos todos los que están ahora en Core Data como no disponibles. Y ahora recorremos la carta actual, si un plato ya está en Core Data (lo sabemos por el código) debemos actualizar los datos, ya que puede cambiar el precio, descripción e incluso el nombre y lo marcamos como disponible. Si no está en Core Data lo añadimos y también como disponible.  La primera vez que se ejecuta la app no habrá ningún plato en Core Data pero el procedimiento es el mismo.
 
-1. Consulta los platos almacenados y márcalos todos como no disponibles.
-2. Para cada dato recibido busca el objeto con el mismo código o crea uno si no existe.
-3. Copia sus cinco campos y márcalo como disponible. De este modo un plato retirado puede reaparecer sin perder sus relaciones.
-4. Ejecuta `try contextoBg.save()`. Deja que el error llegue a `actualizar(en:)`. El método auxiliar de la interfaz captura los errores y aquí necesitamos propagarlos.
+**Implementa el código de `guardar(_:en:)`** (elimina el `throw`). Este método recibe como primer parámetros los datos de los platos, que ya están leídos del JSON en un array de `structs` `DatosPlato` pero todavía no están guardados en Core Data, esa es tu misión. 
 
-!!! tip "Una sola consulta"
-    Puedes indexar los objetos de la consulta inicial por código dentro de `perform`. No pases objetos gestionados de un contexto a otro.
+Aunque son pocos platos, para no bloquear la interfaz lo mejor es hacerlo en un contexto en *background*. Crea un contexto de este tipo `contextoBg` con `container.newBackgroundContext()`. Dentro de un único `try await contextoBg.perform { ... }` realiza estos pasos.
 
-    ```swift
-    let porCodigo = Dictionary(existentes.map { ($0.codigo, $0) },
+1. Consulta los platos almacenados en Core Data y márcalos todos como no disponibles (crea una *fetch request* para los platos, obtenlos y con un bucle pon su campo disponible a `false`)
+2. Para cada plato leído del JSON (parámetro `platos`)  busca si en los almacenados en Core Data ya hay un plato con el mismo código o crea uno nuevo si no existe. Para buscar por código puedes usar un diccionario:
+
+```swift
+    //existentes serían los platos que hay ahora mismo en Core Data
+    let platosPorCodigo = Dictionary(existentes.map { ($0.codigo, $0) },
                                uniquingKeysWith: { primero, _ in primero })
+    //ahora si hay un plato con el código "cod" estaría en platosPorCodigo[cod]. 
+    //Si esto es nil, no hay un plato en Core Data con ese código 
+    //y tendrías que crearlo tú con Plato(context:)                         
     ```
+3. Copia sus cinco campos y márcalo como disponible.
+4. Ejecuta `try contextoBg.save()` para guardar los cambios. No hace falta que pongas `catch`aquí, deja que el error llegue a `actualizar(en:)`. Ese método ya los captura.
+   
+Aunque implementes correctamente este método los platos todavía no aparecerán en pantalla, si quieres comprobar que están leyéndose imprime algún dato en la consola con `print`.
 
-### Recordar la versión instalada
-
-Usa siempre la clave `ActualizadorCarta.claveVersion` y las preferencias estándar.
-
-1. En `actualizar(en:)`, antes de descargar la carta, lee la versión instalada de `UserDefaults.standard` con `integer(forKey:)`. El valor inicial es 0. Si coincide con la publicada, termina sin descargar los platos. Si son distintas, continúa incluso cuando la versión publicada sea menor.
-2. Guarda en las preferencias el número de versión solo después de que termine correctamente la escritura en Core Data. Si falla la red o el guardado, la próxima actualización debe volver a intentarlo.
-3. En `CartaView`, sustituye la constante provisional por una propiedad `@AppStorage` con valor inicial 0. El título ya usa esa propiedad.
-
-**Comprueba el resultado.** Antes de implementar la lista seguirás viendo la pizza de ejemplo. Comprueba el título y la consola. Con SimSim puedes abrir una terminal en los datos de la app y ejecutar lo siguiente.
+Puedes ver los datos en la base de datos de Core Data. Con SimSim puedes abrir una terminal en el directorio de datos de la app y ejecutar lo siguiente.
 
 ```bash
 cd "Library/Application Support"
 sqlite3 Restaurante.sqlite
 ```
 
-En SQLite, ejecuta la consulta y sal con `.quit`.
+En SQLite, ejecuta la consulta, deberían aparecer los platos que están en Core Data (sal con `.quit`).
 
 ```sql
-SELECT ZCODIGO, ZNOMBRE, ZPRECIO, ZDISPONIBLE FROM ZPLATO;
+SELECT * FROM ZPLATO;
 ```
+
+### Recordar la versión instalada
+
+Ahora mismo la carta se importa del servidor cada vez que arrancamos la app o hacemos el gesto de *pull-to-refresh* en la carta, pero no tiene sentido importarla si es la misma versión que ya tenemos. Podemos guardar el número de versión como una preferencia de usuario en la app, y solo importar la carta si el que está en el servidor no coincide.
+
+En `ActualizadorCarta` ya hay un valor `claveVersion` que puedes usar como nombre de la preferencia.
+
+!!! tip "Apuntes sobre preferencias"
+    Tienes más detalles sobre las preferencias de usuario en la sección 1.5 de los apuntes. En [Acceder a las preferencias](https://ottocol.github.io/pddm/persistencia_basica/1.4_preferencias/#preferencias-en-swiftui-appstorage) tienes cómo leerlas desde código Swift y en [Preferencias en SwiftUI](https://ottocol.github.io/pddm/persistencia_basica/1.4_preferencias/#preferencias-en-swiftui-appstorage) cómo acceder de forma sencilla desde una vista SwiftUI con `@AppStorage`. 
+
+
+1. En `actualizar(en:)`, antes de descargar la carta, lee la versión instalada de `UserDefaults.standard` con `integer(forKey:)`. El valor inicial es 0. Si coincide con la publicada, termina sin descargar los platos. Si son distintas, continúa.
+2. Guarda en las preferencias el número de versión solo después de que termine correctamente la escritura en Core Data. Si falla la red o el guardado, la próxima actualización debe volver a intentarlo.
+3. En `CartaView`, el título muestra la versión de la carta si no es 0, de momento es una constante `versionCarta` que vale 0 y por eso no aparece nada. Cambia la constante por variable, anótala con `@AppStorage` y la preferencia de usuario y debería aparecer en el título cuando se cargue.
+
+**Comprueba el resultado ejecutando la app en el simulador** El título debería cambiar a la versión actual de la carta. Todavía no verás los datos de los platos en pantalla, solo la pizza de ejemplo.
 
 ## La carta (0,40 puntos)
 
-Esta parte de la *app* es la que muestra los platos y nos permite añadirlos al pedido. Está en `CartaView`.
+Esta parte de la *app* es la que muestra los platos y nos permite buscar platos y añadirlos al pedido. Está en `CartaView`.
 
 ### Listado de platos
 
-**Muestra los platos disponibles agrupados en secciones según su tipo**, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para cada plato usa una `FilaPlato`, y borra la sección de ejemplo.
+En la línea 8 de `CartaView` **crea una `@SectionedFetchRequest` que muestre los platos agrupados en secciones según su tipo**, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para mostrar cada plato usa una `FilaPlato`, y borra la sección de ejemplo.
 
-Por ahora, en la acción de "Añadir" de cada fila basta con un `print` del nombre del plato.
+!!! tip "Consulta los apuntes"
+    Repasa el apartado ["Secciones"](https://ottocol.github.io/pddm/consultas/3_consultas_en_vistas/#secciones) para ver cómo crear un `@SectionedFetchRequest` y cómo mostar los datos con dos `ForEach` anidados.
 
-!!! info "Ayuda"
-    Repasa la sección "Consultas en las vistas" de la sesión de consultas, en particular el apartado sobre secciones.
+En el `List` sustituye el `Section` que hay ahora fijo en la plantilla por dos bucles `ForEach`anidados que vayan repitiendo `Section` y dentro de cada sección, la vista `FilaPlato`. Esta vista ya está implementada, y muestra los datos del plato con el formato adecuado y el botón para añadir al pedido. A `FilaPlato` tienes que pasarle los datos del plato (nombre, descripción, precio) y un bloque de código "alAñadir" que se ejecutará cuando pulses el botón "Añadir", de momento puedes pasarle `{ return true}` (así indicas que la acción ha tenido éxito y se ejecutará la pequeña animación del botón).
 
 ### Búsqueda de platos
 
-**Implementa la búsqueda de platos**: la barra de búsqueda ya está en la vista, conectada a la variable `textoBusqueda`. Deben mostrarse los platos disponibles cuyo nombre **o** descripción contenga el texto buscado, sin distinguir mayúsculas/minúsculas ni acentos. Si el texto está vacío, deben mostrarse todos los platos disponibles.
+**Implementa la búsqueda de platos**: la barra de búsqueda ya está en la vista, conectada a la variable `textoBusqueda`. Deben mostrarse los platos disponibles cuyo nombre o descripción contenga el texto buscado, sin distinguir mayúsculas/minúsculas ni acentos. Si el texto está vacío, deben mostrarse todos los platos disponibles.
 
-El predicado lo construiremos en el modelo, no en la vista: **implementa en `Plato+Extras.swift` la función `predicado(busqueda:)`**, que devuelve el predicado según el texto buscado:
+Seguimos dos pasos:
 
-- Si el texto está vacío, solo la condición de que el plato esté disponible.
-- Si no, esa condición combinada con la de búsqueda. Para combinar dos predicados con un "Y" lógico puedes usar `NSCompoundPredicate(andPredicateWithSubpredicates: [p1, p2])`.
+1. **Implementar la lógica de la búsqueda:** el predicado de búsqueda, como es parte de la lógica de negocio, lo construiremos en el modelo, no en la vista: implementa en `Plato+Extras.swift` la función `predicado(busqueda:)`, que devuelve un `NSPredicate` según el texto buscado:
 
-Usa esta función tanto en el predicado inicial de la consulta de la carta como al cambiar el texto buscado.
+!!! tip "Consulta los apuntes"
 
-Comprueba que las secciones se actualizan correctamente al buscar: si buscas "queso", solo deben aparecer las secciones que tengan algún plato que lo contenga.
+    En el apartado ["Operadores"](https://ottocol.github.io/pddm/consultas/1_predicados/#parametros) del tema de Consultas en Core Data, tienes ejemplos de cómo buscar con condiciones lógicas y parámetros.
 
-Opcionalmente, puedes retardar la búsqueda para que no se lance en cada pulsación de tecla, como hiciste en la aplicación de notas.
+- Si el texto de búsqueda está vacío (`isEmpty`) o son solo espacios/blancos (para obtener la cadena sin espacios/blancos puedes usar `trimmingCharacters(in: .whitespaces)`) devuelve un predicado que compruebe simplemente que el plato esté disponible.
+- Si no, un predicado que compruebe que el plato esté disponible y que el texto buscado aparezca en el nombre o en la descripción del plato.
+
+2. **Disparar la búsqueda en la pantalla de carta:**
+
+Al `.searchable` de `CartaView` añádele detrás la tarea a ejecutar cuando se escriba en la barra de búsqueda:
+
+```swift
+.searchable(text: $textoBusqueda, prompt: "Buscar platos")
+.task(id: textoBusqueda) {
+    //búsqueda retardada: si se escribe otra letra antes de 0.3 s,
+    //esta tarea se cancela y empieza otra
+    try? await Task.sleep(for: .milliseconds(300))
+    if Task.isCancelled { return }
+    //Cambia "platos" por COMO HAYAS LLAMADO A LA VARIABLE del @SectionedFetchRequest
+    platos.nsPredicate = Plato.predicado(busqueda: textoBusqueda)
+}
+```
+
+Comprueba que los datos se actualizan correctamente al buscar, mostrando solo los que cumplen la condición.
 
 ## El pedido actual (0,75 puntos)
 
@@ -174,7 +206,7 @@ Opcionalmente, puedes retardar la búsqueda para que no se lance en cada pulsaci
 
 La forma más sencilla de guardar el pedido que el usuario está haciendo en cada momento (el "pedido actual") sería tenerlo en memoria. Pero esto tiene un problema: si el usuario cierra la app mientras está haciendo el pedido, lo pierde.
 
-Aquí lo haremos de otra forma: **el pedido actual es el `Pedido` que no tiene fecha**. Mientras el usuario va añadiendo platos, el pedido está guardado en Core Data sin fecha; al realizarlo, le pondremos la fecha y pasará a ser un pedido realizado. Así, el pedido actual se conserva aunque se cierre la app, y para encontrarlo basta con una consulta: el pedido cuya fecha es `nil`.
+Así que lo haremos de otra forma: **el pedido actual es el `Pedido` que no tiene fecha**. Mientras el usuario va añadiendo platos, el pedido está guardado en Core Data sin fecha; al realizarlo, le pondremos la fecha y pasará a ser un pedido realizado. Así, el pedido actual se conserva aunque se cierre la app, y para encontrarlo basta con una consulta: el pedido cuya fecha es `nil`.
 
 ### La lógica del pedido
 
@@ -188,7 +220,8 @@ extension Pedido {
     //busca el pedido actual y, si no hay ninguno, lo crea
     static func actual(en contexto: NSManagedObjectContext) throws -> Pedido
     //añade una unidad del plato al pedido
-    func añadir(_ plato: Plato)
+    func añadir(_ plato: Plato) -> Bool
+    func eliminar(_ linea: LineaPedido)
     //pone los datos de entrega y la fecha actual
     func realizar(direccion: String, telefono: String)
     //las líneas del pedido, ordenadas por el nombre del plato
@@ -213,7 +246,7 @@ En `actual(en:)` utiliza `try` para propagar los errores de consulta. Crea un pe
 
 Algunos detalles:
 
-- `añadir(_:)`: si el plato **ya está** en el pedido, incrementa en 1 la cantidad de su línea hasta un máximo de 100. Conserva su precio inicial incluso si cambia la carta entre dos pulsaciones. Si no, **crea una nueva `LineaPedido`** con cantidad 1, **copia el precio del plato** y asóciala con el plato y con el pedido. Para crear la línea en el mismo contexto que el pedido, usa `LineaPedido(context: managedObjectContext!)`.
+- `añadir(_:)` devuelve `true` al añadir una unidad y `false` si ya hay 100. Si el plato **ya está** en el pedido, incrementa en 1 la cantidad de su línea hasta un máximo de 100. Conserva su precio inicial incluso si cambia la carta entre dos pulsaciones. Si no, **crea una nueva `LineaPedido`** con cantidad 1, **copia el precio del plato** y asóciala con el plato y con el pedido. Para crear la línea en el mismo contexto que el pedido, usa `LineaPedido(context: managedObjectContext!)`.
 - `total` y `numPlatos` se calculan a partir de las líneas, y el total usa **el precio de cada línea**, no el del plato.
 - Recuerda: ninguna de estas funciones guarda el contexto.
 
@@ -236,12 +269,19 @@ En la acción del botón "Añadir" de cada fila de la carta, **añade el plato a
 ```swift
 do {
     let pedido = try Pedido.actual(en: contexto)
-    pedido.añadir(plato)
-    contexto.guardar()
+    guard pedido.añadir(plato) else { return false }
+    return contexto.guardar()
 } catch {
     print(error)
+    return false
 }
 ```
+
+La animación ya está implementada en `FilaPlato`. La clausura debe devolver `true` solo cuando se haya guardado la unidad. Prueba a subir la cantidad a 100 en el pedido y pulsa de nuevo «Añadir» en la carta. El icono debe quedarse quieto y la cantidad debe seguir en 100.
+
+### Contador de la pestaña
+
+Cuando hayas implementado `actualRequest` y `numPlatos`, descomenta el bloque de `actualizarContador()` en `ContentView.swift`. El contador ya está programado. Al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Pulsa dos veces «Añadir» en un mismo plato sin salir de la carta. En la pestaña «Tu pedido» debe aparecer un 2 aunque solo haya una línea. Al llegar a cero, el contador desaparece.
 
 ### Mostrar el pedido actual
 
@@ -301,11 +341,16 @@ Comprueba que si añades platos en la carta y cambias a la pestaña "Tu pedido",
 !!! warning "¿Por qué dos vistas?"
     Podría parecer más sencillo hacer una sola vista que consultara directamente las líneas del pedido actual, con el predicado `pedido.fecha == nil`. Pero no funcionaría bien: una consulta de líneas no garantiza que se actualice al cambiar únicamente un objeto relacionado. Al realizar el pedido cambia la fecha del `Pedido`, pero las `LineaPedido` no cambian, así que la consulta de líneas no se volvería a evaluar y las líneas seguirían en pantalla. En cambio, una consulta de pedidos sí se entera de que el pedido ha cambiado de fecha.
 
-### Cambiar la cantidad de un plato
+### Modificar cantidades y eliminar platos
 
-Cuando el usuario cambia la cantidad con el `Stepper` de una fila, se ejecuta la clausura que se le pasa a `FilaLinea` con la nueva cantidad. Convierte entre `Int16` en el modelo e `Int` en la fila. **Actualiza la cantidad de la línea de pedido correspondiente y guarda el contexto**. El total debe actualizarse automáticamente.
+En `FormularioPedido`, conserva el modificador `.swipeActions` de la fila de ejemplo al construir el `ForEach`. El usuario puede quitar un plato de dos maneras.
 
-> Para simplificar, la cantidad solo se puede mover entre 1 y 100: no se puede bajar a 0 para eliminar el plato.
+- Con el `Stepper`, bajar de una unidad a cero. Si la nueva cantidad está entre 1 y 100, convierte el `Int` a `Int16`, actualiza la línea y guarda el contexto. Si llega a 0, llama a `eliminarLinea(linea)` sin guardar una cantidad cero.
+- Deslizar la fila hacia la izquierda y pulsar «Eliminar». Llama al mismo método para retirar todas las unidades del plato de golpe.
+
+Implementa la regla de negocio en `Pedido.eliminar(_:)`. Si quedan otras líneas, borra solo la seleccionada. Si es la última, elimina el pedido y deja que la regla `Cascade` borre su línea. Conserva el objeto `Plato` de la carta.
+
+Descomenta y completa `eliminarLinea(_:)` en el formulario. Llama al método del pedido, guarda el contexto y, si el guardado tiene éxito, limpia `mensaje` para que no reaparezca una confirmación anterior. Comprueba el total y el contador después de cada operación.
 
 ### Realizar y cancelar el pedido
 
@@ -332,8 +377,10 @@ Para reproducir los recuentos iniciales, empieza con la app recién instalada y 
 | Arranca con la v1 y desliza para actualizar sin cambios | 20 platos disponibles en 6 secciones. En la segunda consulta solo se pide `version.json` |
 | Busca «queso» y después «tiramisu» | Tres coincidencias y después una. Limpia la búsqueda |
 | Añade dos veces el entrecot y reinicia | Una línea con dos unidades, 37,00 € en total |
-| Cambia la cantidad a tres y cancela | El total pasa a 55,50 € y después desaparecen el pedido y sus líneas |
-| Pide un entrecot y una Hamburguesa Royal y confirma | El historial muestra 38,40 € |
+| Añade una hamburguesa y desliza el entrecot para eliminarlo | El contador pasa de 3 a 1 y quedan 19,90 € |
+| Baja la hamburguesa a cero | Desaparecen el contador y el pedido. La carta conserva ambos platos |
+| Añade un entrecot, sube a tres y cancela | El total pasa a 55,50 € y después desaparecen el contador, el pedido y sus líneas |
+| Pide un entrecot y una Hamburguesa Royal y confirma | El historial muestra 38,40 € y el contador desaparece |
 | Guarda `{"version": 2}` y desliza para actualizar | 22 platos almacenados y 20 disponibles. El entrecot cuesta 19,50 € y la hamburguesa desaparece de la carta |
 | Abre el detalle del pedido anterior | Sigue sumando 38,40 € e incluye la hamburguesa retirada |
 | Reinicia, vuelve a escribir `{"version": 1}` y desliza para actualizar | Al reiniciar se conserva la v2. Al volver a la v1 reaparece la hamburguesa |
@@ -346,9 +393,8 @@ Entrega el proyecto y responde brevemente a estas preguntas. Indica qué observa
 3. ¿Por qué guardamos la versión después de guardar los platos? ¿Qué podría ocurrir si fallase el guardado y ya hubiéramos cambiado la preferencia?
 4. Si borráramos la hamburguesa en lugar de retirarla, ¿qué ocurriría con la línea y el total del pedido antiguo con `Nullify`? ¿Y con `Cascade`?
 
-### Ampliaciones opcionales
+### Ampliación opcional
 
-- Permite eliminar una línea y decide qué hacer cuando se quite la última.
 - Impide confirmar un pedido que incluya platos retirados. Identifica las líneas afectadas y permite quitarlas. Comprueba qué vista observa los cambios de `Plato.disponible`.
 
 ### Para pensar
