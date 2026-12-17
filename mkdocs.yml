@@ -40,6 +40,8 @@ nav:
      - 6.4 Migraciones ligeras: 'migraciones/4_migraciones_ligeras.md'
      - 6.5 Migraciones pesadas: 'migraciones/5_migraciones_pesadas.md'   
      - 6.6 Ejercicios: 'migraciones/6_ejercicios.md' 
+  - Tema 7. Miniproyecto:
+     - Enunciado del miniproyecto. App Restaurante: 'miniproyecto/miniproyecto.md'    
 
 
 theme:
