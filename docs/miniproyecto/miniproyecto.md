@@ -65,9 +65,10 @@ Cada entidad debe tener las siguientes propiedades y relaciones
 
 
 !!! info "Decisiones tomadas en el modelo de datos"
-Algunas de estas decisiones tienen que ver con que la carta **cambia con el tiempo**: el restaurante sube precios, añade platos y retira otros. Pero los pedidos ya realizados son un registro de lo que pasó, y no deberían cambiar. Por eso guardamos el precio en cada línea de pedido.
 
-Además aunque la carta cambie, **los platos nunca se borran**: cuando el restaurante retira un plato de la carta, simplemente lo marcamos como no disponible. Así, las líneas de los pedidos antiguos siguen apuntando a él y el historial puede mostrar su nombre. La regla `Deny` es una red de seguridad: si por error intentáramos borrar un plato que aparece en algún pedido, `save()` daría error en lugar de dejar el historial con líneas sin plato.
+    Algunas de estas decisiones tienen que ver con que la carta **cambia con el tiempo**: el restaurante sube precios, añade platos y retira otros. Pero los pedidos ya realizados son un registro de lo que pasó, y no deberían cambiar. Por eso guardamos el precio en cada línea de pedido.
+
+    Además aunque la carta cambie, **los platos nunca se borran**: cuando el restaurante retira un plato de la carta, simplemente lo marcamos como no disponible. Así, las líneas de los pedidos antiguos siguen apuntando a él y el historial puede mostrar su nombre. La regla `Deny` es una red de seguridad: si por error intentáramos borrar un plato que aparece en algún pedido, `save()` daría error en lugar de dejar el historial con líneas sin plato.
 
 Por último, para evitar errores de redondeo en los pedidos probablemente deberíamos usar el tipo `Decimal` para los precios, o guardar el precio como un entero en céntimos, pero así simplificamos la aplicación.
 
@@ -113,13 +114,13 @@ Aunque son pocos platos, para no bloquear la interfaz lo mejor es hacerlo en un 
 2. Para cada plato leído del JSON (parámetro `platos`)  busca si en los almacenados en Core Data ya hay un plato con el mismo código o crea uno nuevo si no existe. Para buscar por código puedes usar un diccionario:
 
 ```swift
-    //existentes serían los platos que hay ahora mismo en Core Data
-    let platosPorCodigo = Dictionary(existentes.map { ($0.codigo, $0) },
-                               uniquingKeysWith: { primero, _ in primero })
-    //ahora si hay un plato con el código "cod" estaría en platosPorCodigo[cod]. 
-    //Si esto es nil, no hay un plato en Core Data con ese código 
-    //y tendrías que crearlo tú con Plato(context:)                         
-    ```
+//existentes serían los platos que hay ahora mismo en Core Data
+let platosPorCodigo = Dictionary(existentes.map { ($0.codigo, $0) },
+                           uniquingKeysWith: { primero, _ in primero })
+//ahora si hay un plato con el código "cod" estaría en platosPorCodigo[cod]. 
+//Si esto es nil, no hay un plato en Core Data con ese código 
+//y tendrías que crearlo tú con Plato(context:)                         
+```
 3. Copia sus cinco campos y márcalo como disponible.
 4. Ejecuta `try contextoBg.save()` para guardar los cambios. No hace falta que pongas `catch`aquí, deja que el error llegue a `actualizar(en:)`. Ese método ya los captura.
    
@@ -159,6 +160,8 @@ En `ActualizadorCarta` ya hay un valor `claveVersion` que puedes usar como nombr
 Esta parte de la *app* es la que muestra los platos y nos permite buscar platos y añadirlos al pedido. Está en `CartaView`.
 
 ### Listado de platos
+
+> Si quieres que la *preview* de Xcode muestre datos de prueba en esta pantalla cuando implementes el listado, ve al archivo `Persistence` y descomenta el código que está comentado, y que crea datos de prueba para esta y otras pantallas.
 
 En la línea 8 de `CartaView` **crea una `@SectionedFetchRequest` que muestre los platos agrupados en secciones según su tipo**, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para mostrar cada plato usa una `FilaPlato`, y borra la sección de ejemplo.
 
@@ -210,92 +213,119 @@ Así que lo haremos de otra forma: **el pedido actual es el `Pedido` que no tien
 
 ### La lógica del pedido
 
-**Implementa en las extensiones de `Modelo`** lo que tiene que ver con los pedidos. En la plantilla tienes estas declaraciones, con un `//TODO` en cada una:
-
-```swift
-extension Pedido {
-    //las consultas que usarán las vistas
-    static var actualRequest: NSFetchRequest<Pedido>      //el pedido sin fecha
-    static var realizadosRequest: NSFetchRequest<Pedido>  //los que tienen fecha, del más reciente al más antiguo
-    //busca el pedido actual y, si no hay ninguno, lo crea
-    static func actual(en contexto: NSManagedObjectContext) throws -> Pedido
-    //añade una unidad del plato al pedido
-    func añadir(_ plato: Plato) -> Bool
-    func eliminar(_ linea: LineaPedido)
-    //pone los datos de entrega y la fecha actual
-    func realizar(direccion: String, telefono: String)
-    //las líneas del pedido, ordenadas por el nombre del plato
-    var lineas: Set<LineaPedido>
-    var lineasOrdenadas: [LineaPedido]
-    //el importe total y el número de platos (sumando las cantidades)
-    var total: Double
-    var numPlatos: Int
-}
-
-extension LineaPedido {
-    //las líneas de un pedido, ordenadas por el nombre del plato
-    static func request(de pedido: Pedido) -> NSFetchRequest<LineaPedido>
-    //el nombre del plato, o "" si no tiene
-    var nombrePlato: String
-    //cantidad * precio
-    var importe: Double
-}
-```
-
-En `actual(en:)` utiliza `try` para propagar los errores de consulta. Crea un pedido únicamente si la consulta funciona y no encuentra ninguno.
+**En la carpeta `Modelo` queda lógica de negocio de los pedidos por implementar** (`Pedido+Extras`). En la plantilla tienes ya algunos métodos implementados para que no gastes tanto tiempo, **los que tienes que implementar tienen un `//TODO:`**.
 
 Algunos detalles:
 
-- `añadir(_:)` devuelve `true` al añadir una unidad y `false` si ya hay 100. Si el plato **ya está** en el pedido, incrementa en 1 la cantidad de su línea hasta un máximo de 100. Conserva su precio inicial incluso si cambia la carta entre dos pulsaciones. Si no, **crea una nueva `LineaPedido`** con cantidad 1, **copia el precio del plato** y asóciala con el plato y con el pedido. Para crear la línea en el mismo contexto que el pedido, usa `LineaPedido(context: managedObjectContext!)`.
-- `total` y `numPlatos` se calculan a partir de las líneas, y el total usa **el precio de cada línea**, no el del plato.
-- Recuerda: ninguna de estas funciones guarda el contexto.
-
-!!! info "Ayuda"
-    - La relación `lineasPedido` es de tipo `NSSet?`. Para trabajar con ella en Swift, conviértela en un `Set`:
-
-        ```swift
-        let lineas = lineasPedido as? Set<LineaPedido> ?? []
-        ```
-
-        Usa `lineas` para buscar y calcular los totales. Reserva `lineasOrdenadas` para presentar los datos.
-
-    - Para ordenar las líneas por el nombre de su plato en una consulta, puedes usar `NSSortDescriptor(key: "plato.nombre", ascending: true)`.
-    - Las consultas que use una `@FetchRequest` deben tener `sortDescriptors`, aunque solo vayan a devolver un objeto. Si no, la app fallará al mostrar la vista.
+- Ninguna de estas funciones guarda el contexto de persistencia. Lo tendrán que guardar quien las llame.
+- Si necesitas el contexto de persistencia en alguna función y no te lo pasan como parámetro puedes usar `managedObjectContext`, que se define en la clase base.
+- Las consultas que use una `@FetchRequest` deben tener `sortDescriptors`, aunque solo vayan a devolver un objeto. Si no, la app fallará al mostrar la vista.
+- Para ordenar las líneas por el nombre de su plato en una consulta, puedes usar `NSSortDescriptor(key: "plato.nombre", ascending: true)`.
 
 ### Añadir un plato al pedido
 
-En la acción del botón "Añadir" de cada fila de la carta, **añade el plato al pedido actual y guarda el contexto**. Si la consulta falla, muestra el error en la consola.
-
-```swift
-do {
-    let pedido = try Pedido.actual(en: contexto)
-    guard pedido.añadir(plato) else { return false }
-    return contexto.guardar()
-} catch {
-    print(error)
-    return false
-}
-```
+En `CartaView`, la acción del botón "Añadir" de momento solo devolvía `true`. Implementa ahora código que **añada el plato al pedido actual y guarde el contexto**. Recuerda que en la extensión de Pedido has implementado la consulta `actual` para obtener el pedido actual. Si la consulta falla, muestra el error en la consola. 
 
 La animación ya está implementada en `FilaPlato`. La clausura debe devolver `true` solo cuando se haya guardado la unidad. Prueba a subir la cantidad a 100 en el pedido y pulsa de nuevo «Añadir» en la carta. El icono debe quedarse quieto y la cantidad debe seguir en 100.
 
 ### Contador de la pestaña
 
-Cuando hayas implementado `actualRequest` y `numPlatos`, descomenta el bloque de `actualizarContador()` en `ContentView.swift`. El contador ya está programado. Al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Pulsa dos veces «Añadir» en un mismo plato sin salir de la carta. En la pestaña «Tu pedido» debe aparecer un 2 aunque solo haya una línea. Al llegar a cero, el contador desaparece.
+Cuando en `Pedido+Extras` hayas implementado  `actualRequest` y `numPlatos`, descomenta el código  de la función `actualizarContador()` en `ContentView.swift`. El contador ya está implementado, y al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Si pulsas dos veces «Añadir» en un mismo plato sin salir de la carta, en el carrito de la pestaña «Tu pedido» debe aparecer un 2 aunque de momento solo se vea una línea.
 
-### Mostrar el pedido actual
+### El formulario del pedido, paso a paso
 
-La pestaña del pedido actual tiene dos vistas:
+> Nota: esta es probablemente la parte más compleja de la *app*, por eso vamos a hacerla muy poco a poco.
 
-- `PedidoActualView` es la pestaña en sí. Debe consultar el pedido actual (usando `Pedido.actualRequest`) y, si existe, mostrar un `FormularioPedido` con él. Si no existe, debe mostrar la vista `pedidoVacio`, que ya está hecha.
-- `FormularioPedido` recibe el pedido y muestra sus líneas, el total y los datos de entrega. Debe consultar las líneas de ese pedido (usando `LineaPedido.request(de:)`) y mostrar una `FilaLinea` por cada una (borra la de ejemplo). En la propiedad `total` de la vista, devuelve el total del pedido.
+En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no hemos añadido ningún plato, veremos la pantalla de pedido vacío.
 
-### ¿Dónde guardamos la confirmación?
+**Punto de partida.** En `PedidoActualView`, utiliza `Pedido.actualRequest` que definiste en `Pedido+Extras` para consultar el pedido en curso. En la línea 6 sustituye el `//TODO` por un `@FetchRequest`. Aquí tienes el código. Fijate que aunque la consulta devuelve un array en realidad actual solo puede haber uno.
 
-Al cancelar o realizar un pedido, el formulario desaparece. El mensaje debe seguir visible. ¿Cómo puede el formulario modificar el mensaje que conserva la vista padre?
+```swift
+@FetchRequest(fetchRequest: Pedido.actualRequest, animation: .default)
+private var pedidos: FetchedResults<Pedido>
+```
 
-!!! note "Nuevo en SwiftUI · `@Binding`"
-    Una variable `@State` pertenece a la vista que la declara. Cuando una subvista necesita leer **y modificar** una variable de estado de otra vista, la declara con `@Binding`: no guarda un valor propio, sino una "conexión" con la variable de la otra vista. Es lo mismo que hacen `TextField` o `Stepper` cuando les pasamos `$texto`, pero en una vista nuestra.
+Dentro del `Group`, si la consulta devuelve algún pedido, muestra `FormularioPedido()` sin pasarle nada todavía. En caso contrario muestra `pedidoVacio`. Conserva la propiedad `@State` llamada `mensaje` en la vista padre. Volveremos a ella en el último paso.
+
+Comprueba que, al añadir el primer plato desde la carta, la pestaña «Tu pedido» pasa de estar vacía a mostrar el formulario de ejemplo. A partir de aquí podrás probar cada cambio por separado.
+
+!!! tip "Cómo probar el formulario"
+    La preview de `FormularioPedido` muestra la vista padre, que se ocupa de crear el formulario. Así podrás cambiar los parámetros del formulario sin retocar la preview. Si el contexto de la preview está vacío, verás «Tu pedido está vacío». Para probar con los platos que añadas desde la carta, ejecuta la app en el simulador.
+
+#### 1. Pasar el pedido y mostrar su total
+
+Declara en `FormularioPedido` una propiedad `let pedido: Pedido`. En la propiedad calculada `total`, sustituye el cero provisional por el total del pedido.
+
+En `PedidoActualView`, usa `if let pedido = pedidos.first` para obtener el pedido de la consulta y pásaselo al formulario.
+
+```swift
+FormularioPedido(pedido: pedido)
+```
+
+Por ahora Swift genera el inicializador que necesitas. Deja la fila de ejemplo tal como está.
+
+**Comprueba** que el total corresponde a los platos que has añadido aunque la fila siga mostrando «Plato de ejemplo». 
+
+#### 2. Mostrar los platos a través de la relación
+
+Ya tienes el pedido. ¿Cómo puedes llegar desde él a sus líneas?
+
+En la sección «Platos», coloca la `FilaLinea` de ejemplo dentro de un `ForEach` que recorra `pedido.lineasOrdenadas`. Sustituye el nombre y la cantidad de ejemplo por los valores de cada línea. La fila espera un `Int` y la cantidad está almacenada como `Int16`. Conserva tanto el `print` como el modificador `.swipeActions` de cada fila.
+
+**Comprueba** que dos unidades del mismo plato aparecen en una sola fila. Pulsa «+» y observa la consola. De momento la fila comunica la cantidad solicitada y el formulario se limita a imprimirla.
+
+#### 3. Guardar un cambio de cantidad
+
+En la clausura de `FilaLinea`, sustituye el `print` por el código que asigna la nueva cantidad a la línea y guarda el contexto con `contexto.guardar()`. Convierte el valor a `Int16`. De momento procesa solo cantidades entre 1 y 100. Resolveremos el caso del cero en el paso 5.
+
+**Haz un experimento.** Pulsa «+» una vez. ¿Cambian en pantalla la cantidad y el total? Cierra la app y vuelve a ejecutarla. ¿Qué cantidad se ha guardado?
+
+Son dos comprobaciones distintas. La escritura puede haber tenido éxito aunque la pantalla aún muestre el valor anterior. También es posible que otro cambio, como la actualización del contador de la pestaña, haya provocado que se vuelva a dibujar la vista.
+
+#### 4. Conseguir que el formulario observe las líneas
+
+La propiedad `pedido.lineasOrdenadas`, que utiliza la relación `lineasPedido`, nos ha permitido obtener las líneas. Al pasar de dos entrecots a tres, ¿ha cambiado el conjunto de líneas que pertenecen al pedido? Sigue siendo el mismo. Lo que ha cambiado es la propiedad `cantidad` de una de ellas.
+
+Queremos que el formulario se actualice al modificarse una línea y vuelva a calcular el total. Para ello utilizaremos una consulta de `LineaPedido` que observe las líneas del pedido que estamos mostrando.
+
+1. Declara en el formulario `@FetchRequest private var lineas: FetchedResults<LineaPedido>`.
+2. Ahora sí necesitas escribir un `init(pedido: Pedido)`. Guarda el argumento en `self.pedido` e inicializa `_lineas` con un `FetchRequest` construido a partir de `LineaPedido.request(de: pedido)`. Repasa el apartado «Consultas que dependen de un parámetro».
+3. En el `ForEach`, sustituye `pedido.lineasOrdenadas` por `lineas`. Conserva el código de cada fila y sigue obteniendo el total de `pedido.total`.
+
+**Comprueba** que al pulsar «+» y «−» se actualizan la cantidad y el total sin salir de la pestaña.
+
+!!! info "¿Por qué hay dos consultas?"
+    La vista padre observa los pedidos para saber cuándo debe aparecer o desaparecer el formulario. El formulario observa las líneas para saber cuándo debe actualizar las cantidades y el total. Al confirmar un pedido cambia su fecha. Al aumentar una cantidad cambia una línea.
+
+#### 5. Quitar un plato del pedido
+
+El usuario puede pulsar «−» cuando queda una sola unidad o deslizar la fila hacia la izquierda y pulsar «Eliminar» para quitar todas las unidades de golpe. Ambas acciones deben llamar al mismo método del formulario.
+
+- Descomenta `eliminarLinea(_:)`. Llama a `pedido.eliminar(linea)` y guarda el contexto. Comprueba que has implementado en la extensión de `Pedido` la regla de la última línea. Si es la única, se elimina el pedido y la regla `Cascade` se encarga de la línea. Si quedan otras, elimina únicamente la seleccionada.
+- Cuando el `Stepper` proponga cero, llama a `eliminarLinea(_:)` en lugar de guardar una línea con cantidad cero.
+- Llama también a ese método desde el botón «Eliminar» de `.swipeActions`.
+
+**Comprueba** que puedes quitar un plato con varias unidades de un solo gesto. Quita el último con «−». Debe aparecer la vista de pedido vacío y los platos deben seguir en la carta.
+
+#### 6. Realizar y cancelar el pedido
+
+Completa los dos métodos de los botones del formulario. Deja los mensajes para el siguiente paso.
+
+- En `realizarPedido()`, llama a `pedido.realizar(direccion:telefono:)` con los datos escritos en los campos y guarda el contexto. ¿Por qué deja de devolver este pedido la consulta de la vista padre?
+- En `cancelarPedido()`, elimina el pedido del contexto y guarda. Comprueba que se han borrado también sus líneas.
+
+**Comprueba** que las dos acciones hacen desaparecer el formulario. Crea otro pedido y verifica que los campos de entrega empiezan vacíos. Tanto si confirmas como si cancelas, hasta ahora ves exactamente la misma pantalla. ¿Cómo podríamos indicarle al usuario qué acaba de ocurrir?
+
+#### 7. Mostrar la confirmación con `@Binding`
+
+Cuando termina la operación, el formulario desaparece. Si guardáramos la confirmación en un `@State` del propio formulario, ¿qué vista quedaría para mostrarla?
+
+La vista que sigue en pantalla es `PedidoActualView`. Por eso ya tiene un `@State private var mensaje = ""` que utiliza en `pedidoVacio`. El problema es que los botones que deben cambiar ese mensaje están en la vista hija.
+
+!!! note "Una variable de estado, dos vistas"
+    Ya has utilizado un *binding* al escribir `TextField("Dirección", text: $direccion)`. El campo de texto puede modificar la dirección que pertenece al formulario. Ahora vas a construir tú una vista que recibe un *binding*.
+
+    En este ejemplo, `Padre` conserva el volumen y `ControlVolumen` puede modificarlo.
 
     ```swift
     struct Padre: View {
@@ -304,7 +334,6 @@ Al cancelar o realizar un pedido, el formulario desaparece. El mensaje debe segu
         var body: some View {
             VStack {
                 Text("Volumen: \(volumen)")
-                //le pasamos el binding con $
                 ControlVolumen(volumen: $volumen)
             }
         }
@@ -315,13 +344,13 @@ Al cancelar o realizar un pedido, el formulario desaparece. El mensaje debe segu
 
         var body: some View {
             Button("Subir") {
-                volumen += 1   //modifica la variable de Padre, que se redibuja
+                volumen += 1
             }
         }
     }
     ```
 
-    Si la subvista tiene su propio inicializador, el parámetro es de tipo `Binding<Int>` y se asigna a la propiedad con un guion bajo delante, igual que hacíamos con `_mensajes = FetchRequest(...)`:
+    Si escribes tú el inicializador de `ControlVolumen`, recibe la conexión con la variable del padre. El guion bajo permite inicializar el propio *binding*, igual que antes inicializaste la consulta con `_lineas`.
 
     ```swift
     init(volumen: Binding<Int>) {
@@ -329,38 +358,14 @@ Al cancelar o realizar un pedido, el formulario desaparece. El mensaje debe segu
     }
     ```
 
-    Sustituye el `@State` provisional de `mensaje` en `FormularioPedido` por un `@Binding` de tipo `String`. Conserva el `@State` de `PedidoActualView` y pasa `$mensaje` desde allí. Recuerda que el mensaje tiene que vivir en la vista padre porque, al realizar o cancelar el pedido, el formulario desaparece y es la vista padre la que lo muestra.
+Aplica el ejemplo al mensaje de confirmación.
 
-!!! info "Ayuda"
-    Para `FormularioPedido` tendrás que crear la consulta en el inicializador, como se explica en el apartado "Consultas que dependen de un parámetro" de la sesión de consultas. Además del pedido, el inicializador tendrá que recibir el *binding* del mensaje, y asignarlo a `_mensaje`. Al cambiar el inicializador, la `#Preview` de `FormularioPedido` dejará de compilar: bórrala (o, si quieres, crea un pedido de ejemplo en `PersistenceController.preview` y adáptala para usarlo).
+1. Declara `@Binding var mensaje: String` en `FormularioPedido`. Mantén el `@State` de la vista padre.
+2. Añade el parámetro `mensaje: Binding<String>` al inicializador del paso 4 y asigna `_mensaje = mensaje`. Conserva las inicializaciones de `pedido` y `_lineas`.
+3. En la vista padre, crea el formulario con `FormularioPedido(pedido: pedido, mensaje: $mensaje)`.
+4. Utiliza el resultado de la llamada a `contexto.guardar()` que ya tienes en cada operación. Solo si devuelve `true`, asigna «¡Tu pedido está en camino!» al realizar el pedido, «Pedido cancelado» al cancelarlo o una cadena vacía al eliminar una línea. Así evitarás que reaparezca una confirmación antigua.
 
-    Al crear el `FormularioPedido` en `PedidoActualView`, añádele el modificador `.id(pedido.objectID)`. Así, cuando se realice un pedido y se cree otro nuevo, SwiftUI lo tratará como una vista distinta y empezará con los datos de entrega vacíos.
-
-Comprueba que si añades platos en la carta y cambias a la pestaña "Tu pedido", aparecen, sin que hayas tenido que escribir código para actualizar la lista.
-
-!!! warning "¿Por qué dos vistas?"
-    Podría parecer más sencillo hacer una sola vista que consultara directamente las líneas del pedido actual, con el predicado `pedido.fecha == nil`. Pero no funcionaría bien: una consulta de líneas no garantiza que se actualice al cambiar únicamente un objeto relacionado. Al realizar el pedido cambia la fecha del `Pedido`, pero las `LineaPedido` no cambian, así que la consulta de líneas no se volvería a evaluar y las líneas seguirían en pantalla. En cambio, una consulta de pedidos sí se entera de que el pedido ha cambiado de fecha.
-
-### Modificar cantidades y eliminar platos
-
-En `FormularioPedido`, conserva el modificador `.swipeActions` de la fila de ejemplo al construir el `ForEach`. El usuario puede quitar un plato de dos maneras.
-
-- Con el `Stepper`, bajar de una unidad a cero. Si la nueva cantidad está entre 1 y 100, convierte el `Int` a `Int16`, actualiza la línea y guarda el contexto. Si llega a 0, llama a `eliminarLinea(linea)` sin guardar una cantidad cero.
-- Deslizar la fila hacia la izquierda y pulsar «Eliminar». Llama al mismo método para retirar todas las unidades del plato de golpe.
-
-Implementa la regla de negocio en `Pedido.eliminar(_:)`. Si quedan otras líneas, borra solo la seleccionada. Si es la última, elimina el pedido y deja que la regla `Cascade` borre su línea. Conserva el objeto `Plato` de la carta.
-
-Descomenta y completa `eliminarLinea(_:)` en el formulario. Llama al método del pedido, guarda el contexto y, si el guardado tiene éxito, limpia `mensaje` para que no reaparezca una confirmación anterior. Comprueba el total y el contador después de cada operación.
-
-### Realizar y cancelar el pedido
-
-- Al pulsar "Realizar pedido", llama a `realizar(direccion:telefono:)` y guarda el contexto. Como el pedido ya tiene fecha, deja de ser el pedido actual, y en la pestaña debe aparecer la vista de pedido vacío con el mensaje "¡Tu pedido está en camino!". El siguiente plato que se añada creará un pedido nuevo.
-- Al pulsar "Cancelar pedido", borra el pedido actual de Core Data y guarda el contexto. Si la regla de borrado en cascada está puesta correctamente, al borrar un pedido deberían borrarse automáticamente todas sus líneas.
-
-Asigna el mensaje solo si `contexto.guardar()` devuelve `true`. Al cancelar, el mensaje será «Pedido cancelado». La dirección y el teléfono son estado local hasta confirmar el pedido.
-
-Comprueba que si añades platos al pedido, detienes la app y la vuelves a ejecutar, el pedido actual sigue ahí.
-
+**Prueba final.** Confirma un pedido, cancela otro y vacía un tercero quitando la última línea. Debes ver sucesivamente el mensaje de envío, el de cancelación y la invitación a añadir platos desde la carta.
 
 ## Historial (0,20 puntos)
 
@@ -368,35 +373,11 @@ En `HistorialView` declara la consulta con `Pedido.realizadosRequest`. Activa el
 
 En `DetallePedidoView` quita el comentario exterior. Sustituye el array vacío del `ForEach` por las líneas ordenadas del pedido. Muestra cantidad, nombre e importe de cada línea. Aprovecha el formato `.formatted(.currency(code: "EUR"))`. La pantalla ya indica si el plato se ha retirado.
 
-## Pruebas y entrega (0,15 puntos)
+## Cuestiones sobre el proyecto (0,15 puntos)
 
-Para reproducir los recuentos iniciales, empieza con la app recién instalada y el servidor en la v1. Si ya probaste la v2, habrá 22 platos almacenados aunque vuelvas a la v1. Ejecuta las pruebas en orden y contrasta tus resultados con la tabla.
+Responde brevemente a estas preguntas en un archivo `PREGUNTAS.TXT` que debes entregar junto con el proyecto
 
-| Acción | Resultado esperado |
-|---|---|
-| Arranca con la v1 y desliza para actualizar sin cambios | 20 platos disponibles en 6 secciones. En la segunda consulta solo se pide `version.json` |
-| Busca «queso» y después «tiramisu» | Tres coincidencias y después una. Limpia la búsqueda |
-| Añade dos veces el entrecot y reinicia | Una línea con dos unidades, 37,00 € en total |
-| Añade una hamburguesa y desliza el entrecot para eliminarlo | El contador pasa de 3 a 1 y quedan 19,90 € |
-| Baja la hamburguesa a cero | Desaparecen el contador y el pedido. La carta conserva ambos platos |
-| Añade un entrecot, sube a tres y cancela | El total pasa a 55,50 € y después desaparecen el contador, el pedido y sus líneas |
-| Pide un entrecot y una Hamburguesa Royal y confirma | El historial muestra 38,40 € y el contador desaparece |
-| Guarda `{"version": 2}` y desliza para actualizar | 22 platos almacenados y 20 disponibles. El entrecot cuesta 19,50 € y la hamburguesa desaparece de la carta |
-| Abre el detalle del pedido anterior | Sigue sumando 38,40 € e incluye la hamburguesa retirada |
-| Reinicia, vuelve a escribir `{"version": 1}` y desliza para actualizar | Al reiniciar se conserva la v2. Al volver a la v1 reaparece la hamburguesa |
-| Para Python con Ctrl+C e intenta actualizar | La carta y el historial siguen accesibles. Reinicia Python para seguir trabajando |
-
-Entrega el proyecto y responde brevemente a estas preguntas. Indica qué observaste al cambiar la carta.
-
-1. Compara el registro de peticiones al refrescar sin cambios y al volver de la v2 a la v1. ¿Por qué no se duplican platos en cada caso? Distingue la comprobación de versión, la búsqueda por código y la restricción de unicidad.
-2. ¿Qué línea de `Persistence.swift` permite que la interfaz incorpore los cambios del contexto privado? ¿Qué esperarías ver en SQLite y en pantalla si la desactivaras?
-3. ¿Por qué guardamos la versión después de guardar los platos? ¿Qué podría ocurrir si fallase el guardado y ya hubiéramos cambiado la preferencia?
-4. Si borráramos la hamburguesa en lugar de retirarla, ¿qué ocurriría con la línea y el total del pedido antiguo con `Nullify`? ¿Y con `Cascade`?
-
-### Ampliación opcional
-
-- Impide confirmar un pedido que incluya platos retirados. Identifica las líneas afectadas y permite quitarlas. Comprueba qué vista observa los cambios de `Plato.disponible`.
-
-### Para pensar
-
-Si el restaurante corrige el nombre de un plato, el historial mostrará el nuevo nombre y conservará el precio original. Si necesitáramos una copia exacta del ticket, ¿qué otros datos guardarías en la línea?
+1. ¿Qué línea de `Persistence.swift` permite que la interfaz incorpore los cambios de un contexto en segundo plano? ¿Qué esperarías ver en SQLite y en pantalla si la desactivaras?
+2. ¿Por qué guardamos la versión después de guardar los platos? ¿Qué podría ocurrir si fallase el guardado y ya hubiéramos cambiado la preferencia?
+3. Si borráramos la hamburguesa en lugar de retirarla, ¿qué ocurriría con la línea y el total del pedido antiguo con `Nullify`? ¿Y con `Cascade`?
+4. Si el restaurante corrige el nombre de un plato, el historial mostrará el nuevo nombre y conservará el precio original. Si necesitáramos una copia exacta del ticket, ¿qué otros datos guardarías en la línea?
