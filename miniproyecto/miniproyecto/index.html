@@ -19,7 +19,7 @@
     
     
       
-        <title>7. Miniproyecto: app restaurante (2.5 puntos en total) - PDDM-iOS</title>
+        <title>7. Miniproyecto · Restaurante 2,5 puntos - PDDM-iOS</title>
       
     
     
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#7-miniproyecto-app-restaurante-25-puntos-en-total" class="md-skip">
+        <a href="#7-miniproyecto-restaurante-25-puntos" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -103,7 +103,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7. Miniproyecto: app restaurante (2.5 puntos en total)
+              7. Miniproyecto · Restaurante 2,5 puntos
             
           </span>
         </div>
@@ -1438,10 +1438,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#el-modelo-de-datos-05-puntos" class="md-nav__link">
+  <a href="#como-esta-organizado-el-codigo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        El modelo de datos (0.5 puntos)
+        Cómo está organizado el código
       
     </span>
   </a>
@@ -1449,10 +1449,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#inicializar-los-datos-025-puntos" class="md-nav__link">
+  <a href="#el-modelo-de-datos-050-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inicializar los datos (0.25 puntos)
+        El modelo de datos (0,50 puntos)
       
     </span>
   </a>
@@ -1460,15 +1460,65 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#la-carta-05-puntos" class="md-nav__link">
+  <a href="#importacion-concurrente-y-preferencias-050-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La carta (0.5 puntos)
+        Importación concurrente y preferencias (0,50 puntos)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="La carta (0.5 puntos)">
+    <nav class="md-nav" aria-label="Importación concurrente y preferencias (0,50 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-servidor-web-con-la-carta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El servidor web con la carta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-platos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los platos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recordar-la-version-instalada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recordar la versión instalada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-carta-040-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La carta (0,40 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="La carta (0,40 puntos)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1502,12 +1552,12 @@
   <a href="#el-pedido-actual-075-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        El pedido actual (0.75 puntos)
+        El pedido actual (0,75 puntos)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="El pedido actual (0.75 puntos)">
+    <nav class="md-nav" aria-label="El pedido actual (0,75 puntos)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1515,6 +1565,17 @@
     <span class="md-ellipsis">
       
         El pedido actual en la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-logica-del-pedido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La lógica del pedido
       
     </span>
   </a>
@@ -1533,6 +1594,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#contador-de-la-pestana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contador de la pestaña
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mostrar-el-pedido-actual" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1544,10 +1616,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#cambiar-la-cantidad-de-un-plato" class="md-nav__link">
+  <a href="#donde-guardamos-la-confirmacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cambiar la cantidad de un plato
+        ¿Dónde guardamos la confirmación?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificar-cantidades-y-eliminar-platos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificar cantidades y eliminar platos
       
     </span>
   </a>
@@ -1571,13 +1654,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#el-historial-05-puntos" class="md-nav__link">
+  <a href="#historial-020-puntos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        El historial (0.5 puntos)
+        Historial (0,20 puntos)
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-y-entrega-015-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas y entrega (0,15 puntos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pruebas y entrega (0,15 puntos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ampliacion-opcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ampliación opcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#para-pensar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Para pensar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1598,88 +1720,54 @@
 
 
 
-<h1 id="7-miniproyecto-app-restaurante-25-puntos-en-total">7. Miniproyecto: <em>app</em> restaurante (2.5 puntos en total)<a class="headerlink" href="#7-miniproyecto-app-restaurante-25-puntos-en-total" title="Permanent link">&para;</a></h1>
-<p>El objetivo es desarrollar una pequeña aplicación para gestionar pedidos <em>online</em> a un restaurante. Almacenaremos en Core Data los datos de la carta y de los pedidos realizados por el usuario, y usaremos buena parte de lo que hemos visto en el bloque: modelo de datos, consultas con secciones y búsqueda, relaciones, concurrencia...</p>
-<p>Descárgate la plantilla de la aplicación desde Moodle. En ella está ya implementada la interfaz de usuario: tú tienes que implementar las funcionalidades relacionadas con Core Data. La plantilla compila y se puede ejecutar desde el principio: verás las tres pestañas de la app (la carta, el pedido actual y el historial de pedidos) con datos de ejemplo, que irás sustituyendo por los datos reales.</p>
-<p>Estos son los archivos de la plantilla:</p>
-<table>
-<thead>
-<tr>
-<th>Archivo</th>
-<th>Contenido</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>RestauranteApp.swift</code></td>
-<td>Estructura principal. Al arrancar llama a la importación de los platos</td>
-</tr>
-<tr>
-<td><code>Persistence.swift</code></td>
-<td>El <code>PersistenceController</code>, como en la plantilla de Xcode</td>
-</tr>
-<tr>
-<td><code>ContentView.swift</code></td>
-<td>El <code>TabView</code> con las tres pestañas</td>
-</tr>
-<tr>
-<td><code>Util/ImportadorPlatos.swift</code></td>
-<td>Lee los platos del JSON y los importa en Core Data</td>
-</tr>
-<tr>
-<td><code>Carta/CartaView.swift</code> y <code>Carta/FilaPlato.swift</code></td>
-<td>La carta y cada una de sus filas</td>
-</tr>
-<tr>
-<td><code>Pedido/PedidoActualView.swift</code></td>
-<td>La pestaña del pedido actual</td>
-</tr>
-<tr>
-<td><code>Pedido/FormularioPedido.swift</code> y <code>Pedido/FilaLinea.swift</code></td>
-<td>El formulario con las líneas del pedido, el total y los datos de entrega, y cada una de sus líneas</td>
-</tr>
-<tr>
-<td><code>Historial/HistorialView.swift</code></td>
-<td>El historial de pedidos</td>
-</tr>
-<tr>
-<td><code>platos.json</code></td>
-<td>Los datos de los platos de la carta</td>
-</tr>
-</tbody>
-</table>
-<p>En el código encontrarás comentarios <code>//TODO:</code> donde tienes que añadir código.</p>
+<h1 id="7-miniproyecto-restaurante-25-puntos">7. Miniproyecto · Restaurante <strong>2,5 puntos</strong><a class="headerlink" href="#7-miniproyecto-restaurante-25-puntos" title="Permanent link">&para;</a></h1>
+<p>El objetivo es desarrollar una pequeña aplicación para gestionar pedidos <em>online</em> a un restaurante. Para ello almacenaremos los datos de la carta y de los pedidos realizados por el usuario en Core Data.</p>
+<p>Descárgate la plantilla de la aplicación desde moodle, aquí está ya implementada la mayor parte de la interfaz. El proyecto Xcode está en la carpeta <code>Plantilla</code> y se llama <code>Restaurante</code>. Ejecuta la app en el simulador. De momento puedes ignorar el "error al importar la carta" de la consola. Encontrarás tres pestañas con código de ejemplo que irás sustituyendo por el real.</p>
+<h2 id="como-esta-organizado-el-codigo">Cómo está organizado el código<a class="headerlink" href="#como-esta-organizado-el-codigo" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>RestauranteApp y ContentView</strong> preparan el arranque, el contexto del entorno y las tres pestañas.</li>
+<li><strong>Carta, Pedido e Historial</strong> contienen las vistas. Declaran sus consultas con <code>@FetchRequest</code> o <code>@SectionedFetchRequest</code> y responden a las acciones del usuario.</li>
+<li><strong>Modelo</strong> contiene extensiones de las entidades. Aquí implementarás las consultas reutilizables y reglas como qué ocurre al añadir dos veces el mismo plato.</li>
+<li><strong>Persistencia</strong> contiene el <em>stack</em> de Core Data, el actualizador de la carta y el método <code>guardar()</code> del contexto.</li>
+<li><strong>FilaPlato y FilaLinea</strong> muestran los platos en la carta y las líneas de pedido respectivamente.</li>
+</ul>
+<p>Busca los comentarios <code>//TODO:</code> para saber qué código debes completar.</p>
+<h2 id="el-modelo-de-datos-050-puntos">El modelo de datos (0,50 puntos)<a class="headerlink" href="#el-modelo-de-datos-050-puntos" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Si modificas el modelo una vez añadidos datos</p>
+<p>En principio la edición del modelo de datos se hace antes de añadirlos, pero si tienes que hace algún cambio cuando ya haya datos, puedes dejar el almacén en un formato incompatible. Si ocurre, elimina la app del simulador y vuelve a ejecutarla. Perderás también los datos. En una aplicación real publicada en la App Store la modificación se haría con una migración, para conservar los datos ya introducidos.</p>
+</div>
+<p><strong>En el proyecto, abre el fichero <code>Restaurante.xcdatamodeld</code> y crea el siguiente modelo de datos</strong></p>
+<p>Nuestro modelo de datos debe tener tres entidades, <code>Plato</code>, <code>Pedido</code> y <code>LineaPedido</code>. Esta última es la que relaciona los platos con los pedidos, guardando cuántas unidades de un plato se han incluido en un pedido y a qué precio.</p>
 <blockquote>
-<p>Las filas de la carta (<code>FilaPlato</code>) y del pedido (<code>FilaLinea</code>) ya están hechas. No reciben objetos de Core Data sino datos simples (nombre, precio, cantidad...) y una clausura con la acción a ejecutar al pulsar el botón "Añadir" o al cambiar la cantidad. Así compilan aunque todavía no hayas creado el modelo de datos.</p>
+<p>Mira la multiplicidad en el diagrama. Un pedido puede tener muchas líneas y cada línea pertenece, como máximo, a un pedido.</p>
 </blockquote>
-<h2 id="el-modelo-de-datos-05-puntos">El modelo de datos (0.5 puntos)<a class="headerlink" href="#el-modelo-de-datos-05-puntos" title="Permanent link">&para;</a></h2>
-<p><strong>En el proyecto abre el fichero <code>Restaurante.xcdatamodeld</code> y crea el siguiente modelo de datos</strong></p>
-<p>Nuestro modelo de datos debe tener tres entidades, <code>Plato</code>, <code>Pedido</code> y <code>LineaPedido</code>. Esta última es la que relaciona los platos con los pedidos, guardando cuántas unidades de un plato se han incluido en un pedido. </p>
-<blockquote>
-<p>En la figura, las flechas dobles representan relaciones "a muchos" y las flechas simples "a uno"</p>
-</blockquote>
-<p><img alt="" src="../modelo_datos.png" /></p>
+<p><img alt="Pedido y Plato se relacionan a través de LineaPedido" src="../modelo_datos.png" /></p>
 <div class="admonition info">
 <p class="admonition-title">Consejos</p>
 <ul>
-<li>Crea primero todas las entidades y después las relaciones, si no no podrás especificar la entidad destino de cada relación</li>
+<li>Crea primero todas las entidades y después las relaciones, porque de otro modo no podrás especificar la entidad destino de cada relación</li>
 <li>Las relaciones por defecto se crean "a uno", recuerda modificar esto en el panel derecho de Xcode si es necesario</li>
+<li>Deja el <em>Codegen</em> de las entidades como está (<code>Class Definition</code>)</li>
 </ul>
 </div>
 <p>Cada entidad debe tener las siguientes propiedades y relaciones</p>
 <ul>
 <li><code>Plato</code>:<ul>
 <li>Propiedades:<ul>
+<li><code>codigo</code> de tipo <code>Integer 32</code>. Es el identificador del plato en el servidor</li>
 <li><code>nombre</code> de tipo <code>String</code></li>
 <li><code>descripcion</code> de tipo <code>String</code></li>
 <li><code>precio</code> de tipo <code>Double</code></li>
 <li><code>tipo</code> de tipo <code>String</code></li>
+<li><code>disponible</code> de tipo <code>Boolean</code>, con valor por defecto "sí": en el panel derecho de Xcode, en el desplegable <code>Default Value</code>, elige <code>YES</code> (en el editor del modelo los booleanos aparecen como <code>YES</code>/<code>NO</code>, por herencia de Objective-C; en el código Swift son <code>true</code>/<code>false</code> como siempre)</li>
 </ul>
 </li>
 <li>Relaciones:<ul>
-<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>plato</code></li>
+<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>plato</code>. Como regla de borrado (<em>delete rule</em>) pon <code>Deny</code> (ver más abajo)</li>
 </ul>
 </li>
+<li>Restricciones: <code>codigo</code> debe ser único. Igual que con el nombre de las libretas en la app de notas, añádelo en el apartado <code>Constraints</code> del panel derecho al seleccionar la entidad</li>
 </ul>
 </li>
 <li><code>Pedido</code>:<ul>
@@ -1690,7 +1778,7 @@
 </ul>
 </li>
 <li>Relaciones:<ul>
-<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>pedido</code>. En la regla de borrado (<em>delete rule</em>) pon <code>Cascade</code> para que al eliminar un pedido se eliminen automáticamente sus líneas.</li>
+<li><code>lineasPedido</code>, relación "a muchos" con destino <code>LineaPedido</code>. La inversa es la relación <code>pedido</code>. En la regla de borrado pon <code>Cascade</code> para que al eliminar un pedido se eliminen automáticamente sus líneas.</li>
 </ul>
 </li>
 </ul>
@@ -1698,75 +1786,200 @@
 <li><code>LineaPedido</code>:<ul>
 <li>Propiedades<ul>
 <li><code>cantidad</code> de tipo <code>Integer 16</code></li>
+<li><code>precio</code> de tipo <code>Double</code>. Es el precio del plato <strong>al crear la línea</strong> (lo guardamos aquí porque luego puede cambiar en la carta)</li>
 </ul>
 </li>
 <li>Relaciones<ul>
-<li><code>pedido</code>, relación "a uno" con destino <code>Pedido</code>. La inversa es la relación <code>lineasPedido</code></li>
-<li><code>plato</code>, relación "a uno" con destino <code>Plato</code>. La inversa es la relación <code>lineasPedido</code></li>
+<li><code>pedido</code>, relación "a uno" con destino <code>Pedido</code>. La inversa es la relación <code>lineasPedido</code>. Recuerda que es necesario fijar la inversa de la relación. Puedes dejar <code>nullify</code> en la regla de borrado.</li>
+<li><code>plato</code>, relación "a uno" con destino <code>Plato</code>. La inversa es la relación <code>lineasPedido</code>. Puedes dejar <code>nullify</code> en la regla de borrado.</li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 <p><strong>Deja todos los atributos como opcionales</strong>. En particular, la fecha de un pedido tiene que poder ser <code>nil</code>, ya que la usaremos para distinguir el pedido que el usuario está haciendo en este momento (todavía sin fecha) de los ya realizados (ver el apartado del pedido actual).</p>
-<p><strong>Elige tú la <em>delete rule</em> de la relación <code>lineasPedido</code> de <code>Plato</code></strong>: ¿qué debería ocurrir con las líneas de pedido de un plato si el restaurante lo quita de la carta? En la entrega, indica qué regla has elegido y justifícalo brevemente.</p>
 <div class="admonition info">
-<p class="admonition-title">Simplificaciones</p>
-<p>Deberíamos usar tipos <code>Decimal</code> en los precios para evitar errores de redondeo, pero usaremos <code>Double</code> por simplicidad, ya que <code>Decimal</code> no se acepta directamente en Core Data y tendríamos que usar un <em>transformable</em>. Además, el tipo del plato debería ser un enumerado, pero estos tampoco se pueden almacenar directamente en Core Data.</p>
+<p class="admonition-title">Decisiones tomadas en el modelo de datos</p>
 </div>
-<h2 id="inicializar-los-datos-025-puntos">Inicializar los datos (0.25 puntos)<a class="headerlink" href="#inicializar-los-datos-025-puntos" title="Permanent link">&para;</a></h2>
-<p>Un problema habitual en Core Data es cómo rellenar inicialmente la base de datos. Un enfoque muy habitual es incluir en el proyecto un archivo con los datos en algún formato estándar (JSON, CSV, YAML,...) y copiarlos a Core Data la primera vez que se ejecuta la app. Es lo que haremos aquí.</p>
-<p>Los datos de los platos del restaurante están en el archivo <code>platos.json</code>. En <code>Util/ImportadorPlatos.swift</code>, la función <code>importarSiHaceFalta</code>, que se llama al arrancar la app, lee el JSON y lo almacena en un array de <code>structs</code> de tipo <code>DatosPlato</code>. Para que la importación se haga solo la primera vez, usa una preferencia de usuario llamada <code>platosImportados</code>: si está a <code>true</code>, no se importa nada.</p>
-<p><strong>Añade el código que copie los datos de los <code>structs</code> a entidades <code>Plato</code> en Core Data</strong>, donde está el comentario <code>//TODO</code>. Las propiedades de <code>DatosPlato</code> tienen los mismos nombres y tipos que en la entidad <code>Plato</code>.</p>
-<ul>
-<li>La importación debe hacerse <strong>en un contexto en segundo plano</strong>, como vimos en la sesión de concurrencia. Con los pocos platos de este ejemplo no se notaría, pero una carta real podría tener muchos más datos, y no queremos bloquear la interfaz al arrancar la app.</li>
-<li>Cuando hayas implementado la importación, <strong>descomenta la línea que pone la preferencia <code>platosImportados</code> a <code>true</code></strong>. Está comentada para que no se marquen los platos como importados antes de que la importación funcione.</li>
-</ul>
-<p>Tras esto, con la ayuda de la aplicación SimSim puedes echarle un vistazo a la base de datos de SQLite creada por Core Data para ver si están los registros. En SimSim selecciona la app <code>Restaurante</code> y luego la opción <code>Terminal</code> para abrir una terminal en la carpeta de la <em>app</em> en el simulador. Para ver la base de datos SQLite puedes hacer en esta terminal:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;Library/Application Support&quot;</span>
-sqlite3<span class="w"> </span>Restaurante.sqlite
-<span class="c1">##Debería aparecer el prompt de sqlite -&gt; &quot;sqlite&gt;&quot;</span>
-<span class="c1">##Con esta orden puedes ver la estructura de la BD</span>
-.schema
-<span class="c1">##Las tablas tendrán el mismo nombre que las entidades de Core Data con una &quot;Z&quot; delante</span>
-<span class="c1">##Por tanto puedes ver los platos con</span>
-<span class="k">select</span><span class="w"> </span>*<span class="w"> </span>from<span class="w"> </span>ZPLATO<span class="p">;</span>
-<span class="c1">##Puedes salir de sqlite con .quit</span>
+<p>Algunas de estas decisiones tienen que ver con que la carta <strong>cambia con el tiempo</strong>: el restaurante sube precios, añade platos y retira otros. Pero los pedidos ya realizados son un registro de lo que pasó, y no deberían cambiar. Por eso guardamos el precio en cada línea de pedido.</p>
+<p>Además aunque la carta cambie, <strong>los platos nunca se borran</strong>: cuando el restaurante retira un plato de la carta, simplemente lo marcamos como no disponible. Así, las líneas de los pedidos antiguos siguen apuntando a él y el historial puede mostrar su nombre. La regla <code>Deny</code> es una red de seguridad: si por error intentáramos borrar un plato que aparece en algún pedido, <code>save()</code> daría error en lugar de dejar el historial con líneas sin plato.</p>
+<p>Por último, para evitar errores de redondeo en los pedidos probablemente deberíamos usar el tipo <code>Decimal</code> para los precios, o guardar el precio como un entero en céntimos, pero así simplificamos la aplicación.</p>
+<p>Cuando tengas el modelo terminado, <strong>descomenta el contenido de los tres archivos de la carpeta <code>Modelo</code></strong> (borra las líneas <code>/*</code> y <code>*/</code>). Ya deberían haberse generado las clases <code>Pedido</code>, <code>Plato</code> y <code>LineaPedido</code> y la app debería compilar, pero si no lo hace prueba a hacer un <code>File &gt; Save</code> del modelo de datos o un <code>Product &gt; Clean Build Folder...</code> seguido de un <code>Product &gt; Build</code>.</p>
+<h2 id="importacion-concurrente-y-preferencias-050-puntos">Importación concurrente y preferencias (0,50 puntos)<a class="headerlink" href="#importacion-concurrente-y-preferencias-050-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="el-servidor-web-con-la-carta">El servidor web con la carta<a class="headerlink" href="#el-servidor-web-con-la-carta" title="Permanent link">&para;</a></h3>
+<p>La app descarga los platos de la carta de un servidor web. Para que tú puedas controlarla usaremos un servidor en tu propio Mac. Junto a la plantilla encontrarás la carpeta <code>servidor</code> con tres archivos JSON. En Terminal escribe <code>cd</code> con un espacio al final, arrastra esa carpeta desde Finder para obtener la trayectoria hasta ella y pulsa Intro. Ejecuta lo siguiente.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1
 </code></pre></div>
-<p>Para forzar la recarga de los datos tendrás que borrar las preferencias y la base de datos. Lo más sencillo es borrar la app del simulador (mantener pulsado el icono &gt; <code>Eliminar app</code>), o usar la opción <code>Reset Application Data</code> de SimSim.</p>
-<h2 id="la-carta-05-puntos">La carta (0.5 puntos)<a class="headerlink" href="#la-carta-05-puntos" title="Permanent link">&para;</a></h2>
-<p>Esta parte de la <em>app</em> es la que muestra los platos y nos permite añadirlos al pedido. Está en <code>CartaView</code>.</p>
+<p>Deja abierta esa terminal. Desde el navegador abre por ejemplo <a href="http://localhost:8000/carta-v1.json">carta-v1.json</a> (http://localhost:8000/carta-v1.json). Cada plato tiene esta forma en el json:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;codigo&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;nombre&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Pizza margarita&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;descripcion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tomate, mozzarella fresca y albahaca. La de toda la vida&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;precio&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">8.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tipo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Pizzas&quot;</span><span class="p">}</span>
+</code></pre></div>
+<p>El código identifica al mismo plato entre versiones de la carta. La disponibilidad se deduce de su presencia en el archivo, los ya no disponibles no aparecen en el json.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si no ves el JSON</p>
+<p>Un error 404 suele indicar que has arrancado el servidor en otra carpeta. Comprueba con <code>pwd</code> y <code>ls</code> que estás en la que contiene los tres JSON. Si el puerto está ocupado, comprueba si ya tienes el servidor abierto en otra terminal. </p>
+</div>
+<p>La versión actual de la carta está en el archivo <code>version.json</code>. Ahora mismo es la 1, lo que quiere decir que el archivo con los platos es <code>carta-v1.json</code>. Cuando quieras publicar la carta modificada, cambia el 1 por un 2 en <code>version.json</code> con un editor de texto y guarda el archivo. No reinicies Python. En la app, para recargar la carta desliza hacia abajo desde el principio de la lista. Para volver a la original repite el proceso con el 1.</p>
+<p>En la plantilla, la importación de los platos se hace en <code>Persistencia/ActualizadorCarta.swift</code>. Aquí ya tienes implementado el <em>parseo</em> del número de versión y la lectura del json correspondiente, dentro del método <code>actualizar(en:)</code>. Este método se llama en el arranque de la app y cuando haces un <em>pull</em> de la carta para forzar el refresco. Lo que falta por hacer son dos cosas, guardar los datos leídos en Core Data y gestionar en las preferencias de usuario la versión actual de la carta (para saber si tenemos que actualizar datos o no).</p>
+<h3 id="guardar-los-platos">Guardar los platos<a class="headerlink" href="#guardar-los-platos" title="Permanent link">&para;</a></h3>
+<p>Este método tiene que "fusionar" los platos que haya ahora mismo en Core Data con los de la carta actual. Inicialmente marcamos todos los que están ahora en Core Data como no disponibles. Y ahora recorremos la carta actual, si un plato ya está en Core Data (lo sabemos por el código) debemos actualizar los datos, ya que puede cambiar el precio, descripción e incluso el nombre y lo marcamos como disponible. Si no está en Core Data lo añadimos y también como disponible.  La primera vez que se ejecuta la app no habrá ningún plato en Core Data pero el procedimiento es el mismo.</p>
+<p><strong>Implementa el código de <code>guardar(_:en:)</code></strong> (elimina el <code>throw</code>). Este método recibe como primer parámetros los datos de los platos, que ya están leídos del JSON en un array de <code>structs</code> <code>DatosPlato</code> pero todavía no están guardados en Core Data, esa es tu misión. </p>
+<p>Aunque son pocos platos, para no bloquear la interfaz lo mejor es hacerlo en un contexto en <em>background</em>. Crea un contexto de este tipo <code>contextoBg</code> con <code>container.newBackgroundContext()</code>. Dentro de un único <code>try await contextoBg.perform { ... }</code> realiza estos pasos.</p>
+<ol>
+<li>Consulta los platos almacenados en Core Data y márcalos todos como no disponibles (crea una <em>fetch request</em> para los platos, obtenlos y con un bucle pon su campo disponible a <code>false</code>)</li>
+<li>Para cada plato leído del JSON (parámetro <code>platos</code>)  busca si en los almacenados en Core Data ya hay un plato con el mismo código o crea uno nuevo si no existe. Para buscar por código puedes usar un diccionario:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="c1">//existentes serían los platos que hay ahora mismo en Core Data</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">platosPorCodigo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Dictionary</span><span class="p">(</span><span class="n">existentes</span><span class="p">.</span><span class="bp">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="nv">$0</span><span class="p">.</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="nv">$0</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                               </span><span class="n">uniquingKeysWith</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">primero</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">primero</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="c1">//ahora si hay un plato con el código &quot;cod&quot; estaría en platosPorCodigo[cod]. </span>
+<span class="w">    </span><span class="c1">//Si esto es nil, no hay un plato en Core Data con ese código </span>
+<span class="w">    </span><span class="c1">//y tendrías que crearlo tú con Plato(context:)                         </span>
+<span class="w">    </span><span class="p">```</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">Copia</span><span class="w"> </span><span class="n">sus</span><span class="w"> </span><span class="n">cinco</span><span class="w"> </span><span class="n">campos</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">márcalo</span><span class="w"> </span><span class="n">como</span><span class="w"> </span><span class="n">disponible</span><span class="p">.</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">Ejecuta</span><span class="w"> </span><span class="p">`</span><span class="k">try</span><span class="w"> </span><span class="n">contextoBg</span><span class="p">.</span><span class="n">save</span><span class="p">()`</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">guardar</span><span class="w"> </span><span class="n">los</span><span class="w"> </span><span class="n">cambios</span><span class="p">.</span><span class="w"> </span><span class="n">No</span><span class="w"> </span><span class="n">hace</span><span class="w"> </span><span class="n">falta</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">pongas</span><span class="w"> </span><span class="p">`</span><span class="k">catch</span><span class="p">`</span><span class="n">aquí</span><span class="p">,</span><span class="w"> </span><span class="n">deja</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">el</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="n">llegue</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">`</span><span class="n">actualizar</span><span class="p">(</span><span class="n">en</span><span class="p">:)`.</span><span class="w"> </span><span class="n">Ese</span><span class="w"> </span><span class="n">método</span><span class="w"> </span><span class="n">ya</span><span class="w"> </span><span class="n">los</span><span class="w"> </span><span class="n">captura</span><span class="p">.</span>
+
+<span class="n">Aunque</span><span class="w"> </span><span class="n">implementes</span><span class="w"> </span><span class="n">correctamente</span><span class="w"> </span><span class="n">este</span><span class="w"> </span><span class="n">método</span><span class="w"> </span><span class="n">los</span><span class="w"> </span><span class="n">platos</span><span class="w"> </span><span class="n">todavía</span><span class="w"> </span><span class="n">no</span><span class="w"> </span><span class="n">aparecerán</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">pantalla</span><span class="p">,</span><span class="w"> </span><span class="n">si</span><span class="w"> </span><span class="n">quieres</span><span class="w"> </span><span class="n">comprobar</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">están</span><span class="w"> </span><span class="n">leyéndose</span><span class="w"> </span><span class="n">imprime</span><span class="w"> </span><span class="n">algún</span><span class="w"> </span><span class="n">dato</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">consola</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="p">`</span><span class="bp">print</span><span class="p">`.</span>
+
+<span class="n">Puedes</span><span class="w"> </span><span class="n">ver</span><span class="w"> </span><span class="n">los</span><span class="w"> </span><span class="n">datos</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">datos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Core</span><span class="w"> </span><span class="n">Data</span><span class="p">.</span><span class="w"> </span><span class="n">Con</span><span class="w"> </span><span class="n">SimSim</span><span class="w"> </span><span class="n">puedes</span><span class="w"> </span><span class="n">abrir</span><span class="w"> </span><span class="n">una</span><span class="w"> </span><span class="n">terminal</span><span class="w"> </span><span class="n">en</span><span class="w"> </span><span class="n">el</span><span class="w"> </span><span class="n">directorio</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">datos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">ejecutar</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="n">siguiente</span><span class="p">.</span>
+
+<span class="p">```</span><span class="n">bash</span>
+<span class="n">cd</span><span class="w"> </span><span class="s">&quot;Library/Application Support&quot;</span>
+<span class="n">sqlite3</span><span class="w"> </span><span class="n">Restaurante</span><span class="p">.</span><span class="n">sqlite</span>
+</code></pre></div>
+<p>En SQLite, ejecuta la consulta, deberían aparecer los platos que están en Core Data (sal con <code>.quit</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ZPLATO</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="recordar-la-version-instalada">Recordar la versión instalada<a class="headerlink" href="#recordar-la-version-instalada" title="Permanent link">&para;</a></h3>
+<p>Ahora mismo la carta se importa del servidor cada vez que arrancamos la app o hacemos el gesto de <em>pull-to-refresh</em> en la carta, pero no tiene sentido importarla si es la misma versión que ya tenemos. Podemos guardar el número de versión como una preferencia de usuario en la app, y solo importar la carta si el que está en el servidor no coincide.</p>
+<p>En <code>ActualizadorCarta</code> ya hay un valor <code>claveVersion</code> que puedes usar como nombre de la preferencia.</p>
+<div class="admonition tip">
+<p class="admonition-title">Apuntes sobre preferencias</p>
+<p>Tienes más detalles sobre las preferencias de usuario en la sección 1.5 de los apuntes. En <a href="https://ottocol.github.io/pddm/persistencia_basica/1.4_preferencias/#preferencias-en-swiftui-appstorage">Acceder a las preferencias</a> tienes cómo leerlas desde código Swift y en <a href="https://ottocol.github.io/pddm/persistencia_basica/1.4_preferencias/#preferencias-en-swiftui-appstorage">Preferencias en SwiftUI</a> cómo acceder de forma sencilla desde una vista SwiftUI con <code>@AppStorage</code>. </p>
+</div>
+<ol>
+<li>En <code>actualizar(en:)</code>, antes de descargar la carta, lee la versión instalada de <code>UserDefaults.standard</code> con <code>integer(forKey:)</code>. El valor inicial es 0. Si coincide con la publicada, termina sin descargar los platos. Si son distintas, continúa.</li>
+<li>Guarda en las preferencias el número de versión solo después de que termine correctamente la escritura en Core Data. Si falla la red o el guardado, la próxima actualización debe volver a intentarlo.</li>
+<li>En <code>CartaView</code>, el título muestra la versión de la carta si no es 0, de momento es una constante <code>versionCarta</code> que vale 0 y por eso no aparece nada. Cambia la constante por variable, anótala con <code>@AppStorage</code> y la preferencia de usuario y debería aparecer en el título cuando se cargue.</li>
+</ol>
+<p><strong>Comprueba el resultado ejecutando la app en el simulador</strong> El título debería cambiar a la versión actual de la carta. Todavía no verás los datos de los platos en pantalla, solo la pizza de ejemplo.</p>
+<h2 id="la-carta-040-puntos">La carta (0,40 puntos)<a class="headerlink" href="#la-carta-040-puntos" title="Permanent link">&para;</a></h2>
+<p>Esta parte de la <em>app</em> es la que muestra los platos y nos permite buscar platos y añadirlos al pedido. Está en <code>CartaView</code>.</p>
 <h3 id="listado-de-platos">Listado de platos<a class="headerlink" href="#listado-de-platos" title="Permanent link">&para;</a></h3>
-<p><strong>Muestra los platos de la carta agrupados en secciones según su tipo</strong>, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para cada plato usa una <code>FilaPlato</code>, y borra la sección de ejemplo.</p>
-<p>Por ahora, en la acción de "Añadir" de cada fila basta con un <code>print</code> del nombre del plato.</p>
+<p>En la línea 8 de <code>CartaView</code> <strong>crea una <code>@SectionedFetchRequest</code> que muestre los platos agrupados en secciones según su tipo</strong>, con el tipo como título de cada sección y, dentro de cada sección, los platos ordenados alfabéticamente. Para mostrar cada plato usa una <code>FilaPlato</code>, y borra la sección de ejemplo.</p>
+<div class="admonition tip">
+<p class="admonition-title">Consulta los apuntes</p>
+<p>Repasa el apartado <a href="https://ottocol.github.io/pddm/consultas/3_consultas_en_vistas/#secciones">"Secciones"</a> para ver cómo crear un <code>@SectionedFetchRequest</code> y cómo mostar los datos con dos <code>ForEach</code> anidados.</p>
+</div>
+<p>En el <code>List</code> sustituye el <code>Section</code> que hay ahora fijo en la plantilla por dos bucles <code>ForEach</code>anidados que vayan repitiendo <code>Section</code> y dentro de cada sección, la vista <code>FilaPlato</code>. Esta vista ya está implementada, y muestra los datos del plato con el formato adecuado y el botón para añadir al pedido. A <code>FilaPlato</code> tienes que pasarle los datos del plato (nombre, descripción, precio) y un bloque de código "alAñadir" que se ejecutará cuando pulses el botón "Añadir", de momento puedes pasarle <code>{ return true}</code> (así indicas que la acción ha tenido éxito y se ejecutará la pequeña animación del botón).</p>
+<h3 id="busqueda-de-platos">Búsqueda de platos<a class="headerlink" href="#busqueda-de-platos" title="Permanent link">&para;</a></h3>
+<p><strong>Implementa la búsqueda de platos</strong>: la barra de búsqueda ya está en la vista, conectada a la variable <code>textoBusqueda</code>. Deben mostrarse los platos disponibles cuyo nombre o descripción contenga el texto buscado, sin distinguir mayúsculas/minúsculas ni acentos. Si el texto está vacío, deben mostrarse todos los platos disponibles.</p>
+<p>Seguimos dos pasos:</p>
+<ol>
+<li><strong>Implementar la lógica de la búsqueda:</strong> el predicado de búsqueda, como es parte de la lógica de negocio, lo construiremos en el modelo, no en la vista: implementa en <code>Plato+Extras.swift</code> la función <code>predicado(busqueda:)</code>, que devuelve un <code>NSPredicate</code> según el texto buscado:</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Consulta los apuntes</p>
+<p>En el apartado <a href="https://ottocol.github.io/pddm/consultas/1_predicados/#parametros">"Operadores"</a> del tema de Consultas en Core Data, tienes ejemplos de cómo buscar con condiciones lógicas y parámetros.</p>
+</div>
+<ul>
+<li>Si el texto de búsqueda está vacío (<code>isEmpty</code>) o son solo espacios/blancos (para obtener la cadena sin espacios/blancos puedes usar <code>trimmingCharacters(in: .whitespaces)</code>) devuelve un predicado que compruebe simplemente que el plato esté disponible.</li>
+<li>Si no, un predicado que compruebe que el plato esté disponible y que el texto buscado aparezca en el nombre o en la descripción del plato.</li>
+</ul>
+<ol start="2">
+<li><strong>Disparar la búsqueda en la pantalla de carta:</strong></li>
+</ol>
+<p>Al <code>.searchable</code> de <code>CartaView</code> añádele detrás la tarea a ejecutar cuando se escriba en la barra de búsqueda:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">searchable</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="n">textoBusqueda</span><span class="p">,</span><span class="w"> </span><span class="n">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Buscar platos&quot;</span><span class="p">)</span>
+<span class="p">.</span><span class="n">task</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">textoBusqueda</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//búsqueda retardada: si se escribe otra letra antes de 0.3 s,</span>
+<span class="w">    </span><span class="c1">//esta tarea se cancela y empieza otra</span>
+<span class="w">    </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">sleep</span><span class="p">(</span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">300</span><span class="p">))</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">isCancelled</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">//Cambia &quot;platos&quot; por COMO HAYAS LLAMADO A LA VARIABLE del @SectionedFetchRequest</span>
+<span class="w">    </span><span class="n">platos</span><span class="p">.</span><span class="n">nsPredicate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">.</span><span class="n">predicado</span><span class="p">(</span><span class="n">busqueda</span><span class="p">:</span><span class="w"> </span><span class="n">textoBusqueda</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Comprueba que los datos se actualizan correctamente al buscar, mostrando solo los que cumplen la condición.</p>
+<h2 id="el-pedido-actual-075-puntos">El pedido actual (0,75 puntos)<a class="headerlink" href="#el-pedido-actual-075-puntos" title="Permanent link">&para;</a></h2>
+<h3 id="el-pedido-actual-en-la-base-de-datos">El pedido actual en la base de datos<a class="headerlink" href="#el-pedido-actual-en-la-base-de-datos" title="Permanent link">&para;</a></h3>
+<p>La forma más sencilla de guardar el pedido que el usuario está haciendo en cada momento (el "pedido actual") sería tenerlo en memoria. Pero esto tiene un problema: si el usuario cierra la app mientras está haciendo el pedido, lo pierde.</p>
+<p>Así que lo haremos de otra forma: <strong>el pedido actual es el <code>Pedido</code> que no tiene fecha</strong>. Mientras el usuario va añadiendo platos, el pedido está guardado en Core Data sin fecha; al realizarlo, le pondremos la fecha y pasará a ser un pedido realizado. Así, el pedido actual se conserva aunque se cierre la app, y para encontrarlo basta con una consulta: el pedido cuya fecha es <code>nil</code>.</p>
+<h3 id="la-logica-del-pedido">La lógica del pedido<a class="headerlink" href="#la-logica-del-pedido" title="Permanent link">&para;</a></h3>
+<p><strong>Implementa en las extensiones de <code>Modelo</code></strong> lo que tiene que ver con los pedidos. En la plantilla tienes estas declaraciones, con un <code>//TODO</code> en cada una:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">extension</span><span class="w"> </span><span class="nc">Pedido</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//las consultas que usarán las vistas</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">actualRequest</span><span class="p">:</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Pedido</span><span class="p">&gt;</span><span class="w">      </span><span class="c1">//el pedido sin fecha</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">realizadosRequest</span><span class="p">:</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">Pedido</span><span class="p">&gt;</span><span class="w">  </span><span class="c1">//los que tienen fecha, del más reciente al más antiguo</span>
+<span class="w">    </span><span class="c1">//busca el pedido actual y, si no hay ninguno, lo crea</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">actual</span><span class="p">(</span><span class="n">en</span><span class="w"> </span><span class="n">contexto</span><span class="p">:</span><span class="w"> </span><span class="bp">NSManagedObjectContext</span><span class="p">)</span><span class="w"> </span><span class="kr">throws</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Pedido</span>
+<span class="w">    </span><span class="c1">//añade una unidad del plato al pedido</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">añadir</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Bool</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">eliminar</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">linea</span><span class="p">:</span><span class="w"> </span><span class="n">LineaPedido</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">//pone los datos de entrega y la fecha actual</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">realizar</span><span class="p">(</span><span class="n">direccion</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">telefono</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">//las líneas del pedido, ordenadas por el nombre del plato</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">lineas</span><span class="p">:</span><span class="w"> </span><span class="n">Set</span><span class="p">&lt;</span><span class="n">LineaPedido</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">lineasOrdenadas</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">LineaPedido</span><span class="p">]</span>
+<span class="w">    </span><span class="c1">//el importe total y el número de platos (sumando las cantidades)</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">total</span><span class="p">:</span><span class="w"> </span><span class="nb">Double</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">numPlatos</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span>
+<span class="p">}</span>
+
+<span class="kd">extension</span><span class="w"> </span><span class="nc">LineaPedido</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//las líneas de un pedido, ordenadas por el nombre del plato</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span><span class="n">de</span><span class="w"> </span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="bp">NSFetchRequest</span><span class="p">&lt;</span><span class="n">LineaPedido</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="c1">//el nombre del plato, o &quot;&quot; si no tiene</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">nombrePlato</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span>
+<span class="w">    </span><span class="c1">//cantidad * precio</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">importe</span><span class="p">:</span><span class="w"> </span><span class="nb">Double</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En <code>actual(en:)</code> utiliza <code>try</code> para propagar los errores de consulta. Crea un pedido únicamente si la consulta funciona y no encuentra ninguno.</p>
+<p>Algunos detalles:</p>
+<ul>
+<li><code>añadir(_:)</code> devuelve <code>true</code> al añadir una unidad y <code>false</code> si ya hay 100. Si el plato <strong>ya está</strong> en el pedido, incrementa en 1 la cantidad de su línea hasta un máximo de 100. Conserva su precio inicial incluso si cambia la carta entre dos pulsaciones. Si no, <strong>crea una nueva <code>LineaPedido</code></strong> con cantidad 1, <strong>copia el precio del plato</strong> y asóciala con el plato y con el pedido. Para crear la línea en el mismo contexto que el pedido, usa <code>LineaPedido(context: managedObjectContext!)</code>.</li>
+<li><code>total</code> y <code>numPlatos</code> se calculan a partir de las líneas, y el total usa <strong>el precio de cada línea</strong>, no el del plato.</li>
+<li>Recuerda: ninguna de estas funciones guarda el contexto.</li>
+</ul>
 <div class="admonition info">
 <p class="admonition-title">Ayuda</p>
-<p>Repasa la sección "Consultas en las vistas" de la sesión de consultas, en particular el apartado sobre secciones.</p>
-</div>
-<h3 id="busqueda-de-platos">Búsqueda de platos<a class="headerlink" href="#busqueda-de-platos" title="Permanent link">&para;</a></h3>
-<p><strong>Implementa la búsqueda de platos</strong>: la barra de búsqueda ya está en la vista, conectada a la variable <code>textoBusqueda</code>. Deben mostrarse los platos cuyo nombre <strong>o</strong> descripción contenga el texto buscado, sin distinguir mayúsculas/minúsculas ni acentos. Si el texto está vacío, deben mostrarse todos los platos.</p>
-<p>Comprueba que las secciones se actualizan correctamente al buscar: si buscas "queso", solo deben aparecer las secciones que tengan algún plato que lo contenga.</p>
-<p>Opcionalmente, puedes retardar la búsqueda para que no se lance en cada pulsación de tecla, como hiciste en la aplicación de notas.</p>
-<h2 id="el-pedido-actual-075-puntos">El pedido actual (0.75 puntos)<a class="headerlink" href="#el-pedido-actual-075-puntos" title="Permanent link">&para;</a></h2>
-<h3 id="el-pedido-actual-en-la-base-de-datos">El pedido actual en la base de datos<a class="headerlink" href="#el-pedido-actual-en-la-base-de-datos" title="Permanent link">&para;</a></h3>
-<p>En la versión de UIKit de esta práctica, el pedido que el usuario está haciendo en cada momento (el "pedido actual") se guardaba en memoria. Esto tiene un problema: si el usuario cierra la app mientras está haciendo el pedido, lo pierde.</p>
-<p>Aquí lo haremos de otra forma: <strong>el pedido actual es el <code>Pedido</code> que no tiene fecha</strong>. Mientras el usuario va añadiendo platos, el pedido está guardado en Core Data sin fecha; al realizarlo, le pondremos la fecha y pasará a ser un pedido realizado. Así, el pedido actual se conserva aunque se cierre la app, y para encontrarlo basta con una consulta: el pedido cuya fecha es <code>nil</code>.</p>
-<h3 id="anadir-un-plato-al-pedido">Añadir un plato al pedido<a class="headerlink" href="#anadir-un-plato-al-pedido" title="Permanent link">&para;</a></h3>
-<p>Escribe en <code>CartaView</code> una función que reciba un <code>Plato</code> y lo añada al pedido actual, y llámala desde la acción del botón "Añadir" de cada fila:</p>
 <ul>
-<li>Busca el pedido actual. Si no hay ninguno (porque es el primer plato que se añade, o porque el anterior pedido ya se realizó), <strong>créalo</strong>.</li>
-<li>Si el plato <strong>ya está</strong> en el pedido actual, incrementa en 1 la cantidad de su línea de pedido.</li>
-<li>Si no, <strong>crea una nueva <code>LineaPedido</code></strong> con cantidad 1, y asóciala con el plato y con el pedido.</li>
-<li><strong>Guarda el contexto</strong>.</li>
+<li>
+<p>La relación <code>lineasPedido</code> es de tipo <code>NSSet?</code>. Para trabajar con ella en Swift, conviértela en un <code>Set</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nv">lineas</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">lineasPedido</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="n">Set</span><span class="p">&lt;</span><span class="n">LineaPedido</span><span class="p">&gt;</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">[]</span>
+</code></pre></div>
+<p>Usa <code>lineas</code> para buscar y calcular los totales. Reserva <code>lineasOrdenadas</code> para presentar los datos.</p>
+</li>
+<li>
+<p>Para ordenar las líneas por el nombre de su plato en una consulta, puedes usar <code>NSSortDescriptor(key: "plato.nombre", ascending: true)</code>.</p>
+</li>
+<li>Las consultas que use una <code>@FetchRequest</code> deben tener <code>sortDescriptors</code>, aunque solo vayan a devolver un objeto. Si no, la app fallará al mostrar la vista.</li>
 </ul>
+</div>
+<h3 id="anadir-un-plato-al-pedido">Añadir un plato al pedido<a class="headerlink" href="#anadir-un-plato-al-pedido" title="Permanent link">&para;</a></h3>
+<p>En la acción del botón "Añadir" de cada fila de la carta, <strong>añade el plato al pedido actual y guarda el contexto</strong>. Si la consulta falla, muestra el error en la consola.</p>
+<div class="highlight"><pre><span></span><code><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">pedido</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="n">Pedido</span><span class="p">.</span><span class="n">actual</span><span class="p">(</span><span class="n">en</span><span class="p">:</span><span class="w"> </span><span class="n">contexto</span><span class="p">)</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="n">añadir</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contexto</span><span class="p">.</span><span class="n">guardar</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>La animación ya está implementada en <code>FilaPlato</code>. La clausura debe devolver <code>true</code> solo cuando se haya guardado la unidad. Prueba a subir la cantidad a 100 en el pedido y pulsa de nuevo «Añadir» en la carta. El icono debe quedarse quieto y la cantidad debe seguir en 100.</p>
+<h3 id="contador-de-la-pestana">Contador de la pestaña<a class="headerlink" href="#contador-de-la-pestana" title="Permanent link">&para;</a></h3>
+<p>Cuando hayas implementado <code>actualRequest</code> y <code>numPlatos</code>, descomenta el bloque de <code>actualizarContador()</code> en <code>ContentView.swift</code>. El contador ya está programado. Al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Pulsa dos veces «Añadir» en un mismo plato sin salir de la carta. En la pestaña «Tu pedido» debe aparecer un 2 aunque solo haya una línea. Al llegar a cero, el contador desaparece.</p>
 <h3 id="mostrar-el-pedido-actual">Mostrar el pedido actual<a class="headerlink" href="#mostrar-el-pedido-actual" title="Permanent link">&para;</a></h3>
 <p>La pestaña del pedido actual tiene dos vistas:</p>
 <ul>
-<li><code>PedidoActualView</code> es la pestaña en sí. Debe consultar el pedido actual (el <code>Pedido</code> sin fecha) y, si existe, mostrar un <code>FormularioPedido</code> con él. Si no existe, debe mostrar la vista <code>pedidoVacio</code>, que ya está hecha.</li>
-<li><code>FormularioPedido</code> recibe el pedido y muestra sus líneas, el total y los datos de entrega. Debe consultar las líneas de ese pedido, ordenadas alfabéticamente por el nombre del plato, y mostrar una <code>FilaLinea</code> por cada una (borra la de ejemplo). <strong>Calcula también el total</strong> del pedido en la propiedad <code>total</code>.</li>
+<li><code>PedidoActualView</code> es la pestaña en sí. Debe consultar el pedido actual (usando <code>Pedido.actualRequest</code>) y, si existe, mostrar un <code>FormularioPedido</code> con él. Si no existe, debe mostrar la vista <code>pedidoVacio</code>, que ya está hecha.</li>
+<li><code>FormularioPedido</code> recibe el pedido y muestra sus líneas, el total y los datos de entrega. Debe consultar las líneas de ese pedido (usando <code>LineaPedido.request(de:)</code>) y mostrar una <code>FilaLinea</code> por cada una (borra la de ejemplo). En la propiedad <code>total</code> de la vista, devuelve el total del pedido.</li>
 </ul>
+<h3 id="donde-guardamos-la-confirmacion">¿Dónde guardamos la confirmación?<a class="headerlink" href="#donde-guardamos-la-confirmacion" title="Permanent link">&para;</a></h3>
+<p>Al cancelar o realizar un pedido, el formulario desaparece. El mensaje debe seguir visible. ¿Cómo puede el formulario modificar el mensaje que conserva la vista padre?</p>
 <div class="admonition note">
-<p class="admonition-title">Nuevo en SwiftUI: <code>@Binding</code></p>
+<p class="admonition-title">Nuevo en SwiftUI · <code>@Binding</code></p>
 <p>Una variable <code>@State</code> pertenece a la vista que la declara. Cuando una subvista necesita leer <strong>y modificar</strong> una variable de estado de otra vista, la declara con <code>@Binding</code>: no guarda un valor propio, sino una "conexión" con la variable de la otra vista. Es lo mismo que hacen <code>TextField</code> o <code>Stepper</code> cuando les pasamos <code>$texto</code>, pero en una vista nuestra.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">struct</span><span class="w"> </span><span class="nc">Padre</span><span class="p">:</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">@</span><span class="n">State</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">5</span>
@@ -1795,7 +2008,7 @@ sqlite3<span class="w"> </span>Restaurante.sqlite
 <span class="w">    </span><span class="n">_volumen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">volumen</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>En el miniproyecto, <code>FormularioPedido</code> recibe así el <code>mensaje</code> de <code>PedidoActualView</code>: el mensaje tiene que vivir en la vista padre porque, al realizar o cancelar el pedido, el formulario desaparece y es la vista padre la que lo muestra.</p>
+<p>Sustituye el <code>@State</code> provisional de <code>mensaje</code> en <code>FormularioPedido</code> por un <code>@Binding</code> de tipo <code>String</code>. Conserva el <code>@State</code> de <code>PedidoActualView</code> y pasa <code>$mensaje</code> desde allí. Recuerda que el mensaje tiene que vivir en la vista padre porque, al realizar o cancelar el pedido, el formulario desaparece y es la vista padre la que lo muestra.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Ayuda</p>
@@ -1805,26 +2018,95 @@ sqlite3<span class="w"> </span>Restaurante.sqlite
 <p>Comprueba que si añades platos en la carta y cambias a la pestaña "Tu pedido", aparecen, sin que hayas tenido que escribir código para actualizar la lista.</p>
 <div class="admonition warning">
 <p class="admonition-title">¿Por qué dos vistas?</p>
-<p>Podría parecer más sencillo hacer una sola vista que consultara directamente las líneas del pedido actual, con el predicado <code>pedido.fecha == nil</code>. Pero no funcionaría bien: una <code>@FetchRequest</code> solo se entera de los cambios en los objetos de <strong>su entidad</strong>. Al realizar el pedido cambia la fecha del <code>Pedido</code>, pero las <code>LineaPedido</code> no cambian, así que la consulta de líneas no se volvería a evaluar y las líneas seguirían en pantalla. En cambio, una consulta de pedidos sí se entera de que el pedido ha cambiado de fecha.</p>
+<p>Podría parecer más sencillo hacer una sola vista que consultara directamente las líneas del pedido actual, con el predicado <code>pedido.fecha == nil</code>. Pero no funcionaría bien: una consulta de líneas no garantiza que se actualice al cambiar únicamente un objeto relacionado. Al realizar el pedido cambia la fecha del <code>Pedido</code>, pero las <code>LineaPedido</code> no cambian, así que la consulta de líneas no se volvería a evaluar y las líneas seguirían en pantalla. En cambio, una consulta de pedidos sí se entera de que el pedido ha cambiado de fecha.</p>
 </div>
-<h3 id="cambiar-la-cantidad-de-un-plato">Cambiar la cantidad de un plato<a class="headerlink" href="#cambiar-la-cantidad-de-un-plato" title="Permanent link">&para;</a></h3>
-<p>Cuando el usuario cambia la cantidad con el <code>Stepper</code> de una fila, se ejecuta la clausura que se le pasa a <code>FilaLinea</code> con la nueva cantidad. <strong>Actualiza la cantidad de la línea de pedido correspondiente y guarda el contexto</strong>. El total debe actualizarse automáticamente.</p>
-<blockquote>
-<p>Para simplificar, la cantidad solo se puede mover entre 1 y 100: no se puede bajar a 0 para eliminar el plato.</p>
-</blockquote>
+<h3 id="modificar-cantidades-y-eliminar-platos">Modificar cantidades y eliminar platos<a class="headerlink" href="#modificar-cantidades-y-eliminar-platos" title="Permanent link">&para;</a></h3>
+<p>En <code>FormularioPedido</code>, conserva el modificador <code>.swipeActions</code> de la fila de ejemplo al construir el <code>ForEach</code>. El usuario puede quitar un plato de dos maneras.</p>
+<ul>
+<li>Con el <code>Stepper</code>, bajar de una unidad a cero. Si la nueva cantidad está entre 1 y 100, convierte el <code>Int</code> a <code>Int16</code>, actualiza la línea y guarda el contexto. Si llega a 0, llama a <code>eliminarLinea(linea)</code> sin guardar una cantidad cero.</li>
+<li>Deslizar la fila hacia la izquierda y pulsar «Eliminar». Llama al mismo método para retirar todas las unidades del plato de golpe.</li>
+</ul>
+<p>Implementa la regla de negocio en <code>Pedido.eliminar(_:)</code>. Si quedan otras líneas, borra solo la seleccionada. Si es la última, elimina el pedido y deja que la regla <code>Cascade</code> borre su línea. Conserva el objeto <code>Plato</code> de la carta.</p>
+<p>Descomenta y completa <code>eliminarLinea(_:)</code> en el formulario. Llama al método del pedido, guarda el contexto y, si el guardado tiene éxito, limpia <code>mensaje</code> para que no reaparezca una confirmación anterior. Comprueba el total y el contador después de cada operación.</p>
 <h3 id="realizar-y-cancelar-el-pedido">Realizar y cancelar el pedido<a class="headerlink" href="#realizar-y-cancelar-el-pedido" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Al pulsar "Realizar pedido", asigna al pedido la dirección, el teléfono y la fecha actual, y guarda el contexto. Como el pedido ya tiene fecha, deja de ser el pedido actual, y en la pestaña debe aparecer la vista de pedido vacío con el mensaje "¡Tu pedido está en camino!". El siguiente plato que se añada creará un pedido nuevo.</li>
+<li>Al pulsar "Realizar pedido", llama a <code>realizar(direccion:telefono:)</code> y guarda el contexto. Como el pedido ya tiene fecha, deja de ser el pedido actual, y en la pestaña debe aparecer la vista de pedido vacío con el mensaje "¡Tu pedido está en camino!". El siguiente plato que se añada creará un pedido nuevo.</li>
 <li>Al pulsar "Cancelar pedido", borra el pedido actual de Core Data y guarda el contexto. Si la regla de borrado en cascada está puesta correctamente, al borrar un pedido deberían borrarse automáticamente todas sus líneas.</li>
 </ul>
+<p>Asigna el mensaje solo si <code>contexto.guardar()</code> devuelve <code>true</code>. Al cancelar, el mensaje será «Pedido cancelado». La dirección y el teléfono son estado local hasta confirmar el pedido.</p>
 <p>Comprueba que si añades platos al pedido, detienes la app y la vuelves a ejecutar, el pedido actual sigue ahí.</p>
-<h2 id="el-historial-05-puntos">El historial (0.5 puntos)<a class="headerlink" href="#el-historial-05-puntos" title="Permanent link">&para;</a></h2>
-<p>En la pestaña "Historial" se deben mostrar los pedidos realizados por el usuario, del más reciente al más antiguo. Está en <code>HistorialView</code>, y puedes diseñar la interfaz como desees.</p>
+<h2 id="historial-020-puntos">Historial (0,20 puntos)<a class="headerlink" href="#historial-020-puntos" title="Permanent link">&para;</a></h2>
+<p>En <code>HistorialView</code> declara la consulta con <code>Pedido.realizadosRequest</code>. Activa el bloque de la lista, elimina la fila provisional y completa los textos de fecha, número total de unidades e importe. La navegación ya está preparada.</p>
+<p>En <code>DetallePedidoView</code> quita el comentario exterior. Sustituye el array vacío del <code>ForEach</code> por las líneas ordenadas del pedido. Muestra cantidad, nombre e importe de cada línea. Aprovecha el formato <code>.formatted(.currency(code: "EUR"))</code>. La pantalla ya indica si el plato se ha retirado.</p>
+<h2 id="pruebas-y-entrega-015-puntos">Pruebas y entrega (0,15 puntos)<a class="headerlink" href="#pruebas-y-entrega-015-puntos" title="Permanent link">&para;</a></h2>
+<p>Para reproducir los recuentos iniciales, empieza con la app recién instalada y el servidor en la v1. Si ya probaste la v2, habrá 22 platos almacenados aunque vuelvas a la v1. Ejecuta las pruebas en orden y contrasta tus resultados con la tabla.</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arranca con la v1 y desliza para actualizar sin cambios</td>
+<td>20 platos disponibles en 6 secciones. En la segunda consulta solo se pide <code>version.json</code></td>
+</tr>
+<tr>
+<td>Busca «queso» y después «tiramisu»</td>
+<td>Tres coincidencias y después una. Limpia la búsqueda</td>
+</tr>
+<tr>
+<td>Añade dos veces el entrecot y reinicia</td>
+<td>Una línea con dos unidades, 37,00 € en total</td>
+</tr>
+<tr>
+<td>Añade una hamburguesa y desliza el entrecot para eliminarlo</td>
+<td>El contador pasa de 3 a 1 y quedan 19,90 €</td>
+</tr>
+<tr>
+<td>Baja la hamburguesa a cero</td>
+<td>Desaparecen el contador y el pedido. La carta conserva ambos platos</td>
+</tr>
+<tr>
+<td>Añade un entrecot, sube a tres y cancela</td>
+<td>El total pasa a 55,50 € y después desaparecen el contador, el pedido y sus líneas</td>
+</tr>
+<tr>
+<td>Pide un entrecot y una Hamburguesa Royal y confirma</td>
+<td>El historial muestra 38,40 € y el contador desaparece</td>
+</tr>
+<tr>
+<td>Guarda <code>{"version": 2}</code> y desliza para actualizar</td>
+<td>22 platos almacenados y 20 disponibles. El entrecot cuesta 19,50 € y la hamburguesa desaparece de la carta</td>
+</tr>
+<tr>
+<td>Abre el detalle del pedido anterior</td>
+<td>Sigue sumando 38,40 € e incluye la hamburguesa retirada</td>
+</tr>
+<tr>
+<td>Reinicia, vuelve a escribir <code>{"version": 1}</code> y desliza para actualizar</td>
+<td>Al reiniciar se conserva la v2. Al volver a la v1 reaparece la hamburguesa</td>
+</tr>
+<tr>
+<td>Para Python con Ctrl+C e intenta actualizar</td>
+<td>La carta y el historial siguen accesibles. Reinicia Python para seguir trabajando</td>
+</tr>
+</tbody>
+</table>
+<p>Entrega el proyecto y responde brevemente a estas preguntas. Indica qué observaste al cambiar la carta.</p>
+<ol>
+<li>Compara el registro de peticiones al refrescar sin cambios y al volver de la v2 a la v1. ¿Por qué no se duplican platos en cada caso? Distingue la comprobación de versión, la búsqueda por código y la restricción de unicidad.</li>
+<li>¿Qué línea de <code>Persistence.swift</code> permite que la interfaz incorpore los cambios del contexto privado? ¿Qué esperarías ver en SQLite y en pantalla si la desactivaras?</li>
+<li>¿Por qué guardamos la versión después de guardar los platos? ¿Qué podría ocurrir si fallase el guardado y ya hubiéramos cambiado la preferencia?</li>
+<li>Si borráramos la hamburguesa en lugar de retirarla, ¿qué ocurriría con la línea y el total del pedido antiguo con <code>Nullify</code>? ¿Y con <code>Cascade</code>?</li>
+</ol>
+<h3 id="ampliacion-opcional">Ampliación opcional<a class="headerlink" href="#ampliacion-opcional" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>(0.25 puntos)</strong> Muestra una fila por cada pedido realizado, con su fecha, el importe total y el número de platos pedidos (sumando las cantidades de todas las líneas). Para calcular el total y el número de platos, escribe dos propiedades calculadas <code>total</code> y <code>numPlatos</code> en una extensión de la clase <code>Pedido</code>.</li>
-<li><strong>(0.25 puntos)</strong> Al pulsar sobre un pedido, se debe navegar a una pantalla de detalle que muestre sus líneas (plato, cantidad e importe de cada una), la dirección y el teléfono.</li>
+<li>Impide confirmar un pedido que incluya platos retirados. Identifica las líneas afectadas y permite quitarlas. Comprueba qué vista observa los cambios de <code>Plato.disponible</code>.</li>
 </ul>
-<p>Comprueba que, al realizar un pedido, aparece inmediatamente en el historial, y que los pedidos cancelados no aparecen.</p>
+<h3 id="para-pensar">Para pensar<a class="headerlink" href="#para-pensar" title="Permanent link">&para;</a></h3>
+<p>Si el restaurante corrige el nombre de un plato, el historial mostrará el nuevo nombre y conservará el precio original. Si necesitáramos una copia exacta del ticket, ¿qué otros datos guardarías en la línea?</p>
 
 
 
