@@ -2236,8 +2236,47 @@ sqlite3<span class="w"> </span>Restaurante.sqlite
 <p>La propiedad <code>pedido.lineasOrdenadas</code>, que utiliza la relación <code>lineasPedido</code>, nos ha permitido obtener las líneas. Al pasar de dos entrecots a tres, ¿ha cambiado el conjunto de líneas que pertenecen al pedido? Sigue siendo el mismo. Lo que ha cambiado es la propiedad <code>cantidad</code> de una de ellas.</p>
 <p>Queremos que el formulario se actualice al modificarse una línea y vuelva a calcular el total. Para ello utilizaremos una consulta de <code>LineaPedido</code> que observe las líneas del pedido que estamos mostrando.</p>
 <ol>
-<li>Declara en el formulario <code>@FetchRequest private var lineas: FetchedResults&lt;LineaPedido&gt;</code>.</li>
-<li>Ahora sí necesitas escribir un <code>init(pedido: Pedido)</code>. Guarda el argumento en <code>self.pedido</code> e inicializa <code>_lineas</code> con un <code>FetchRequest</code> construido a partir de <code>LineaPedido.request(de: pedido)</code>. Repasa el apartado «Consultas que dependen de un parámetro».</li>
+<li>Declara en <code>FormularioPedido</code>: <code>@FetchRequest private var lineas: FetchedResults&lt;LineaPedido&gt;</code>.</li>
+<li>Al declarar lo anterior, hace falta inicializarlo, te servirá el siguiente inicializador</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="kd">init</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">pedido</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">pedido</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">consulta</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">LineaPedido</span><span class="p">.</span><span class="n">request</span><span class="p">(</span><span class="n">de</span><span class="p">:</span><span class="w"> </span><span class="n">pedido</span><span class="p">)</span>
+<span class="w">    </span><span class="n">_lineas</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">FetchRequest</span><span class="p">(</span><span class="n">fetchRequest</span><span class="p">:</span><span class="w"> </span><span class="n">consulta</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">animation</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="k">default</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Fíjate en que aquí intervienen tres tipos diferentes, con nombres bastante parecidos:</p>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Tipo</th>
+<th>Qué representa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consulta</code></td>
+<td><code>NSFetchRequest&lt;LineaPedido&gt;</code></td>
+<td>La consulta de Core Data, con su predicado y sus criterios de ordenación</td>
+</tr>
+<tr>
+<td><code>_lineas</code></td>
+<td><code>FetchRequest&lt;LineaPedido&gt;</code></td>
+<td>El <em>property wrapper</em> de SwiftUI que se encarga de ejecutar la consulta y mantener actualizados los resultados</td>
+</tr>
+<tr>
+<td><code>lineas</code></td>
+<td><code>FetchedResults&lt;LineaPedido&gt;</code></td>
+<td>Los resultados de la consulta que utilizaremos en el <code>ForEach</code></td>
+</tr>
+</tbody>
+</table>
+<p>El guion bajo nos permite acceder al propio property wrapper para inicializarlo. Una vez inicializado, en el resto del código utilizaremos lineas, sin guion bajo.</p>
+<p>El parámetro animation: .default es opcional y permite que SwiftUI anime los cambios en la lista, por ejemplo cuando eliminamos un plato.</p>
+<ol start="3">
 <li>En el <code>ForEach</code>, sustituye <code>pedido.lineasOrdenadas</code> por <code>lineas</code>. Conserva el código de cada fila y sigue obteniendo el total de <code>pedido.total</code>.</li>
 </ol>
 <p><strong>Comprueba</strong> que al pulsar «+» y «−» se actualizan la cantidad y el total sin salir de la pestaña.</p>
