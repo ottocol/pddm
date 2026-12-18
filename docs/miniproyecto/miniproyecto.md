@@ -224,19 +224,22 @@ Algunos detalles:
 
 ### Añadir un plato al pedido
 
-En `CartaView`, la acción del botón "Añadir" de momento solo devolvía `true`. Implementa ahora código que **añada el plato al pedido actual y guarde el contexto**. Recuerda que en la extensión de Pedido has implementado la consulta `actual` para obtener el pedido actual. Si la consulta falla, muestra el error en la consola. 
+En `CartaView`, la acción del botón "Añadir" de momento solo devolvía `true`. Implementa ahora código que **añada el plato al pedido actual y guarde el contexto**:
 
-La animación ya está implementada en `FilaPlato`. La clausura debe devolver `true` solo cuando se haya guardado la unidad. Prueba a subir la cantidad a 100 en el pedido y pulsa de nuevo «Añadir» en la carta. El icono debe quedarse quieto y la cantidad debe seguir en 100.
+1. Obtén el pedido actual con la función `actual` que has implementado en `Pedido+Extras`. Recuerda que si todavía no había pedido, lo creaba, es lo que necesitamos aquí. Tendrás que capturar los posibles errores.
+2. Añade el plato al pedido actual con el método `añadir` de  `Pedido+Extras`
+3. Guarda el contexto de persistencia con  `contexto.guardar()` (este método está implementado en `NSManagedObjectContext+Guardar`). También puedes hacerlo con `save()` pero `guardar()` trata los errores y ahorra cierto trabajo.
+4. La clausura debe devolver `true` solo si se haya guardado la unidad correctamente.
 
-### Contador de la pestaña
+### Contador del carrito en la pestaña de pedido
 
-Cuando en `Pedido+Extras` hayas implementado  `actualRequest` y `numPlatos`, descomenta el código  de la función `actualizarContador()` en `ContentView.swift`. El contador ya está implementado, y al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Si pulsas dos veces «Añadir» en un mismo plato sin salir de la carta, en el carrito de la pestaña «Tu pedido» debe aparecer un 2 aunque de momento solo se vea una línea.
+En `Pedido+Extras` deberías tener implementados ya `actualRequest` y `numPlatos`. Descomenta el código  de la función `actualizarContador()` en `ContentView.swift`. Cada vez que añades un plato al pedido, en el carrito de la pestaña «Tu pedido» debe incrementarse el número aunque de momento no se verá reflejado en la propia pantalla de pedido.
 
 ### El formulario del pedido, paso a paso
 
 > Nota: esta es probablemente la parte más compleja de la *app*, por eso vamos a hacerla muy poco a poco.
 
-En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no hemos añadido ningún plato, veremos la pantalla de pedido vacío.
+En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no hemos añadido ningún plato, veremos la vista de pedido vacío (llamada `pedidoVacio`).
 
 **Punto de partida.** En `PedidoActualView`, utiliza `Pedido.actualRequest` que definiste en `Pedido+Extras` para consultar el pedido en curso. En la línea 6 sustituye el `//TODO` por un `@FetchRequest`. Aquí tienes el código. Fijate que aunque la consulta devuelve un array en realidad actual solo puede haber uno.
 
@@ -245,7 +248,7 @@ En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no h
 private var pedidos: FetchedResults<Pedido>
 ```
 
-Dentro del `Group`, si la consulta devuelve algún pedido, muestra `FormularioPedido()` sin pasarle nada todavía. En caso contrario muestra `pedidoVacio`. Conserva la propiedad `@State` llamada `mensaje` en la vista padre. Volveremos a ella en el último paso.
+Dentro del `Group`, si la consulta devuelve algún pedido, muestra `FormularioPedido()` sin pasarle nada todavía. En caso contrario muestra `pedidoVacio`. 
 
 Comprueba que, al añadir el primer plato desde la carta, la pestaña «Tu pedido» pasa de estar vacía a mostrar el formulario de ejemplo. A partir de aquí podrás probar cada cambio por separado.
 
@@ -256,15 +259,16 @@ Comprueba que, al añadir el primer plato desde la carta, la pestaña «Tu pedid
 
 Declara en `FormularioPedido` una propiedad `let pedido: Pedido`. En la propiedad calculada `total`, sustituye el cero provisional por el total del pedido.
 
-En `PedidoActualView`, usa `if let pedido = pedidos.first` para obtener el pedido de la consulta y pásaselo al formulario.
+En `PedidoActualView`, pásale al formulario de pedido el pedido actual, el compilador se estará "quejando" porque no se lo pasas:
 
 ```swift
 FormularioPedido(pedido: pedido)
 ```
 
-Por ahora Swift genera el inicializador que necesitas. Deja la fila de ejemplo tal como está.
-
 **Comprueba** que el total corresponde a los platos que has añadido aunque la fila siga mostrando «Plato de ejemplo». 
+
+!!! warning "El total todavía no funcionará bien del todo"
+Tras ejecutar la app, si añades platos y vas a la pestaña de pedido el total debería actualizarse bien. Pero si vuelves a la carta y añades más, el pedido seguirá mostrando el total anterior. Esto es normal en el punto en el que nos encontramos. Aunque los datos se han actualizado en Core Data, SwiftUI no vuelve a evaluar el `body` de `FormularioPedido` una vez pintado y no lo repinta. Si detienes la aplicación y vuelves a ejecutarla, deberías comprobar que el total es correcto. Resolveremos este problema en el paso 4.
 
 #### 2. Mostrar los platos a través de la relación
 
@@ -272,15 +276,15 @@ Ya tienes el pedido. ¿Cómo puedes llegar desde él a sus líneas?
 
 En la sección «Platos», coloca la `FilaLinea` de ejemplo dentro de un `ForEach` que recorra `pedido.lineasOrdenadas`. Sustituye el nombre y la cantidad de ejemplo por los valores de cada línea. La fila espera un `Int` y la cantidad está almacenada como `Int16`. Conserva tanto el `print` como el modificador `.swipeActions` de cada fila.
 
-**Comprueba** que dos unidades del mismo plato aparecen en una sola fila. Pulsa «+» y observa la consola. De momento la fila comunica la cantidad solicitada y el formulario se limita a imprimirla.
+**Comprueba** que dos unidades del mismo plato aparecen en una sola fila. Pulsa «+» y observa la consola. De momento simplemente se imprime el número de unidades pero no se guarda.
+
+De momento, con las filas de pedido pasará lo mismo que pasa con el total, la primera vez que añadas y lo muestres lo verás actualizado pero si vuelves a añadir desde la carta ya no se actualizará hasta que pares y vuelvas a poner en marcha la app.
 
 #### 3. Guardar un cambio de cantidad
 
-En la clausura de `FilaLinea`, sustituye el `print` por el código que asigna la nueva cantidad a la línea y guarda el contexto con `contexto.guardar()`. Convierte el valor a `Int16`. De momento procesa solo cantidades entre 1 y 100. Resolveremos el caso del cero en el paso 5.
+En la clausura de `FilaLinea`, sustituye el `print` por código que asigne la nueva cantidad a la línea y guarde el contexto con `contexto.guardar()`. Convierte el valor a `Int16`. 
 
-**Haz un experimento.** Pulsa «+» una vez. ¿Cambian en pantalla la cantidad y el total? Cierra la app y vuelve a ejecutarla. ¿Qué cantidad se ha guardado?
-
-Son dos comprobaciones distintas. La escritura puede haber tenido éxito aunque la pantalla aún muestre el valor anterior. También es posible que otro cambio, como la actualización del contador de la pestaña, haya provocado que se vuelva a dibujar la vista.
+De momento solo se incrementará o decrementará en 1, es el mismo problema que veníamos teniendo con el total y lo intentaremos solucionar en el siguiente paso. (Explicación, por si quieres saberla: el Stepper calcula la nueva cantidad a partir del valor que recibe la fila. Como todavía no estamos observando los cambios de las líneas de pedido, la fila sigue recibiendo el valor original, aunque hayamos modificado y guardado la cantidad en Core Data.)
 
 #### 4. Conseguir que el formulario observe las líneas
 
