@@ -1685,10 +1685,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#contador-de-la-pestana" class="md-nav__link">
+  <a href="#contador-del-carrito-en-la-pestana-de-pedido" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Contador de la pestaña
+        Contador del carrito en la pestaña de pedido
       
     </span>
   </a>
@@ -1932,10 +1932,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#contador-de-la-pestana" class="md-nav__link">
+  <a href="#contador-del-carrito-en-la-pestana-de-pedido" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Contador de la pestaña
+        Contador del carrito en la pestaña de pedido
       
     </span>
   </a>
@@ -2190,20 +2190,25 @@ sqlite3<span class="w"> </span>Restaurante.sqlite
 <li>Para ordenar las líneas por el nombre de su plato en una consulta, puedes usar <code>NSSortDescriptor(key: "plato.nombre", ascending: true)</code>.</li>
 </ul>
 <h3 id="anadir-un-plato-al-pedido">Añadir un plato al pedido<a class="headerlink" href="#anadir-un-plato-al-pedido" title="Permanent link">&para;</a></h3>
-<p>En <code>CartaView</code>, la acción del botón "Añadir" de momento solo devolvía <code>true</code>. Implementa ahora código que <strong>añada el plato al pedido actual y guarde el contexto</strong>. Recuerda que en la extensión de Pedido has implementado la consulta <code>actual</code> para obtener el pedido actual. Si la consulta falla, muestra el error en la consola. </p>
-<p>La animación ya está implementada en <code>FilaPlato</code>. La clausura debe devolver <code>true</code> solo cuando se haya guardado la unidad. Prueba a subir la cantidad a 100 en el pedido y pulsa de nuevo «Añadir» en la carta. El icono debe quedarse quieto y la cantidad debe seguir en 100.</p>
-<h3 id="contador-de-la-pestana">Contador de la pestaña<a class="headerlink" href="#contador-de-la-pestana" title="Permanent link">&para;</a></h3>
-<p>Cuando en <code>Pedido+Extras</code> hayas implementado  <code>actualRequest</code> y <code>numPlatos</code>, descomenta el código  de la función <code>actualizarContador()</code> en <code>ContentView.swift</code>. El contador ya está implementado, y al aparecer la vista y al guardar el contexto principal, consulta el pedido en curso y suma las unidades. Si pulsas dos veces «Añadir» en un mismo plato sin salir de la carta, en el carrito de la pestaña «Tu pedido» debe aparecer un 2 aunque de momento solo se vea una línea.</p>
+<p>En <code>CartaView</code>, la acción del botón "Añadir" de momento solo devolvía <code>true</code>. Implementa ahora código que <strong>añada el plato al pedido actual y guarde el contexto</strong>:</p>
+<ol>
+<li>Obtén el pedido actual con la función <code>actual</code> que has implementado en <code>Pedido+Extras</code>. Recuerda que si todavía no había pedido, lo creaba, es lo que necesitamos aquí. Tendrás que capturar los posibles errores.</li>
+<li>Añade el plato al pedido actual con el método <code>añadir</code> de  <code>Pedido+Extras</code></li>
+<li>Guarda el contexto de persistencia con  <code>contexto.guardar()</code> (este método está implementado en <code>NSManagedObjectContext+Guardar</code>). También puedes hacerlo con <code>save()</code> pero <code>guardar()</code> trata los errores y ahorra cierto trabajo.</li>
+<li>La clausura debe devolver <code>true</code> solo si se haya guardado la unidad correctamente.</li>
+</ol>
+<h3 id="contador-del-carrito-en-la-pestana-de-pedido">Contador del carrito en la pestaña de pedido<a class="headerlink" href="#contador-del-carrito-en-la-pestana-de-pedido" title="Permanent link">&para;</a></h3>
+<p>En <code>Pedido+Extras</code> deberías tener implementados ya <code>actualRequest</code> y <code>numPlatos</code>. Descomenta el código  de la función <code>actualizarContador()</code> en <code>ContentView.swift</code>. Cada vez que añades un plato al pedido, en el carrito de la pestaña «Tu pedido» debe incrementarse el número aunque de momento no se verá reflejado en la propia pantalla de pedido.</p>
 <h3 id="el-formulario-del-pedido-paso-a-paso">El formulario del pedido, paso a paso<a class="headerlink" href="#el-formulario-del-pedido-paso-a-paso" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Nota: esta es probablemente la parte más compleja de la <em>app</em>, por eso vamos a hacerla muy poco a poco.</p>
 </blockquote>
-<p>En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no hemos añadido ningún plato, veremos la pantalla de pedido vacío.</p>
+<p>En «Tu pedido» queremos ver el pedido que estamos preparando. Si todavía no hemos añadido ningún plato, veremos la vista de pedido vacío (llamada <code>pedidoVacio</code>).</p>
 <p><strong>Punto de partida.</strong> En <code>PedidoActualView</code>, utiliza <code>Pedido.actualRequest</code> que definiste en <code>Pedido+Extras</code> para consultar el pedido en curso. En la línea 6 sustituye el <code>//TODO</code> por un <code>@FetchRequest</code>. Aquí tienes el código. Fijate que aunque la consulta devuelve un array en realidad actual solo puede haber uno.</p>
 <div class="highlight"><pre><span></span><code><span class="p">@</span><span class="n">FetchRequest</span><span class="p">(</span><span class="n">fetchRequest</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">.</span><span class="n">actualRequest</span><span class="p">,</span><span class="w"> </span><span class="n">animation</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="k">default</span><span class="p">)</span>
 <span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">FetchedResults</span><span class="p">&lt;</span><span class="n">Pedido</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Dentro del <code>Group</code>, si la consulta devuelve algún pedido, muestra <code>FormularioPedido()</code> sin pasarle nada todavía. En caso contrario muestra <code>pedidoVacio</code>. Conserva la propiedad <code>@State</code> llamada <code>mensaje</code> en la vista padre. Volveremos a ella en el último paso.</p>
+<p>Dentro del <code>Group</code>, si la consulta devuelve algún pedido, muestra <code>FormularioPedido()</code> sin pasarle nada todavía. En caso contrario muestra <code>pedidoVacio</code>. </p>
 <p>Comprueba que, al añadir el primer plato desde la carta, la pestaña «Tu pedido» pasa de estar vacía a mostrar el formulario de ejemplo. A partir de aquí podrás probar cada cambio por separado.</p>
 <div class="admonition tip">
 <p class="admonition-title">Cómo probar el formulario</p>
@@ -2211,19 +2216,22 @@ sqlite3<span class="w"> </span>Restaurante.sqlite
 </div>
 <h4 id="1-pasar-el-pedido-y-mostrar-su-total">1. Pasar el pedido y mostrar su total<a class="headerlink" href="#1-pasar-el-pedido-y-mostrar-su-total" title="Permanent link">&para;</a></h4>
 <p>Declara en <code>FormularioPedido</code> una propiedad <code>let pedido: Pedido</code>. En la propiedad calculada <code>total</code>, sustituye el cero provisional por el total del pedido.</p>
-<p>En <code>PedidoActualView</code>, usa <code>if let pedido = pedidos.first</code> para obtener el pedido de la consulta y pásaselo al formulario.</p>
+<p>En <code>PedidoActualView</code>, pásale al formulario de pedido el pedido actual, el compilador se estará "quejando" porque no se lo pasas:</p>
 <div class="highlight"><pre><span></span><code><span class="n">FormularioPedido</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">pedido</span><span class="p">)</span>
 </code></pre></div>
-<p>Por ahora Swift genera el inicializador que necesitas. Deja la fila de ejemplo tal como está.</p>
 <p><strong>Comprueba</strong> que el total corresponde a los platos que has añadido aunque la fila siga mostrando «Plato de ejemplo». </p>
+<div class="admonition warning">
+<p class="admonition-title">El total todavía no funcionará bien del todo</p>
+</div>
+<p>Tras ejecutar la app, si añades platos y vas a la pestaña de pedido el total debería actualizarse bien. Pero si vuelves a la carta y añades más, el pedido seguirá mostrando el total anterior. Esto es normal en el punto en el que nos encontramos. Aunque los datos se han actualizado en Core Data, SwiftUI no vuelve a evaluar el <code>body</code> de <code>FormularioPedido</code> una vez pintado y no lo repinta. Si detienes la aplicación y vuelves a ejecutarla, deberías comprobar que el total es correcto. Resolveremos este problema en el paso 4.</p>
 <h4 id="2-mostrar-los-platos-a-traves-de-la-relacion">2. Mostrar los platos a través de la relación<a class="headerlink" href="#2-mostrar-los-platos-a-traves-de-la-relacion" title="Permanent link">&para;</a></h4>
 <p>Ya tienes el pedido. ¿Cómo puedes llegar desde él a sus líneas?</p>
 <p>En la sección «Platos», coloca la <code>FilaLinea</code> de ejemplo dentro de un <code>ForEach</code> que recorra <code>pedido.lineasOrdenadas</code>. Sustituye el nombre y la cantidad de ejemplo por los valores de cada línea. La fila espera un <code>Int</code> y la cantidad está almacenada como <code>Int16</code>. Conserva tanto el <code>print</code> como el modificador <code>.swipeActions</code> de cada fila.</p>
-<p><strong>Comprueba</strong> que dos unidades del mismo plato aparecen en una sola fila. Pulsa «+» y observa la consola. De momento la fila comunica la cantidad solicitada y el formulario se limita a imprimirla.</p>
+<p><strong>Comprueba</strong> que dos unidades del mismo plato aparecen en una sola fila. Pulsa «+» y observa la consola. De momento simplemente se imprime el número de unidades pero no se guarda.</p>
+<p>De momento, con las filas de pedido pasará lo mismo que pasa con el total, la primera vez que añadas y lo muestres lo verás actualizado pero si vuelves a añadir desde la carta ya no se actualizará hasta que pares y vuelvas a poner en marcha la app.</p>
 <h4 id="3-guardar-un-cambio-de-cantidad">3. Guardar un cambio de cantidad<a class="headerlink" href="#3-guardar-un-cambio-de-cantidad" title="Permanent link">&para;</a></h4>
-<p>En la clausura de <code>FilaLinea</code>, sustituye el <code>print</code> por el código que asigna la nueva cantidad a la línea y guarda el contexto con <code>contexto.guardar()</code>. Convierte el valor a <code>Int16</code>. De momento procesa solo cantidades entre 1 y 100. Resolveremos el caso del cero en el paso 5.</p>
-<p><strong>Haz un experimento.</strong> Pulsa «+» una vez. ¿Cambian en pantalla la cantidad y el total? Cierra la app y vuelve a ejecutarla. ¿Qué cantidad se ha guardado?</p>
-<p>Son dos comprobaciones distintas. La escritura puede haber tenido éxito aunque la pantalla aún muestre el valor anterior. También es posible que otro cambio, como la actualización del contador de la pestaña, haya provocado que se vuelva a dibujar la vista.</p>
+<p>En la clausura de <code>FilaLinea</code>, sustituye el <code>print</code> por código que asigne la nueva cantidad a la línea y guarde el contexto con <code>contexto.guardar()</code>. Convierte el valor a <code>Int16</code>. </p>
+<p>De momento solo se incrementará o decrementará en 1, es el mismo problema que veníamos teniendo con el total y lo intentaremos solucionar en el siguiente paso. (Explicación, por si quieres saberla: el Stepper calcula la nueva cantidad a partir del valor que recibe la fila. Como todavía no estamos observando los cambios de las líneas de pedido, la fila sigue recibiendo el valor original, aunque hayamos modificado y guardado la cantidad en Core Data.)</p>
 <h4 id="4-conseguir-que-el-formulario-observe-las-lineas">4. Conseguir que el formulario observe las líneas<a class="headerlink" href="#4-conseguir-que-el-formulario-observe-las-lineas" title="Permanent link">&para;</a></h4>
 <p>La propiedad <code>pedido.lineasOrdenadas</code>, que utiliza la relación <code>lineasPedido</code>, nos ha permitido obtener las líneas. Al pasar de dos entrecots a tres, ¿ha cambiado el conjunto de líneas que pertenecen al pedido? Sigue siendo el mismo. Lo que ha cambiado es la propiedad <code>cantidad</code> de una de ellas.</p>
 <p>Queremos que el formulario se actualice al modificarse una línea y vuelva a calcular el total. Para ello utilizaremos una consulta de <code>LineaPedido</code> que observe las líneas del pedido que estamos mostrando.</p>
