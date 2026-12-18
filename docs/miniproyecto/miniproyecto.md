@@ -292,8 +292,32 @@ La propiedad `pedido.lineasOrdenadas`, que utiliza la relación `lineasPedido`, 
 
 Queremos que el formulario se actualice al modificarse una línea y vuelva a calcular el total. Para ello utilizaremos una consulta de `LineaPedido` que observe las líneas del pedido que estamos mostrando.
 
-1. Declara en el formulario `@FetchRequest private var lineas: FetchedResults<LineaPedido>`.
-2. Ahora sí necesitas escribir un `init(pedido: Pedido)`. Guarda el argumento en `self.pedido` e inicializa `_lineas` con un `FetchRequest` construido a partir de `LineaPedido.request(de: pedido)`. Repasa el apartado «Consultas que dependen de un parámetro».
+1. Declara en `FormularioPedido`: `@FetchRequest private var lineas: FetchedResults<LineaPedido>`.
+2. Al declarar lo anterior, hace falta inicializarlo, te servirá el siguiente inicializador
+
+```swift
+init(pedido: Pedido) {
+    self.pedido = pedido
+
+    let consulta = LineaPedido.request(de: pedido)
+    _lineas = FetchRequest(fetchRequest: consulta,
+                          animation: .default)
+}
+```
+
+Fíjate en que aquí intervienen tres tipos diferentes, con nombres bastante parecidos:
+
+
+| Expresión | Tipo | Qué representa |
+|---|---|---|
+| `consulta` | `NSFetchRequest<LineaPedido>` | La consulta de Core Data, con su predicado y sus criterios de ordenación |
+| `_lineas` | `FetchRequest<LineaPedido>` | El *property wrapper* de SwiftUI que se encarga de ejecutar la consulta y mantener actualizados los resultados |
+| `lineas` | `FetchedResults<LineaPedido>` | Los resultados de la consulta que utilizaremos en el `ForEach` |
+
+El guion bajo nos permite acceder al propio property wrapper para inicializarlo. Una vez inicializado, en el resto del código utilizaremos lineas, sin guion bajo.
+
+El parámetro animation: .default es opcional y permite que SwiftUI anime los cambios en la lista, por ejemplo cuando eliminamos un plato.
+
 3. En el `ForEach`, sustituye `pedido.lineasOrdenadas` por `lineas`. Conserva el código de cada fila y sigue obteniendo el total de `pedido.total`.
 
 **Comprueba** que al pulsar «+» y «−» se actualizan la cantidad y el total sin salir de la pestaña.
